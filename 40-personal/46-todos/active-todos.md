@@ -4,11 +4,7 @@
 
 ## 📥 Inbox
 
-- [ ] hi
-  - added: 2026-03-16 23:00
-  - context: telegram
-  - priority: normal
-
+- [ ] 버터떡 구매 (source: telegram, 2026-03-15)
 - [ ] 조예평님 연락
   - added: 2026-03-16 23:08
   - context: telegram
