@@ -152,42 +152,38 @@ def fetch_online_detail(target_date: datetime) -> dict:
 
 
 def fetch_weather(target_date: datetime) -> Optional[str]:
-    """Open-Meteo API로 서울 날씨를 가져옵니다 (과거+예보 모두 지원)."""
+    """케이웨더 과거날씨 API로 서울 날씨를 가져옵니다."""
     import urllib.request
     import json as json_mod
+    import ssl
 
-    WMO_KR = {
-        0: "맑음", 1: "대체로 맑음", 2: "구름 조금", 3: "흐림",
-        45: "안개", 48: "안개",
-        51: "이슬비", 53: "이슬비", 55: "이슬비",
-        61: "비", 63: "비", 65: "폭우",
-        71: "눈", 73: "눈", 75: "폭설",
-        80: "소나기", 81: "소나기", 82: "소나기",
-        95: "뇌우", 96: "우박", 99: "우박",
-    }
+    SEOUL_AREACODE = "108"
 
     try:
+        year = target_date.strftime("%Y")
+        month = target_date.strftime("%m")
+        day = target_date.strftime("%d")
+
         url = (
-            "https://api.open-meteo.com/v1/forecast"
-            "?latitude=37.5665&longitude=126.9780"
-            "&daily=temperature_2m_max,temperature_2m_min,weathercode"
-            "&timezone=Asia/Seoul&past_days=7"
+            f"https://weather.kweather.co.kr/weather/"
+            f"legacy_weather/get_legacy_weather_list/{year}/{month}/{SEOUL_AREACODE}"
         )
+
+        ctx = ssl.create_default_context()
+        ctx.check_hostname = False
+        ctx.verify_mode = ssl.CERT_NONE
+
         req = urllib.request.Request(url)
-        resp = urllib.request.urlopen(req, timeout=10)
+        resp = urllib.request.urlopen(req, timeout=10, context=ctx)
         data = json_mod.loads(resp.read().decode("utf-8"))
 
-        daily = data.get("daily", {})
-        dates = daily.get("time", [])
-        maxs = daily.get("temperature_2m_max", [])
-        mins = daily.get("temperature_2m_min", [])
-        codes = daily.get("weathercode", [])
-
-        date_str = target_date.strftime("%Y-%m-%d")
-        for i, d in enumerate(dates):
-            if d == date_str:
-                desc = WMO_KR.get(codes[i], f"코드{codes[i]}")
-                return f"{desc} (최고 {maxs[i]}° / 최저 {mins[i]}°)"
+        target_day = f"{month}.{day}"
+        for entry in data:
+            if entry.get("date") == target_day:
+                weather = entry.get("weather", "")
+                max_temp = entry.get("maxTemp", "")
+                min_temp = entry.get("minTemp", "")
+                return f"{weather} (최고 {max_temp}° / 최저 {min_temp}°)"
 
         return None
     except Exception as e:
