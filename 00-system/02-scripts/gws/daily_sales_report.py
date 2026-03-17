@@ -584,10 +584,6 @@ def format_report_text(data: dict) -> str:
         lines.append("   (수동 입력)")
     lines.append("")
 
-    # ── 그래프 1: 매출 요약 ──
-    lines.append("(그래프)")
-    lines.append("")
-
     lines.append("[국내 온라인 + 성수점 / 북촌점 매출]")
     lines.append("")
 
@@ -697,9 +693,6 @@ def format_report_html(data: dict) -> str:
     else:
         parts.append(f'<li {S}>특이사항<ul><li {S}>(수동 입력)</li></ul></li>')
     parts.append('</ul>')
-
-    # ── 그래프 ──
-    parts.append(f'<span {S}>(그래프)</span><br><br>')
 
     # ── [국내 온라인 + 성수점 / 북촌점 매출] ──
     parts.append(f'<b {S}>[국내 온라인 + 성수점 / 북촌점 매출]</b><br><br>')

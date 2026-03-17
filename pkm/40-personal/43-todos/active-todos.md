@@ -17,4 +17,21 @@
   - context: Gmail 브리핑
   - priority: normal
 
+- [ ] 채용 올리기
+  - added: 2026-03-16 10:33
+  - source: telegram
+  - priority: normal
+- [ ] NDA 양식 확인
+  - added: 2026-03-16 10:49
+  - source: telegram
+  - priority: normal
+- [ ] 옥외광고 회신
+  - added: 2026-03-16 12:58
+  - source: telegram
+  - priority: normal
+- [ ] 복지 시행품의
+  - added: 2026-03-16 15:16
+  - source: telegram
+  - priority: normal
+
 ## ✅ Done

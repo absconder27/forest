@@ -25,7 +25,9 @@ SCOPES = [
     "https://www.googleapis.com/auth/calendar",
     "https://www.googleapis.com/auth/spreadsheets",
     "https://www.googleapis.com/auth/gmail.modify",
-    "https://www.googleapis.com/auth/drive.readonly",
+    "https://www.googleapis.com/auth/gmail.settings.basic",
+    "https://www.googleapis.com/auth/drive",
+    "https://www.googleapis.com/auth/documents",
 ]
 
 SCRIPT_DIR = Path(__file__).parent
@@ -142,6 +144,7 @@ def get_service(api: str, creds: Credentials = None):
         "sheets": ("sheets", "v4"),
         "gmail": ("gmail", "v1"),
         "drive": ("drive", "v3"),
+        "docs": ("docs", "v1"),
     }
 
     if api not in api_map:
