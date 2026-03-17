@@ -4,28 +4,42 @@
 
 ## 📥 Inbox
 
-> 텔레그램 등 외부 소스에서 자동 수집된 항목
+- [ ] hi
+  - added: 2026-03-16 23:00
+  - context: telegram
+  - priority: normal
 
-- [ ] 버터떡 구매 (source: telegram, 2026-03-15)
+- [ ] 조예평님 연락
+  - added: 2026-03-16 23:08
+  - context: telegram
+  - priority: normal
+- [ ] 채용공고 올리기
+  - added: 2026-03-16 23:08
+  - context: telegram
+  - priority: normal
+- [ ] 계약서
+  - added: 2026-03-16 23:08
+  - context: telegram
+  - priority: normal
 
 ## 🔥 Today
 
-- [ ] 
+- [ ]
 
 ## 📅 This Week
 
-- [ ] 
+- [ ]
 
 ## 📋 Ongoing
 
-- [ ] 
+- [ ]
 
 ## 💭 Someday
 
-- [ ] 
+- [ ]
 
 ---
 
 ## ✅ Completed
 
-- [x] 
+- [x]
