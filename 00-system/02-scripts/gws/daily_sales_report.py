@@ -75,19 +75,43 @@ def _parse_store_dates(date_row: list, year: int) -> list:
 
 
 def fetch_store_detail(target_date: datetime) -> dict:
-    """오프라인(성수점/북촌점) 탭에서 건단가/결제건수를 가져옵니다.
+    """오프라인(성수점/북촌점/한남점) 탭에서 일매출/건단가/결제건수를 가져옵니다.
 
     Returns:
         {
-            "성수점": {"dates": [...], "건단가": [...], "결제건수": [...]},
-            "북촌점": {"dates": [...], "건단가": [...], "결제건수": [...]},
+            "성수점": {
+                "dates": [...], "건단가": [...], "결제건수": [...],
+                "sales_dates": [...], "일매출": [...],
+            },
+            ...
         }
     """
     sheets = get_service("sheets")
     year = target_date.year
     result = {}
 
-    for tab, store_name in [("오프라인(성수점)", "성수점"), ("오프라인(북촌점)", "북촌점")]:
+    for tab, store_name in [("오프라인(성수점)", "성수점"), ("오프라인(북촌점)", "북촌점"), ("오프라인(한남점)", "한남점")]:
+        entry = {
+            "dates": [], "건단가": [], "결제건수": [],
+            "sales_dates": [], "일매출": [],
+        }
+
+        # 일매출 섹션 (Row 22: 날짜, Row 23: 일매출)
+        try:
+            sales_data = sheets.spreadsheets().values().get(
+                spreadsheetId=DAILY_REPORT_ID,
+                range=f"'{tab}'!A22:BQ23",
+                valueRenderOption="UNFORMATTED_VALUE",
+            ).execute()
+            sales_rows = sales_data.get("values", [])
+            sales_date_row = sales_rows[0] if len(sales_rows) > 0 else []
+            sales_row = sales_rows[1] if len(sales_rows) > 1 else []
+            entry["sales_dates"] = _parse_store_dates(sales_date_row[2:], year)
+            entry["일매출"] = [_safe_float(v) for v in sales_row[2:]]
+        except Exception as e:
+            print(f"[경고] {store_name} 일매출 조회 실패: {e}", file=sys.stderr)
+
+        # 건단가/결제건수 섹션 (Row 52: 날짜, Row 53: 건단가, Row 54: 결제건수)
         try:
             data = sheets.spreadsheets().values().get(
                 spreadsheetId=DAILY_REPORT_ID,
@@ -95,24 +119,16 @@ def fetch_store_detail(target_date: datetime) -> dict:
                 valueRenderOption="UNFORMATTED_VALUE",
             ).execute()
             rows = data.get("values", [])
-
-            # Row 52: 날짜, Row 53: 건단가, Row 54: 결제건수
             date_row = rows[0] if len(rows) > 0 else []
             price_row = rows[1] if len(rows) > 1 else []
             count_row = rows[2] if len(rows) > 2 else []
-
-            dates = _parse_store_dates(date_row[2:], year)
-            prices = [_safe_float(v) for v in price_row[2:]]
-            counts = [int(_safe_float(v)) for v in count_row[2:]]
-
-            result[store_name] = {
-                "dates": dates,
-                "건단가": prices,
-                "결제건수": counts,
-            }
+            entry["dates"] = _parse_store_dates(date_row[2:], year)
+            entry["건단가"] = [_safe_float(v) for v in price_row[2:]]
+            entry["결제건수"] = [int(_safe_float(v)) for v in count_row[2:]]
         except Exception as e:
             print(f"[경고] {store_name} 건단가 조회 실패: {e}", file=sys.stderr)
-            result[store_name] = {"dates": [], "건단가": [], "결제건수": []}
+
+        result[store_name] = entry
 
     return result
 
@@ -285,12 +301,21 @@ def fetch_monthly_data_api(target_date: datetime) -> dict:
     sheets = get_service("sheets")
     tab_name = _get_tab_name(target_date)
 
-    # 전체 데이터 가져오기 (row 1~25, col A~AH)
-    data = sheets.spreadsheets().values().get(
-        spreadsheetId=DAILY_REPORT_ID,
-        range=f"'{tab_name}'!A1:AH25",
-        valueRenderOption="UNFORMATTED_VALUE",
-    ).execute()
+    # 해당 월 탭이 없으면 이전 월 탭에서 확장 범위로 조회 (월초 데이터가 이전 시트에 있는 경우)
+    try:
+        data = sheets.spreadsheets().values().get(
+            spreadsheetId=DAILY_REPORT_ID,
+            range=f"'{tab_name}'!A1:AK26",
+            valueRenderOption="UNFORMATTED_VALUE",
+        ).execute()
+    except Exception:
+        prev_month = target_date.replace(day=1) - timedelta(days=1)
+        tab_name = _get_tab_name(prev_month)
+        data = sheets.spreadsheets().values().get(
+            spreadsheetId=DAILY_REPORT_ID,
+            range=f"'{tab_name}'!A1:AK26",
+            valueRenderOption="UNFORMATTED_VALUE",
+        ).execute()
     rows = data.get("values", [])
 
     year = target_date.year
@@ -307,8 +332,8 @@ def fetch_monthly_data_api(target_date: datetime) -> dict:
             dates.append("")
 
     # 채널별 목표 (rows 6-11)
-    channel_rows_target = {6: "성수점", 7: "북촌점", 8: "네이버", 9: "쿠팡", 10: "컬리", 11: "기타"}
-    channel_rows_actual = {15: "성수점", 16: "북촌점", 17: "네이버", 18: "쿠팡", 19: "컬리", 20: "기타"}
+    channel_rows_target = {6: "성수점", 7: "북촌점", 8: "한남점", 9: "네이버", 10: "쿠팡", 11: "컬리", 12: "기타"}
+    channel_rows_actual = {16: "성수점", 17: "북촌점", 18: "한남점", 19: "네이버", 20: "쿠팡", 21: "컬리", 22: "기타"}
 
     targets = {}
     monthly_targets = {}
@@ -365,7 +390,7 @@ def compute_report(target_date: datetime) -> dict:
             break
 
     # 2. 채널별 당일 매출 & 전주비
-    channels = ["성수점", "북촌점", "네이버", "쿠팡", "컬리", "기타"]
+    channels = ["성수점", "북촌점", "한남점", "네이버", "쿠팡", "컬리", "기타"]
     channel_data = {}
 
     for ch in channels:
@@ -393,15 +418,36 @@ def compute_report(target_date: datetime) -> dict:
             "monthly_target": monthly_target,
         }
 
-    # 3. 건단가/결제건수 (오프라인 탭)
+    # 3. 오프라인 탭에서 일매출/건단가/결제건수 읽기
+    # 성수/북촌/한남 매출은 26년 X월 메인 탭보다 오프라인 탭의 일매출 행이
+    # 더 먼저 채워지므로 여기 값으로 덮어씁니다 (MTD 누계는 메인 탭 유지).
     store_detail = fetch_store_detail(target_date)
-    for store_name in ["성수점", "북촌점"]:
+    for store_name in ["성수점", "북촌점", "한남점"]:
         detail = store_detail.get(store_name, {})
         detail_dates = detail.get("dates", [])
         prices = detail.get("건단가", [])
         counts = detail.get("결제건수", [])
+        sales_dates = detail.get("sales_dates", [])
+        sales_list = detail.get("일매출", [])
 
-        # 해당 날짜 인덱스 찾기
+        # 오프라인 탭 일매출로 당일/전주 매출 덮어쓰기
+        sales_idx = None
+        for i, d in enumerate(sales_dates):
+            if d == date_str:
+                sales_idx = i
+                break
+        if sales_idx is not None and sales_idx < len(sales_list):
+            channel_data[store_name]["sales"] = sales_list[sales_idx]
+
+        lw_sales_idx = None
+        for i, d in enumerate(sales_dates):
+            if d == last_week_str:
+                lw_sales_idx = i
+                break
+        if lw_sales_idx is not None and lw_sales_idx < len(sales_list):
+            channel_data[store_name]["last_week_sales"] = sales_list[lw_sales_idx]
+
+        # 해당 날짜 인덱스 찾기 (건단가/결제건수)
         detail_idx = None
         for i, d in enumerate(detail_dates):
             if d == date_str:
@@ -435,7 +481,7 @@ def compute_report(target_date: datetime) -> dict:
         sheets_svc = get_service("sheets")
         lotte_data = sheets_svc.spreadsheets().values().get(
             spreadsheetId=DAILY_REPORT_ID,
-            range=f"'{_get_tab_name(target_date)}'!A27:AH29",
+            range=f"'{_get_tab_name(target_date)}'!A29:AH31",
             valueRenderOption="UNFORMATTED_VALUE",
         ).execute()
         lotte_rows = lotte_data.get("values", [])
@@ -580,7 +626,7 @@ def format_report_text(data: dict) -> str:
         lines.append("   (수동 입력)")
     lines.append("")
 
-    lines.append("[국내 온라인 + 성수점 / 북촌점 매출]")
+    lines.append("[국내 온라인 + 성수점 / 북촌점 / 한남점 매출]")
     lines.append("")
 
     # ── 그래프 2: 온라인+오프라인 종합 ──
@@ -610,7 +656,7 @@ def format_report_text(data: dict) -> str:
     lines.append("2. 오프라인")
     lines.append("")
 
-    for store_name, store_key in [("성수점", "성수"), ("북촌점", "북촌")]:
+    for store_name, store_key in [("성수점", "성수"), ("북촌점", "북촌"), ("한남점", "한남")]:
         ch = data["channels"][store_name]
         lines.append(f"[{store_name}]")
         lines.append(f"매출: {_fmt_won(ch['sales'])}{_fmt_diff_won(ch['sales'], ch['last_week_sales'])}")
@@ -641,7 +687,7 @@ def format_report_text(data: dict) -> str:
         else:
             lines.append("결제건수: (수동 입력)")
 
-        # 외국인 비중 (서원님 주간보고)
+        # 외국인 비중 (서원님 주간보고) — 한남점은 아직 데이터 없음
         country_line = _country_breakdown_from_weekly(
             data["country"].get(store_key, {})
         )
@@ -690,8 +736,8 @@ def format_report_html(data: dict) -> str:
         parts.append(f'<li {S}>특이사항<ul><li {S}>(수동 입력)</li></ul></li>')
     parts.append('</ul>')
 
-    # ── [국내 온라인 + 성수점 / 북촌점 매출] ──
-    parts.append(f'<b {S}>[국내 온라인 + 성수점 / 북촌점 매출]</b><br><br>')
+    # ── [국내 온라인 + 성수점 / 북촌점 / 한남점 매출] ──
+    parts.append(f'<b {S}>[국내 온라인 + 성수점 / 북촌점 / 한남점 매출]</b><br><br>')
     parts.append(f'<span {S}>(그래프)</span><br><br>')
 
     # ── 1. 국내 온라인 ──
@@ -712,7 +758,7 @@ def format_report_html(data: dict) -> str:
     # ── 2. 오프라인 ──
     parts.append(f'<b {S}>2. 오프라인</b><br><br>')
 
-    for store_name, store_key in [("성수점", "성수"), ("북촌점", "북촌")]:
+    for store_name, store_key in [("성수점", "성수"), ("북촌점", "북촌"), ("한남점", "한남")]:
         ch = data["channels"][store_name]
         parts.append(f'<b {S}>[{store_name}]</b><br>')
         parts.append('<ul>')
@@ -742,7 +788,7 @@ def format_report_html(data: dict) -> str:
                 count_diff = f" (전주비 {sign}{diff:,}건)"
             parts.append(f'<li {S}>결제건수: {count:,}건{count_diff}</li>')
 
-        # 외국인 비중 (서원님 주간보고)
+        # 외국인 비중 (서원님 주간보고) — 한남점은 아직 데이터 없음
         country_line = _country_breakdown_from_weekly(
             data["country"].get(store_key, {})
         )
