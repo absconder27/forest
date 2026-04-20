@@ -1,6 +1,16 @@
 ---
 name: telegram-sync
-description: 텔레그램 3봇 시스템 — 다던져봇(할일 캡처), 오늘의할일봇(발송), 영감창고봇(영감 캡처+조회). "텔레그램 동기화", "텔레그램 할일", "telegram sync", "영감" 등 언급 시 자동 실행.
+description: 텔레그램 3봇 시스템 — 다던져봇(할일 캡처), 오늘의할일봇(발송), 영감창고봇(영감 캡처+조회). "텔레그램 동기화", "텔레그램 할일", "telegram sync", "영감", "다던져봇", "영감창고봇" 등 언급 시 자동 실행. ※ Daily Briefing/Inbox/단순 전송은 telegram-handler 사용.
+triggers:
+  - "텔레그램 동기화"
+  - "텔레그램 할일"
+  - "telegram sync"
+  - "영감"
+  - "영감 저장"
+  - "영감 보여줘"
+  - "다던져봇"
+  - "영감창고봇"
+  - "오늘의할일봇"
 allowed-tools: Bash, Read, Edit
 ---
 

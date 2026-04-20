@@ -1,13 +1,13 @@
 ---
 name: telegram-handler
-description: 텔레그램 메시지 전송/수신 관리
+description: 텔레그램 봇 메시지 전송/수신 (Daily Briefing 발송, Inbox 수집, 단순 텍스트 전송). "텔레그램 브리핑", "텔레그램 확인", "텔레그램 인박스", "텔레그램으로 보내", "daily briefing 텔레그램", "telegram daily", "telegram inbox" 등을 언급하면 자동 실행. ※ 할일 캡처/영감 수집 3봇 시스템은 telegram-sync 사용.
 triggers:
-  - "텔레그램"
-  - "telegram"
   - "텔레그램 보내"
   - "텔레그램 확인"
   - "텔레그램 브리핑"
   - "텔레그램 인박스"
+  - "텔레그램으로"
+  - "daily briefing 텔레그램"
   - "telegram daily"
   - "telegram inbox"
 allowed-tools: Bash, Read, Write, Edit
