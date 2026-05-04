@@ -9,12 +9,16 @@
     python3 daily_sales_report.py                    # 어제 기준 리포트 생성
     python3 daily_sales_report.py --date 2026-03-15  # 특정 날짜 리포트
     python3 daily_sales_report.py --send-email       # 생성 + 이메일 발송
+    python3 daily_sales_report.py --send-slack       # 생성 + 슬랙 발송
 """
 
+import os
 import sys
 import json
 import argparse
 import base64
+import urllib.request
+import urllib.error
 from typing import Optional
 from pathlib import Path
 from datetime import datetime, timedelta
@@ -64,7 +68,7 @@ def _parse_store_dates(date_row: list, year: int) -> list:
         if not val or not isinstance(val, str):
             dates.append("")
             continue
-        m = re.match(r"(\d{2})/(\d{2})", str(val))
+        m = re.match(r"(\d{1,2})/(\d{1,2})", str(val))
         if m:
             month, day = int(m.group(1)), int(m.group(2))
             # 월이 1-2월이면 연도 그대로, 아니면 연도 그대로
@@ -75,7 +79,7 @@ def _parse_store_dates(date_row: list, year: int) -> list:
 
 
 def fetch_store_detail(target_date: datetime) -> dict:
-    """오프라인(성수점/북촌점/한남점) 탭에서 일매출/건단가/결제건수를 가져옵니다.
+    """오프라인(성수점/안국점/한남점) 탭에서 일매출/건단가/결제건수를 가져옵니다.
 
     Returns:
         {
@@ -90,7 +94,7 @@ def fetch_store_detail(target_date: datetime) -> dict:
     year = target_date.year
     result = {}
 
-    for tab, store_name in [("오프라인(성수점)", "성수점"), ("오프라인(북촌점)", "북촌점"), ("오프라인(한남점)", "한남점")]:
+    for tab, store_name in [("오프라인(성수점)", "성수점"), ("오프라인(안국점)", "안국점"), ("오프라인(한남점)", "한남점")]:
         entry = {
             "dates": [], "건단가": [], "결제건수": [],
             "sales_dates": [], "일매출": [],
@@ -131,6 +135,49 @@ def fetch_store_detail(target_date: datetime) -> dict:
         result[store_name] = entry
 
     return result
+
+
+def fetch_integrated_online_sales(target_date: datetime) -> dict:
+    """매출통합 탭의 '온라인 매출' 행에서 자사몰 포함 통합 일매출을 가져옵니다.
+
+    메인 탭(26년 X월)의 네이버+쿠팡+컬리 합산은 자사몰 등이 빠지므로,
+    경영진 보고용 정답은 매출통합 탭의 통합값을 사용합니다.
+
+    Returns:
+        {"today": 2.37965, "last_week": 2.33813}  # 단위: 백만원
+    """
+    sheets = get_service("sheets")
+    year = target_date.year
+    target_str = target_date.strftime("%Y-%m-%d")
+    last_week_str = (target_date - timedelta(days=7)).strftime("%Y-%m-%d")
+
+    try:
+        data = sheets.spreadsheets().values().get(
+            spreadsheetId=DAILY_REPORT_ID,
+            range="'매출통합'!A22:CZ23",
+            valueRenderOption="UNFORMATTED_VALUE",
+        ).execute()
+        rows = data.get("values", [])
+        if len(rows) < 2:
+            return {"today": None, "last_week": None}
+
+        date_row = rows[0]
+        online_row = rows[1]
+        dates = _parse_store_dates(date_row[2:], year)
+        sales = [_safe_float(v) for v in online_row[2:]]
+
+        today_val = None
+        lw_val = None
+        for i, d in enumerate(dates):
+            if d == target_str and i < len(sales):
+                today_val = sales[i]
+            if d == last_week_str and i < len(sales):
+                lw_val = sales[i]
+
+        return {"today": today_val, "last_week": lw_val}
+    except Exception as e:
+        print(f"[경고] 매출통합 온라인 매출 조회 실패: {e}", file=sys.stderr)
+        return {"today": None, "last_week": None}
 
 
 def fetch_online_detail(target_date: datetime) -> dict:
@@ -216,7 +263,7 @@ def fetch_weekly_foreign_breakdown() -> dict:
     Returns:
         {
             "성수": {"일본": "60%", "일본_전주비": "-2%", "대만": "22%", "대만_전주비": "-%"},
-            "북촌": {"일본": "56%", ...},
+            "안국": {"일본": "56%", ...},
         }
     """
     import re
@@ -238,7 +285,7 @@ def fetch_weekly_foreign_breakdown() -> dict:
         blocks = [b.strip() for b in blocks if b.strip()]
 
         if not blocks:
-            return {"성수": {}, "북촌": {}}
+            return {"성수": {}, "안국": {}}
 
         # 전주비가 모두 채워진 블록 사용 (최신 블록이 미완성일 수 있음)
         latest = None
@@ -257,7 +304,7 @@ def fetch_weekly_foreign_breakdown() -> dict:
 
         result = {}
 
-        for section_num, store_key in [("5", "성수"), ("6", "북촌")]:
+        for section_num, store_key in [("5", "성수"), ("6", "안국")]:
             pattern = (
                 rf"{section_num}\.\s*{store_key}점.*?"
                 r"일본\s*(\d+)%\(전주비\s*([+\-]?\d*)%?\).*?"
@@ -284,7 +331,7 @@ def fetch_weekly_foreign_breakdown() -> dict:
         return result
     except Exception as e:
         print(f"[경고] 주간보고 외국인 비중 조회 실패: {e}", file=sys.stderr)
-        return {"성수": {}, "북촌": {}}
+        return {"성수": {}, "안국": {}}
 
 
 def fetch_monthly_data_api(target_date: datetime) -> dict:
@@ -332,8 +379,8 @@ def fetch_monthly_data_api(target_date: datetime) -> dict:
             dates.append("")
 
     # 채널별 목표 (rows 6-11)
-    channel_rows_target = {6: "성수점", 7: "북촌점", 8: "한남점", 9: "네이버", 10: "쿠팡", 11: "컬리", 12: "기타"}
-    channel_rows_actual = {16: "성수점", 17: "북촌점", 18: "한남점", 19: "네이버", 20: "쿠팡", 21: "컬리", 22: "기타"}
+    channel_rows_target = {6: "성수점", 7: "안국점", 8: "한남점", 9: "네이버", 10: "쿠팡", 11: "컬리", 12: "기타"}
+    channel_rows_actual = {16: "성수점", 17: "안국점", 18: "한남점", 19: "네이버", 20: "쿠팡", 21: "컬리", 22: "기타"}
 
     targets = {}
     monthly_targets = {}
@@ -390,7 +437,7 @@ def compute_report(target_date: datetime) -> dict:
             break
 
     # 2. 채널별 당일 매출 & 전주비
-    channels = ["성수점", "북촌점", "한남점", "네이버", "쿠팡", "컬리", "기타"]
+    channels = ["성수점", "안국점", "한남점", "네이버", "쿠팡", "컬리", "기타"]
     channel_data = {}
 
     for ch in channels:
@@ -419,10 +466,10 @@ def compute_report(target_date: datetime) -> dict:
         }
 
     # 3. 오프라인 탭에서 일매출/건단가/결제건수 읽기
-    # 성수/북촌/한남 매출은 26년 X월 메인 탭보다 오프라인 탭의 일매출 행이
+    # 성수/안국/한남 매출은 26년 X월 메인 탭보다 오프라인 탭의 일매출 행이
     # 더 먼저 채워지므로 여기 값으로 덮어씁니다 (MTD 누계는 메인 탭 유지).
     store_detail = fetch_store_detail(target_date)
-    for store_name in ["성수점", "북촌점", "한남점"]:
+    for store_name in ["성수점", "안국점", "한남점"]:
         detail = store_detail.get(store_name, {})
         detail_dates = detail.get("dates", [])
         prices = detail.get("건단가", [])
@@ -461,14 +508,14 @@ def compute_report(target_date: datetime) -> dict:
                 break
 
         if detail_idx is not None:
-            channel_data[store_name]["건단가"] = int(prices[detail_idx]) if detail_idx < len(prices) else None
+            channel_data[store_name]["건단가"] = round(prices[detail_idx]) if detail_idx < len(prices) else None
             channel_data[store_name]["결제건수"] = counts[detail_idx] if detail_idx < len(counts) else None
         else:
             channel_data[store_name]["건단가"] = None
             channel_data[store_name]["결제건수"] = None
 
         if lw_detail_idx is not None:
-            channel_data[store_name]["건단가_전주"] = int(prices[lw_detail_idx]) if lw_detail_idx < len(prices) else None
+            channel_data[store_name]["건단가_전주"] = round(prices[lw_detail_idx]) if lw_detail_idx < len(prices) else None
             channel_data[store_name]["결제건수_전주"] = counts[lw_detail_idx] if lw_detail_idx < len(counts) else None
         else:
             channel_data[store_name]["건단가_전주"] = None
@@ -515,6 +562,9 @@ def compute_report(target_date: datetime) -> dict:
     if roas_idx is not None and roas_idx < len(roas_list):
         roas_value = roas_list[roas_idx]
 
+    # 5-1. 통합 온라인 매출 (매출통합 탭, 자사몰 포함)
+    integrated_online = fetch_integrated_online_sales(target_date)
+
     # 6. 날씨
     weather = fetch_weather(target_date)
 
@@ -541,6 +591,8 @@ def compute_report(target_date: datetime) -> dict:
         "country": country_data,
         "last_week_country": last_week_country,
         "roas": roas_value,
+        "online_total_integrated": integrated_online.get("today"),
+        "online_total_integrated_lw": integrated_online.get("last_week"),
         "weather": weather,
         "lotte_usd": lotte_usd,
         "lotte_krw": lotte_krw,
@@ -626,7 +678,7 @@ def format_report_text(data: dict) -> str:
         lines.append("   (수동 입력)")
     lines.append("")
 
-    lines.append("[국내 온라인 + 성수점 / 북촌점 / 한남점 매출]")
+    lines.append("[국내 온라인 + 성수점 / 안국점 / 한남점 매출]")
     lines.append("")
 
     # ── 그래프 2: 온라인+오프라인 종합 ──
@@ -634,11 +686,15 @@ def format_report_text(data: dict) -> str:
     lines.append("")
 
     # ── 1. 국내 온라인 ──
-    online_channels = ["네이버", "쿠팡", "컬리"]
-    online_total = sum(data["channels"][ch]["sales"] for ch in online_channels)
-    online_lw = None
-    if all(data["channels"][ch]["last_week_sales"] is not None for ch in online_channels):
-        online_lw = sum(data["channels"][ch]["last_week_sales"] for ch in online_channels)
+    if data.get("online_total_integrated") is not None:
+        online_total = data["online_total_integrated"]
+        online_lw = data.get("online_total_integrated_lw")
+    else:
+        online_channels = ["네이버", "쿠팡", "컬리"]
+        online_total = sum(data["channels"][ch]["sales"] for ch in online_channels)
+        online_lw = None
+        if all(data["channels"][ch]["last_week_sales"] is not None for ch in online_channels):
+            online_lw = sum(data["channels"][ch]["last_week_sales"] for ch in online_channels)
 
     lines.append("1. 국내 온라인")
     lines.append(f"매출: {_fmt_won(online_total)}")
@@ -656,7 +712,7 @@ def format_report_text(data: dict) -> str:
     lines.append("2. 오프라인")
     lines.append("")
 
-    for store_name, store_key in [("성수점", "성수"), ("북촌점", "북촌"), ("한남점", "한남")]:
+    for store_name, store_key in [("성수점", "성수"), ("안국점", "안국"), ("한남점", "한남")]:
         ch = data["channels"][store_name]
         lines.append(f"[{store_name}]")
         lines.append(f"매출: {_fmt_won(ch['sales'])}{_fmt_diff_won(ch['sales'], ch['last_week_sales'])}")
@@ -736,13 +792,16 @@ def format_report_html(data: dict) -> str:
         parts.append(f'<li {S}>특이사항<ul><li {S}>(수동 입력)</li></ul></li>')
     parts.append('</ul>')
 
-    # ── [국내 온라인 + 성수점 / 북촌점 / 한남점 매출] ──
-    parts.append(f'<b {S}>[국내 온라인 + 성수점 / 북촌점 / 한남점 매출]</b><br><br>')
+    # ── [국내 온라인 + 성수점 / 안국점 / 한남점 매출] ──
+    parts.append(f'<b {S}>[국내 온라인 + 성수점 / 안국점 / 한남점 매출]</b><br><br>')
     parts.append(f'<span {S}>(그래프)</span><br><br>')
 
     # ── 1. 국내 온라인 ──
-    online_channels = ["네이버", "쿠팡", "컬리"]
-    online_total = sum(data["channels"][ch]["sales"] for ch in online_channels)
+    if data.get("online_total_integrated") is not None:
+        online_total = data["online_total_integrated"]
+    else:
+        online_channels = ["네이버", "쿠팡", "컬리"]
+        online_total = sum(data["channels"][ch]["sales"] for ch in online_channels)
 
     parts.append(f'<b {S}>1. 국내 온라인</b><br>')
     parts.append('<ul>')
@@ -758,7 +817,7 @@ def format_report_html(data: dict) -> str:
     # ── 2. 오프라인 ──
     parts.append(f'<b {S}>2. 오프라인</b><br><br>')
 
-    for store_name, store_key in [("성수점", "성수"), ("북촌점", "북촌"), ("한남점", "한남")]:
+    for store_name, store_key in [("성수점", "성수"), ("안국점", "안국"), ("한남점", "한남")]:
         ch = data["channels"][store_name]
         parts.append(f'<b {S}>[{store_name}]</b><br>')
         parts.append('<ul>')
@@ -817,6 +876,101 @@ def format_report_html(data: dict) -> str:
     return "\n".join(parts)
 
 
+def format_report_slack(data: dict) -> str:
+    """슬랙 mrkdwn 포맷 리포트 (이메일 대비 압축, 그래프/서명 생략)."""
+    d = data["date"]
+    date_display = f"{d.month}/{d.day}({data['weekday']})"
+
+    lines = []
+    lines.append(f"*[뉴믹스 일간매출] {date_display}*")
+
+    weather = data.get("weather")
+    if weather:
+        lines.append(f"• 날씨: {weather}")
+
+    lotte_usd = data.get("lotte_usd")
+    lotte_krw = data.get("lotte_krw")
+    if lotte_usd and lotte_krw:
+        lines.append(f"• 롯데면세점 명동: {lotte_usd:,}불 (한화 약 {lotte_krw}백만)")
+
+    lines.append("")
+
+    # 1. 국내 온라인
+    if data.get("online_total_integrated") is not None:
+        online_total = data["online_total_integrated"]
+    else:
+        online_channels = ["네이버", "쿠팡", "컬리"]
+        online_total = sum(data["channels"][ch]["sales"] for ch in online_channels)
+    lines.append(f"*1. 국내 온라인*  {_fmt_won(online_total)}")
+    roas = data.get("roas")
+    if roas is not None and roas > 0:
+        lines.append(f"    ROAS {round(roas * 100)}%")
+
+    lines.append("")
+
+    # 2. 오프라인
+    lines.append("*2. 오프라인*")
+    for store_name, store_key in [("성수점", "성수"), ("안국점", "안국"), ("한남점", "한남")]:
+        ch = data["channels"][store_name]
+        sales_line = f"  *[{store_name}]* {_fmt_won(ch['sales'])}{_fmt_diff_won(ch['sales'], ch['last_week_sales'])}"
+        lines.append(sales_line)
+
+        price = ch.get("건단가")
+        price_lw = ch.get("건단가_전주")
+        if price is not None:
+            price_diff = ""
+            if price_lw is not None and price_lw > 0:
+                diff = price - price_lw
+                sign = "+" if diff >= 0 else ""
+                price_diff = f" (전주비 {sign}{diff:,}원)"
+            lines.append(f"    건단가 {price:,}원{price_diff}")
+
+        count = ch.get("결제건수")
+        count_lw = ch.get("결제건수_전주")
+        if count is not None:
+            count_diff = ""
+            if count_lw is not None and count_lw > 0:
+                diff = count - count_lw
+                sign = "+" if diff >= 0 else ""
+                count_diff = f" (전주비 {sign}{diff:,}건)"
+            lines.append(f"    결제건수 {count:,}건{count_diff}")
+
+        country_line = _country_breakdown_from_weekly(
+            data["country"].get(store_key, {})
+        )
+        if country_line:
+            lines.append(f"    {country_line.lstrip('ㄴ ')}")
+
+    return "\n".join(lines)
+
+
+def send_to_slack(text: str, webhook_url: Optional[str] = None) -> None:
+    """Slack Incoming Webhook으로 메시지를 발송합니다.
+
+    webhook_url 미지정 시 SLACK_WEBHOOK_SALES 환경변수를 사용합니다.
+    """
+    url = webhook_url or os.environ.get("SLACK_WEBHOOK_SALES")
+    if not url:
+        raise RuntimeError(
+            "SLACK_WEBHOOK_SALES 환경변수가 설정되어 있지 않습니다. "
+            "`export SLACK_WEBHOOK_SALES=\"https://hooks.slack.com/services/...\"` 를 먼저 설정하세요."
+        )
+
+    payload = json.dumps({"text": text}).encode("utf-8")
+    req = urllib.request.Request(
+        url,
+        data=payload,
+        headers={"Content-Type": "application/json"},
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=10) as resp:
+            body = resp.read().decode("utf-8")
+            if body.strip() != "ok":
+                raise RuntimeError(f"Slack 응답 비정상: {body}")
+    except urllib.error.HTTPError as e:
+        raise RuntimeError(f"Slack 발송 실패 (HTTP {e.code}): {e.read().decode('utf-8', errors='replace')}")
+
+
 def send_email(subject: str, html_body: str, to: str) -> dict:
     """Gmail API로 이메일을 발송합니다."""
     gmail = get_service("gmail")
@@ -845,6 +999,8 @@ def main():
     parser.add_argument("--date", help="대상 날짜 (YYYY-MM-DD, 기본: 어제)")
     parser.add_argument("--send-email", dest="send_email", action="store_true",
                         help="이메일 발송")
+    parser.add_argument("--send-slack", dest="send_slack", action="store_true",
+                        help="슬랙 발송 (SLACK_WEBHOOK_SALES 환경변수 필요)")
     parser.add_argument("--to", default="forest@grandeclipfnb.com",
                         help="수신자 이메일 (기본: 본인)")
     parser.add_argument("--json", action="store_true", help="JSON 출력")
@@ -882,6 +1038,11 @@ def main():
         html_body = format_report_html(data)
         result = send_email(subject, html_body, args.to)
         print(f"\n이메일 발송 완료: {args.to} (Message ID: {result.get('id', 'N/A')})")
+
+    if args.send_slack:
+        slack_text = format_report_slack(data)
+        send_to_slack(slack_text)
+        print("\n슬랙 발송 완료")
 
 
 if __name__ == "__main__":
