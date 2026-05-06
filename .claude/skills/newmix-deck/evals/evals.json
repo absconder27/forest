@@ -1,0 +1,26 @@
+{
+  "skill_name": "newmix-deck",
+  "evals": [
+    {
+      "id": 1,
+      "name": "brand-benchmark-minimal",
+      "prompt": "뉴믹스 스타일로 '마리아주 프레르' 티 브랜드의 역대 한정판 / 콜라보 제품을 정리한 벤치마크 발표자료 만들어줘. 이미지 포함해서. 8장 정도면 좋겠어.",
+      "expected_output": "마리아주 프레르의 공식 자료/프레스에서 이미지 URL을 수집해 다크 그리드 스타일 8장 내외의 Google Slides가 생성되어야 한다.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "urls-provided",
+      "prompt": "뉴믹스 덱 스타일로 이 제품들 소개하는 슬라이드 만들어줘. 3장만. 제목은 '2026 봄 신제품 리뷰'.\n\n이미지:\n- https://prcdn.freetls.fastly.net/release_image/25606/1685/25606-1685-d708ec98ceefe521d521f260a80e3d16-1300x900.jpg\n- https://prcdn.freetls.fastly.net/release_image/25606/1685/25606-1685-f2e06bd0545395a69ab839fd16f5813d-1300x900.jpg\n- https://prcdn.freetls.fastly.net/release_image/25606/1925/25606-1925-d241dc3ecbb37a88508808cf3ae85551-1000x692.jpg\n\n내용은 적당히 리서치해서 채워줘.",
+      "expected_output": "제공된 이미지 URL을 활용해 3장(표지+2장)의 Google Slides가 생성. 이미지 찌그러지지 않고 contain-fit으로 중앙 배치.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "name": "competitor-analysis",
+      "prompt": "뉴믹스 스타일로 스타벅스 한국의 최근 1년 간 MD 굿즈 전략 분석 발표자료 만들어. 이미지 포함, 10장 이내.",
+      "expected_output": "스타벅스 코리아 공식/보도자료에서 이미지와 정보를 수집하여 다크 그리드 스타일 10장 이내 덱을 생성. grid 슬라이드에 MD 제품 이미지가 정상 배치.",
+      "files": []
+    }
+  ]
+}
