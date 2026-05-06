@@ -1,0 +1,804 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>newmix 통합 대시보드</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
+<style>
+  :root {
+    --bg: #000000;
+    --surface: #0E0E0E;
+    --line: rgba(255, 255, 255, 0.10);
+    --line-strong: rgba(255, 255, 255, 0.22);
+    --ink: #FFFFFF;
+    --ink-sub: rgba(255, 255, 255, 0.55);
+    --ink-mute: rgba(255, 255, 255, 0.32);
+
+    /* Toned-down palette */
+    --c-mustard: #C9A641;
+    --c-olive:   #6B6A3A;
+    --c-clay:    #B07258;
+    --c-sage:    #8A9A7B;
+    --c-cream:   #D9CFB8;
+    --c-plum:    #4A1F2A;
+    --c-charcoal:#1F1F1F;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.5;
+  }
+
+  body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; cursor: pointer; color: inherit; background: none; border: none; }
+
+  .display {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+  }
+
+  /* ===== Top Nav ===== */
+  nav.top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 48px;
+    border-bottom: 1px solid var(--line);
+  }
+  nav.top .logo {
+    display: inline-flex;
+    align-items: center;
+  }
+  nav.top .logo img {
+    height: 176px;
+    width: auto;
+    display: block;
+  }
+  nav.top .menu {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    font-size: 13px;
+    color: var(--ink-sub);
+    font-weight: 500;
+  }
+  nav.top .menu .active { color: var(--ink); }
+  nav.top .menu .add-btn {
+    color: var(--ink);
+    border: 1px solid var(--line-strong);
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 500;
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+  nav.top .menu .add-btn:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: var(--ink);
+  }
+
+  /* ===== Hero ===== */
+  .hero {
+    padding: 80px 48px 56px;
+    max-width: 1280px;
+    width: 100%;
+    margin: 0 auto;
+  }
+  .hero h1 {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-weight: 700;
+    font-size: clamp(36px, 4.4vw, 56px);
+    line-height: 1.0;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    text-transform: none;
+  }
+  .hero .lede {
+    margin-top: 18px;
+    font-size: 14px;
+    color: var(--ink-sub);
+    letter-spacing: 0.2px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .hero .count-pill {
+    border: 1px solid var(--line);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    color: var(--ink);
+    letter-spacing: 0.4px;
+  }
+
+  /* ===== Grid ===== */
+  main {
+    flex: 1;
+    padding: 0 48px 80px;
+    max-width: 1280px;
+    width: 100%;
+    margin: 0 auto;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  /* ===== Card ===== */
+  .card {
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    transition: transform 0.25s ease;
+  }
+  .card:hover { transform: translateY(-4px); }
+  .card .visual {
+    aspect-ratio: 4 / 3;
+    border-radius: 4px;
+    padding: 26px 26px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    position: relative;
+    transition: filter 0.25s ease;
+  }
+  .card:hover .visual { filter: brightness(1.04); }
+
+  .card .v-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .card .badge {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.85);
+    color: #FFFFFF;
+  }
+  .card .badge.on-dark {
+    background: rgba(255, 255, 255, 0.92);
+    color: #000000;
+  }
+  .card .v-headline {
+    font-size: clamp(28px, 3.2vw, 44px);
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+  }
+  .card .v-sub {
+    margin-top: 12px;
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+  }
+
+  /* visual variants — toned-down palette */
+  .visual.var-mustard  { background: var(--c-mustard);  color: #1A1408; }
+  .visual.var-olive    { background: var(--c-olive);    color: #F2EFE0; }
+  .visual.var-clay     { background: var(--c-clay);     color: #FFF6F0; }
+  .visual.var-sage     { background: var(--c-sage);     color: #14180F; }
+  .visual.var-cream    { background: var(--c-cream);    color: #1A1410; }
+  .visual.var-plum     { background: var(--c-plum);     color: #F2EBDD; }
+  .visual.var-charcoal { background: var(--c-charcoal); color: var(--ink); border: 1px solid var(--line); }
+
+  /* placeholder */
+  .card.placeholder { cursor: default; }
+  .card.placeholder:hover { transform: none; }
+  .card.placeholder .visual {
+    background: transparent;
+    border: 1px dashed var(--line-strong);
+    color: var(--ink-mute);
+  }
+  .card.placeholder:hover .visual { filter: none; }
+  .card.placeholder .badge {
+    background: transparent;
+    border: 1px solid var(--line-strong);
+    color: var(--ink-mute);
+  }
+  .card.placeholder .v-headline,
+  .card.placeholder .v-sub {
+    color: var(--ink-mute);
+  }
+
+  /* caption */
+  .caption {
+    padding: 0 2px;
+    position: relative;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .caption h2 {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+    color: var(--ink);
+    min-width: 0;
+    flex: 1;
+  }
+  .caption .owner {
+    font-size: 12.5px;
+    color: var(--ink-sub);
+    letter-spacing: 0.2px;
+    flex-shrink: 0;
+    text-align: right;
+  }
+  .card.placeholder .caption h2,
+  .card.placeholder .caption .owner {
+    color: var(--ink-mute);
+  }
+
+  /* card actions (edit / remove) */
+  .card .actions {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    display: flex;
+    gap: 6px;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    z-index: 2;
+  }
+  .card:hover .actions,
+  .card:focus-within .actions { opacity: 1; }
+  .icon-btn {
+    width: 28px; height: 28px;
+    background: rgba(0, 0, 0, 0.6);
+    color: #FFFFFF;
+    border-radius: 999px;
+    display: grid; place-items: center;
+    transition: background 0.2s ease, transform 0.15s ease;
+  }
+  .visual.var-charcoal .icon-btn,
+  .visual.var-plum .icon-btn,
+  .visual.var-olive .icon-btn,
+  .visual.var-clay .icon-btn {
+    background: rgba(255, 255, 255, 0.18);
+  }
+  .icon-btn:hover { background: rgba(0, 0, 0, 0.88); transform: translateY(-1px); }
+  .icon-btn svg { width: 14px; height: 14px; }
+
+  /* ===== Dialog ===== */
+  dialog {
+    border: 1px solid var(--line-strong);
+    padding: 0;
+    border-radius: 6px;
+    background: #0E0E0E;
+    color: var(--ink);
+    max-width: 460px;
+    width: calc(100% - 32px);
+  }
+  dialog::backdrop { background: rgba(0, 0, 0, 0.7); }
+  .dlg-inner { padding: 30px 30px 26px; }
+  .dlg-inner h3 {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+    margin-bottom: 4px;
+  }
+  .dlg-inner .dlg-sub {
+    font-size: 12.5px;
+    color: var(--ink-sub);
+    margin-bottom: 22px;
+  }
+  .field { margin-bottom: 14px; }
+  .field label {
+    display: block;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--ink-sub);
+    margin-bottom: 6px;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+  }
+  .field input,
+  .field textarea {
+    width: 100%;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 11px 12px;
+    font: inherit;
+    font-size: 14px;
+    color: var(--ink);
+    background: #1A1A1A;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+  .field input:focus,
+  .field textarea:focus {
+    outline: none;
+    border-color: var(--ink);
+    background: #1F1F1F;
+  }
+  .field textarea { resize: vertical; min-height: 60px; }
+
+  .swatches {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .swatch {
+    width: 36px;
+    height: 36px;
+    border-radius: 4px;
+    border: 2px solid transparent;
+    box-shadow: 0 0 0 1px var(--line) inset;
+    transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    padding: 0;
+    cursor: pointer;
+  }
+  .swatch:hover { transform: translateY(-1px); }
+  .swatch.selected {
+    border-color: var(--ink);
+    transform: translateY(-1px);
+    box-shadow: 0 0 0 1px transparent inset;
+  }
+  .dlg-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .btn {
+    padding: 10px 18px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 600;
+    border: 1px solid transparent;
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  }
+  .btn-ghost {
+    background: transparent;
+    color: var(--ink-sub);
+    border-color: var(--line);
+  }
+  .btn-ghost:hover { color: var(--ink); border-color: var(--line-strong); }
+  .btn-primary {
+    background: var(--ink);
+    color: #000000;
+  }
+  .btn-primary:hover { background: #DCDCDC; }
+
+  /* ===== Footer ===== */
+  footer {
+    padding: 24px 48px 32px;
+    text-align: center;
+    font-size: 11.5px;
+    color: var(--ink-mute);
+    letter-spacing: 0.4px;
+    border-top: 1px solid var(--line);
+  }
+  footer kbd {
+    font-family: inherit;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    padding: 1px 6px;
+    font-size: 11px;
+    color: var(--ink);
+  }
+  .link-btn {
+    color: var(--ink-mute);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    font-size: inherit;
+    letter-spacing: inherit;
+    padding: 0;
+    transition: color 0.15s ease;
+  }
+  .link-btn:hover { color: var(--ink); }
+
+  /* ===== Responsive ===== */
+  @media (max-width: 1024px) {
+    .grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 640px) {
+    nav.top { padding: 18px 20px; }
+    nav.top .menu { gap: 14px; }
+    .hero { padding: 48px 20px 32px; }
+    main { padding: 0 20px 48px; }
+    .grid { grid-template-columns: 1fr; gap: 20px; }
+    .card .visual { padding: 24px; }
+    footer { padding: 20px 20px 24px; }
+  }
+</style>
+</head>
+<body>
+  <nav class="top">
+    <div class="logo"><img src="newmix-logo.png" alt="newmix" /></div>
+    <div class="menu">
+      <span class="active">Dashboards</span>
+      <button type="button" class="add-btn" id="addBtn">＋ 추가</button>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <h1>Dashboards</h1>
+    <div class="lede">
+      <span class="count-pill"><span id="count">0</span> / <span id="total">6</span> CONNECTED</span>
+      <span id="updated"></span>
+    </div>
+  </section>
+
+  <main>
+    <section class="grid" id="grid"></section>
+  </main>
+
+  <footer>
+    카드를 클릭하면 새 탭에서 열립니다 · <kbd>Enter</kbd> 첫 카드 열기
+    · <button type="button" id="resetBtn" class="link-btn">기본값으로 리셋</button>
+  </footer>
+
+  <dialog id="addDialog">
+    <form method="dialog" class="dlg-inner" id="addForm">
+      <h3 id="dlgTitle">새 대시보드 추가</h3>
+      <div class="dlg-sub" id="dlgSub">URL을 넣으면 카드가 자동으로 생성됩니다. 이 기기에만 저장됩니다.</div>
+
+      <div class="field">
+        <label for="f-title">제목</label>
+        <input id="f-title" type="text" required maxlength="40" placeholder="예: 운영 대시보드" />
+      </div>
+      <div class="field">
+        <label for="f-url">URL</label>
+        <input id="f-url" type="url" required placeholder="https://..." />
+      </div>
+      <div class="field">
+        <label for="f-tag">태그 <span style="text-transform:none;color:var(--ink-mute)">(선택)</span></label>
+        <input id="f-tag" type="text" maxlength="24" placeholder="예: Operations" />
+      </div>
+      <div class="field">
+        <label for="f-owner">관리자 <span style="text-transform:none;color:var(--ink-mute)">(선택)</span></label>
+        <input id="f-owner" type="text" maxlength="24" placeholder="예: 김규림" />
+      </div>
+      <div class="field">
+        <label for="f-headline">카드 비주얼 텍스트 <span style="text-transform:none;color:var(--ink-mute)">(선택, 짧게)</span></label>
+        <input id="f-headline" type="text" maxlength="22" placeholder="예: OPS × LIVE" />
+      </div>
+      <div class="field">
+        <label>썸네일 컬러</label>
+        <div class="swatches" id="swatches">
+          <button type="button" class="swatch" data-variant="var-mustard"  style="background:#C9A641" aria-label="mustard"></button>
+          <button type="button" class="swatch" data-variant="var-olive"    style="background:#6B6A3A" aria-label="olive"></button>
+          <button type="button" class="swatch" data-variant="var-clay"     style="background:#B07258" aria-label="clay"></button>
+          <button type="button" class="swatch" data-variant="var-sage"     style="background:#8A9A7B" aria-label="sage"></button>
+          <button type="button" class="swatch" data-variant="var-cream"    style="background:#D9CFB8" aria-label="cream"></button>
+          <button type="button" class="swatch" data-variant="var-plum"     style="background:#4A1F2A" aria-label="plum"></button>
+          <button type="button" class="swatch" data-variant="var-charcoal" style="background:#1F1F1F" aria-label="charcoal"></button>
+        </div>
+      </div>
+      <div class="field">
+        <label for="f-desc">설명 <span style="text-transform:none;color:var(--ink-mute)">(선택)</span></label>
+        <textarea id="f-desc" maxlength="120" placeholder="한 줄 설명"></textarea>
+      </div>
+
+      <div class="dlg-actions">
+        <button type="button" class="btn btn-ghost" id="cancelBtn">취소</button>
+        <button type="submit" class="btn btn-primary">추가</button>
+      </div>
+    </form>
+  </dialog>
+
+<script>
+  const MAX_SLOTS = 6;
+  const STORAGE_KEY = "newmix-hub-cards-v3";
+  const VARIANTS = ["var-mustard", "var-olive", "var-clay", "var-sage", "var-cream", "var-plum", "var-charcoal"];
+  const DEFAULT_VARIANT = "var-mustard";
+  const DARK_VARIANTS = new Set(["var-olive", "var-clay", "var-plum", "var-charcoal"]);
+
+  // Seed cards — used on first visit or after reset
+  const SEED_CARDS = [
+    {
+      title: "뉴믹스 매출/재고 대시보드",
+      tag: "Sales × Inventory",
+      headline: "SALES\n× STOCK",
+      desc: "매장별 일·월 매출과 재고 현황",
+      url: "https://newmix-dash.netlify.app/",
+      variant: "var-mustard",
+    },
+    {
+      title: "뉴믹스 마케팅×매출 대시보드",
+      tag: "Marketing × Sales",
+      headline: "MARKETING\n× SALES",
+      desc: "캠페인·이벤트와 매출의 상관 분석",
+      url: "https://deploy-nu-vert.vercel.app/",
+      variant: "var-plum",
+    },
+  ];
+
+  function loadCards() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw === null) {
+        saveCards(SEED_CARDS);
+        return [...SEED_CARDS];
+      }
+      const arr = JSON.parse(raw);
+      return Array.isArray(arr) ? arr : [];
+    } catch {
+      return [];
+    }
+  }
+  function saveCards(arr) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(arr));
+  }
+  function resetCards() {
+    saveCards(SEED_CARDS);
+  }
+  function isValidUrl(u) {
+    try {
+      const p = new URL(u);
+      return p.protocol === "http:" || p.protocol === "https:";
+    } catch { return false; }
+  }
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, (c) => ({
+      "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+    }[c]));
+  }
+  function hostname(url) {
+    try { return new URL(url).hostname.replace(/^www\./, ""); } catch { return ""; }
+  }
+  function openUrl(url) {
+    window.open(url, "_blank", "noopener,noreferrer");
+  }
+
+  const grid = document.getElementById("grid");
+  const countEl = document.getElementById("count");
+  const totalEl = document.getElementById("total");
+  const updatedEl = document.getElementById("updated");
+
+  function render() {
+    const cards = loadCards().slice(0, MAX_SLOTS);
+    const placeholders = Math.max(0, MAX_SLOTS - cards.length);
+
+    grid.innerHTML = "";
+
+    cards.forEach((d, i) => {
+      const variant = d.variant && VARIANTS.includes(d.variant)
+        ? d.variant
+        : VARIANTS[i % VARIANTS.length];
+      const isOnDark = DARK_VARIANTS.has(variant);
+
+      const card = document.createElement("article");
+      card.className = "card";
+      card.tabIndex = 0;
+
+      const headlineHTML = d.headline
+        ? escapeHtml(d.headline).replace(/\n/g, "<br>")
+        : escapeHtml(d.title);
+
+      card.innerHTML = `
+        <div class="visual ${variant}">
+          <div class="actions">
+            <button class="icon-btn edit" type="button" aria-label="편집" data-idx="${i}">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4 12.5-12.5z"/></svg>
+            </button>
+            <button class="icon-btn remove" type="button" aria-label="삭제" data-idx="${i}">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+            </button>
+          </div>
+          <div class="v-top">
+            ${d.tag ? `<span class="badge ${isOnDark ? "on-dark" : ""}">${escapeHtml(d.tag)}</span>` : "<span></span>"}
+          </div>
+          <div>
+            <div class="v-headline display">${headlineHTML}</div>
+            ${d.desc ? `<div class="v-sub">${escapeHtml(d.desc)}</div>` : ""}
+          </div>
+        </div>
+        <div class="caption">
+          <h2>${escapeHtml(d.title)}</h2>
+          ${d.owner ? `<div class="owner">${escapeHtml(d.owner)}</div>` : ""}
+        </div>
+      `;
+
+      card.addEventListener("click", (e) => {
+        if (e.target.closest(".actions")) return;
+        openUrl(d.url);
+      });
+      card.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openUrl(d.url);
+        }
+      });
+      grid.appendChild(card);
+    });
+
+    for (let i = 0; i < placeholders; i++) {
+      const ph = document.createElement("article");
+      ph.className = "card placeholder";
+      ph.setAttribute("aria-hidden", "true");
+      ph.innerHTML = `
+        <div class="visual">
+          <div class="v-top"><span class="badge">Coming Soon</span></div>
+          <div>
+            <div class="v-headline display">SOON</div>
+            <div class="v-sub">다음 부서 대시보드 자리</div>
+          </div>
+        </div>
+        <div class="caption">
+          <h2>준비중</h2>
+        </div>
+      `;
+      grid.appendChild(ph);
+    }
+
+    grid.querySelectorAll(".remove").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const idx = Number(btn.dataset.idx);
+        const arr = loadCards();
+        if (idx >= 0 && idx < arr.length) {
+          if (!confirm(`'${arr[idx].title}' 카드를 삭제할까요?`)) return;
+          arr.splice(idx, 1);
+          saveCards(arr);
+          render();
+        }
+      });
+    });
+
+    grid.querySelectorAll(".edit").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const idx = Number(btn.dataset.idx);
+        openDialogForEdit(idx);
+      });
+    });
+
+    countEl.textContent = String(cards.length);
+    totalEl.textContent = String(MAX_SLOTS);
+
+    const today = new Date();
+    const yyyy = today.getFullYear();
+    const mm = String(today.getMonth() + 1).padStart(2, "0");
+    const dd = String(today.getDate()).padStart(2, "0");
+    updatedEl.textContent = `· UPDATED ${yyyy}.${mm}.${dd}`;
+  }
+
+  // ===== Dialog =====
+  const dialog = document.getElementById("addDialog");
+  const dlgTitle = document.getElementById("dlgTitle");
+  const dlgSub = document.getElementById("dlgSub");
+  const addBtn = document.getElementById("addBtn");
+  const cancelBtn = document.getElementById("cancelBtn");
+  const form = document.getElementById("addForm");
+  const fTitle = document.getElementById("f-title");
+  const fUrl = document.getElementById("f-url");
+  const fTag = document.getElementById("f-tag");
+  const fOwner = document.getElementById("f-owner");
+  const fHeadline = document.getElementById("f-headline");
+  const fDesc = document.getElementById("f-desc");
+  const swatchesEl = document.getElementById("swatches");
+  const resetBtn = document.getElementById("resetBtn");
+
+  let selectedVariant = DEFAULT_VARIANT;
+  let editingIdx = null;
+
+  function setSelectedVariant(v) {
+    selectedVariant = VARIANTS.includes(v) ? v : DEFAULT_VARIANT;
+    swatchesEl.querySelectorAll(".swatch").forEach((s) => {
+      s.classList.toggle("selected", s.dataset.variant === selectedVariant);
+    });
+  }
+
+  swatchesEl.addEventListener("click", (e) => {
+    const btn = e.target.closest(".swatch");
+    if (!btn) return;
+    setSelectedVariant(btn.dataset.variant);
+  });
+
+  function openDialogForAdd() {
+    const cards = loadCards();
+    if (cards.length >= MAX_SLOTS) {
+      alert(`자리 ${MAX_SLOTS}개가 모두 차 있어요. 기존 카드를 삭제하면 추가할 수 있습니다.`);
+      return;
+    }
+    editingIdx = null;
+    dlgTitle.textContent = "새 대시보드 추가";
+    dlgSub.textContent = "URL을 넣으면 카드가 자동으로 생성됩니다. 이 기기에만 저장됩니다.";
+    form.reset();
+    setSelectedVariant(DEFAULT_VARIANT);
+    if (typeof dialog.showModal === "function") {
+      dialog.showModal();
+      setTimeout(() => fTitle.focus(), 50);
+    } else {
+      const url = prompt("URL");
+      const title = prompt("제목");
+      if (url && title && isValidUrl(url)) {
+        const arr = loadCards();
+        arr.push({ title, url, variant: DEFAULT_VARIANT });
+        saveCards(arr);
+        render();
+      }
+    }
+  }
+
+  function openDialogForEdit(idx) {
+    const arr = loadCards();
+    const d = arr[idx];
+    if (!d) return;
+    editingIdx = idx;
+    dlgTitle.textContent = "대시보드 수정";
+    dlgSub.textContent = "카드 정보를 변경합니다. 변경 사항은 이 기기에만 저장됩니다.";
+    form.reset();
+    fTitle.value = d.title || "";
+    fUrl.value = d.url || "";
+    fTag.value = d.tag || "";
+    fOwner.value = d.owner || "";
+    fHeadline.value = d.headline || "";
+    fDesc.value = d.desc || "";
+    setSelectedVariant(d.variant || DEFAULT_VARIANT);
+    if (typeof dialog.showModal === "function") {
+      dialog.showModal();
+      setTimeout(() => fTitle.focus(), 50);
+    }
+  }
+
+  addBtn.addEventListener("click", openDialogForAdd);
+  cancelBtn.addEventListener("click", () => dialog.close());
+
+  form.addEventListener("submit", (e) => {
+    const title = fTitle.value.trim();
+    const url = fUrl.value.trim();
+    const tag = fTag.value.trim();
+    const owner = fOwner.value.trim();
+    const headline = fHeadline.value.trim();
+    const desc = fDesc.value.trim();
+    if (!title || !isValidUrl(url)) {
+      e.preventDefault();
+      alert("제목과 올바른 URL(http/https)을 입력해 주세요.");
+      return;
+    }
+    const arr = loadCards();
+    const next = { title, url, tag, owner, headline, desc, variant: selectedVariant };
+    if (editingIdx !== null && editingIdx >= 0 && editingIdx < arr.length) {
+      arr[editingIdx] = next;
+    } else {
+      arr.push(next);
+    }
+    saveCards(arr);
+    editingIdx = null;
+    render();
+  });
+
+  resetBtn.addEventListener("click", () => {
+    if (!confirm("모든 카드를 기본값(매출/재고 + 마케팅×매출)으로 되돌릴까요? 추가/수정한 내용은 사라집니다.")) return;
+    resetCards();
+    render();
+  });
+
+  // ===== Keyboard =====
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && !dialog.open && document.activeElement === document.body) {
+      const cards = loadCards();
+      if (cards.length > 0) openUrl(cards[0].url);
+    }
+  });
+
+  render();
+</script>
+</body>
+</html>

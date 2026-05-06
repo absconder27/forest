@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>Seongsu — Store Hours Notice</title>
+<style>
+  @page { size: A4 portrait; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    background: #000; color: #fff;
+    font-family: 'Helvetica Neue', 'Apple SD Gothic Neo', 'Pretendard', -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .poster {
+    width: 210mm; height: 297mm;
+    padding: 28mm 24mm;
+    display: flex; flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    margin: 0 auto;
+  }
+
+  /* Header */
+  .top {
+    display: flex; justify-content: space-between; align-items: flex-start;
+  }
+  .logo {
+    font-size: 20px; font-weight: 700; letter-spacing: -0.02em;
+    position: relative;
+  }
+  .logo::after {
+    content: '';
+    position: absolute;
+    top: 5px; left: 43px;
+    width: 4px; height: 4px;
+    background: #fff; border-radius: 50%;
+  }
+  .tag {
+    font-size: 11px; letter-spacing: 0.25em; text-transform: uppercase;
+    color: #8A8A8A;
+    border: 1px solid #8A8A8A; padding: 6px 12px;
+  }
+
+  /* Main */
+  .main {
+    flex: 1;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 40px 0;
+  }
+  .eyebrow {
+    font-size: 13px; letter-spacing: 0.3em; text-transform: uppercase;
+    color: #8A8A8A; margin-bottom: 24px;
+  }
+  h1 {
+    font-size: 88px; font-weight: 800; letter-spacing: -0.04em;
+    line-height: 0.95; margin-bottom: 16px;
+  }
+  h1 .accent { color: #F2CBA4; }
+  .subtitle {
+    font-size: 22px; font-weight: 500; letter-spacing: -0.01em;
+    line-height: 1.4; margin-bottom: 48px; color: #ECE4D4;
+  }
+
+  /* Compare block */
+  .compare {
+    display: grid; grid-template-columns: 1fr 60px 1fr;
+    gap: 20px; align-items: stretch;
+    margin: 24px 0 40px;
+  }
+  .card {
+    border: 1px solid #2A2A2A;
+    padding: 24px 22px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    min-height: 180px;
+  }
+  .card.before { opacity: 0.55; }
+  .card.after { border-color: #fff; }
+  .card-label {
+    font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase;
+    color: #8A8A8A; margin-bottom: 14px;
+  }
+  .card.after .card-label { color: #F2CBA4; }
+  .card-days {
+    font-size: 14px; font-weight: 600; letter-spacing: 0.05em;
+    margin-bottom: 8px;
+  }
+  .card-hours {
+    font-size: 34px; font-weight: 800; letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+  .card-note {
+    font-size: 11px; color: #8A8A8A; margin-top: 10px;
+  }
+  .arrow {
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px; color: #F2CBA4; font-weight: 300;
+  }
+
+  /* Effective date */
+  .effective {
+    border-top: 1px solid #2A2A2A;
+    padding-top: 24px; margin-top: 8px;
+    display: flex; justify-content: space-between; align-items: baseline;
+  }
+  .effective-label {
+    font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase;
+    color: #8A8A8A;
+  }
+  .effective-date {
+    font-size: 28px; font-weight: 700; letter-spacing: -0.01em;
+  }
+
+  /* Message */
+  .message {
+    font-size: 13px; line-height: 1.8; color: #ECE4D4;
+    margin-top: 28px; max-width: 140mm;
+  }
+  .message strong { color: #fff; }
+
+  /* Footer */
+  .bottom {
+    border-top: 1px solid #2A2A2A; padding-top: 20px;
+    display: flex; justify-content: space-between; align-items: flex-end;
+  }
+  .store-block { display: flex; flex-direction: column; gap: 6px; }
+  .store-name { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
+  .store-addr { font-size: 11px; color: #8A8A8A; line-height: 1.6; }
+  .stamp {
+    font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase;
+    color: #8A8A8A; text-align: right; line-height: 1.8;
+  }
+  .stamp strong { color: #fff; font-weight: 700; }
+
+  @media print {
+    body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+
+<div class="poster">
+
+  <!-- Top -->
+  <div class="top">
+    <div class="logo">newmix</div>
+    <div class="tag">Seongsu · Notice</div>
+  </div>
+
+  <!-- Main -->
+  <div class="main">
+    <div class="eyebrow">Store Hours Update</div>
+    <h1>영업시간이<br>바뀝니다<span class="accent">.</span></h1>
+    <p class="subtitle">성수점을 찾아주시는 분들께 미리 안내드려요.<br>바뀐 시간에 맞춰 편히 들러주세요.</p>
+
+    <!-- Compare -->
+    <div class="compare">
+      <div class="card before">
+        <div>
+          <div class="card-label">Before · 변경 전</div>
+          <div class="card-days">MON – SUN</div>
+          <div class="card-hours">11:00<br>– 20:00</div>
+        </div>
+        <div class="card-note">기존 영업시간</div>
+      </div>
+      <div class="arrow">→</div>
+      <div class="card after">
+        <div>
+          <div class="card-label">After · 변경 후</div>
+          <div class="card-days">MON – SUN</div>
+          <div class="card-hours">10:00<br>– 21:00</div>
+        </div>
+        <div class="card-note">연장 운영</div>
+      </div>
+    </div>
+
+    <!-- Effective -->
+    <div class="effective">
+      <div class="effective-label">Effective from · 시행일</div>
+      <div class="effective-date">2026. 05. 01</div>
+    </div>
+
+    <!-- Message -->
+    <p class="message">
+      더 많은 분들이 아침과 저녁의 여유를 뉴믹스에서 보내실 수 있도록<br>
+      성수점 영업시간을 조정했습니다. <strong>문의는 매장 또는 공식 인스타그램으로</strong> 남겨주세요.
+    </p>
+  </div>
+
+  <!-- Bottom -->
+  <div class="bottom">
+    <div class="store-block">
+      <div class="store-name">Seongsu</div>
+      <div class="store-addr">
+        3, Yeonmujang 3-gil, Seongdong-gu, Seoul<br>
+        서울 성동구 연무장3길 3
+      </div>
+    </div>
+    <div class="stamp">
+      <strong>Start with mix.</strong><br>
+      newmixcoffee.com
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,838 @@
+Google Drive 중복 사진 리포트
+폴더: https://drive.google.com/drive/folders/18hxxiYOscADgSsJqLx4-4mlBjW97rjHL
+총 이미지: 390개, 중복 그룹: 10개, 삭제 가능: 261개, 확보 용량: 33.5 MB
+================================================================================
+
+[그룹 1] md5=bd501725835f448d4f63fd32c99d3263 | 253개
+  KEEP    ._newmix hannam_00067.jpg
+         id=1BhGF6nt1B0TlSDPMHez_74rnaiSvmm-1  0.00MB  created=2026-04-09T04:15:15.654Z
+         https://drive.google.com/file/d/1BhGF6nt1B0TlSDPMHez_74rnaiSvmm-1/view?usp=drivesdk
+  DELETE  ._newmix hannam_00072.jpg
+         id=1NyMQlg90fYhlUptwwB3la8ML05oom4VL  0.00MB  created=2026-04-09T04:15:15.760Z
+         https://drive.google.com/file/d/1NyMQlg90fYhlUptwwB3la8ML05oom4VL/view?usp=drivesdk
+  DELETE  ._newmix hannam_00273.jpg
+         id=1f1OngrOwDyWYnJSeWXxXNZfjGA-g8Fp_  0.00MB  created=2026-04-09T04:15:15.780Z
+         https://drive.google.com/file/d/1f1OngrOwDyWYnJSeWXxXNZfjGA-g8Fp_/view?usp=drivesdk
+  DELETE  ._newmix hannam_00463.jpg
+         id=14F6JP1gwwmvLP1EzvFL8GJTKgG9PhocW  0.00MB  created=2026-04-09T04:15:15.803Z
+         https://drive.google.com/file/d/14F6JP1gwwmvLP1EzvFL8GJTKgG9PhocW/view?usp=drivesdk
+  DELETE  ._newmix hannam_00267.jpg
+         id=1jwe897HtkTlKCJvLyfBimjCSk6IIWLtm  0.00MB  created=2026-04-09T04:15:15.845Z
+         https://drive.google.com/file/d/1jwe897HtkTlKCJvLyfBimjCSk6IIWLtm/view?usp=drivesdk
+  DELETE  ._newmix hannam_00500.jpg
+         id=1T1UIpp5aSgmJezLtURh12T7A7j0x5QFb  0.00MB  created=2026-04-09T04:15:15.869Z
+         https://drive.google.com/file/d/1T1UIpp5aSgmJezLtURh12T7A7j0x5QFb/view?usp=drivesdk
+  DELETE  ._newmix hannam_09732.jpg
+         id=1WeXR9Y5O9wBxnmL6hY8VOvt-SDrWXRLT  0.00MB  created=2026-04-09T04:15:15.894Z
+         https://drive.google.com/file/d/1WeXR9Y5O9wBxnmL6hY8VOvt-SDrWXRLT/view?usp=drivesdk
+  DELETE  ._newmix hannam_09083.jpg
+         id=12oT0IqRppgdDxlnNuMewzFyICQR4pldV  0.00MB  created=2026-04-09T04:15:15.900Z
+         https://drive.google.com/file/d/12oT0IqRppgdDxlnNuMewzFyICQR4pldV/view?usp=drivesdk
+  DELETE  ._newmix hannam_00853.jpg
+         id=1g4S_XypwtL34sXglUKgMBtaCyEj4pmlZ  0.00MB  created=2026-04-09T04:15:15.917Z
+         https://drive.google.com/file/d/1g4S_XypwtL34sXglUKgMBtaCyEj4pmlZ/view?usp=drivesdk
+  DELETE  ._newmix hannam_09690.jpg
+         id=16CuOvrcYVnSF8rYoWUVX8qOkNA42FmO-  0.00MB  created=2026-04-09T04:15:15.934Z
+         https://drive.google.com/file/d/16CuOvrcYVnSF8rYoWUVX8qOkNA42FmO-/view?usp=drivesdk
+  DELETE  ._newmix hannam_09902.jpg
+         id=1TTVgWyHPjqx52xpzMlyCh67Jky0LzJUB  0.00MB  created=2026-04-09T04:15:15.946Z
+         https://drive.google.com/file/d/1TTVgWyHPjqx52xpzMlyCh67Jky0LzJUB/view?usp=drivesdk
+  DELETE  ._newmix hannam_00502.jpg
+         id=15AyXxqNuTYkLM-dKY-P9MPKm76ixn3fQ  0.00MB  created=2026-04-09T04:15:15.980Z
+         https://drive.google.com/file/d/15AyXxqNuTYkLM-dKY-P9MPKm76ixn3fQ/view?usp=drivesdk
+  DELETE  ._newmix hannam_08942.jpg
+         id=1qAdNktV016QTkDnAZYn_lguGF_UQcLfF  0.00MB  created=2026-04-09T04:15:15.984Z
+         https://drive.google.com/file/d/1qAdNktV016QTkDnAZYn_lguGF_UQcLfF/view?usp=drivesdk
+  DELETE  ._newmix hannam_00716.jpg
+         id=1bNgQwkkLYJFN_q1Y08CkUmvCm8J6VMaT  0.00MB  created=2026-04-09T04:15:16.009Z
+         https://drive.google.com/file/d/1bNgQwkkLYJFN_q1Y08CkUmvCm8J6VMaT/view?usp=drivesdk
+  DELETE  ._newmix hannam_08956.jpg
+         id=1EitRk5_eNfPmK_zhg4WxgBGH8xNLUW6i  0.00MB  created=2026-04-09T04:15:16.027Z
+         https://drive.google.com/file/d/1EitRk5_eNfPmK_zhg4WxgBGH8xNLUW6i/view?usp=drivesdk
+  DELETE  ._newmix hannam_00305.jpg
+         id=1t-o2GfICueU7LgnY9aDKXjU80wInYoBI  0.00MB  created=2026-04-09T04:15:16.104Z
+         https://drive.google.com/file/d/1t-o2GfICueU7LgnY9aDKXjU80wInYoBI/view?usp=drivesdk
+  DELETE  ._newmix hannam_08951.jpg
+         id=1eAi3EU43Px6P8MhuODPtxUPmIZrkGu3W  0.00MB  created=2026-04-09T04:15:19.307Z
+         https://drive.google.com/file/d/1eAi3EU43Px6P8MhuODPtxUPmIZrkGu3W/view?usp=drivesdk
+  DELETE  ._newmix hannam_08996.jpg
+         id=1LnXUSxECkekMHzQBFQxLyfhPg-QUfGwq  0.00MB  created=2026-04-09T04:15:19.370Z
+         https://drive.google.com/file/d/1LnXUSxECkekMHzQBFQxLyfhPg-QUfGwq/view?usp=drivesdk
+  DELETE  ._newmix hannam_09521.jpg
+         id=1Wkts8Mzx93X8oMJiJSEnKrcq0hIEe0-3  0.00MB  created=2026-04-09T04:15:19.386Z
+         https://drive.google.com/file/d/1Wkts8Mzx93X8oMJiJSEnKrcq0hIEe0-3/view?usp=drivesdk
+  DELETE  ._newmix hannam_00510.jpg
+         id=1ieWQrrbIAvJlWNqz-K_sma2aNjHCB5LU  0.00MB  created=2026-04-09T04:15:19.394Z
+         https://drive.google.com/file/d/1ieWQrrbIAvJlWNqz-K_sma2aNjHCB5LU/view?usp=drivesdk
+  DELETE  ._newmix hannam_09722.jpg
+         id=1p1Um17NSVhNKG80Wkj9Zg4Peq7FWrvUR  0.00MB  created=2026-04-09T04:15:19.400Z
+         https://drive.google.com/file/d/1p1Um17NSVhNKG80Wkj9Zg4Peq7FWrvUR/view?usp=drivesdk
+  DELETE  ._newmix hannam_00088.jpg
+         id=1okPmIo-kkrLdCdc-4mcM-LPxZrTRAIXo  0.00MB  created=2026-04-09T04:15:19.409Z
+         https://drive.google.com/file/d/1okPmIo-kkrLdCdc-4mcM-LPxZrTRAIXo/view?usp=drivesdk
+  DELETE  ._newmix hannam_00101.jpg
+         id=1g5IiXI_sgRDz57oF1By5mC0_DoJH6QDD  0.00MB  created=2026-04-09T04:15:19.422Z
+         https://drive.google.com/file/d/1g5IiXI_sgRDz57oF1By5mC0_DoJH6QDD/view?usp=drivesdk
+  DELETE  ._newmix hannam_08985.jpg
+         id=137pdnl3CEHDNC1YB5_EaW5tbQMYu1OiO  0.00MB  created=2026-04-09T04:15:19.484Z
+         https://drive.google.com/file/d/137pdnl3CEHDNC1YB5_EaW5tbQMYu1OiO/view?usp=drivesdk
+  DELETE  ._newmix hannam_09047.jpg
+         id=19sds2kBx0LOSn-E3sEeKPHeIi6swsdZu  0.00MB  created=2026-04-09T04:15:19.500Z
+         https://drive.google.com/file/d/19sds2kBx0LOSn-E3sEeKPHeIi6swsdZu/view?usp=drivesdk
+  DELETE  ._newmix hannam_09669.jpg
+         id=1Jg_XOP3RuHya5NMoxticSPispCtDsaU7  0.00MB  created=2026-04-09T04:15:19.534Z
+         https://drive.google.com/file/d/1Jg_XOP3RuHya5NMoxticSPispCtDsaU7/view?usp=drivesdk
+  DELETE  ._newmix hannam_09709.jpg
+         id=1hzMNq53lf8Su-c5WcDnMEb7ztVsEWycC  0.00MB  created=2026-04-09T04:15:19.550Z
+         https://drive.google.com/file/d/1hzMNq53lf8Su-c5WcDnMEb7ztVsEWycC/view?usp=drivesdk
+  DELETE  ._newmix hannam_09911.jpg
+         id=1kDltpMwwuk8VZXq9dFfDCrfhBUBZt0MA  0.00MB  created=2026-04-09T04:15:19.560Z
+         https://drive.google.com/file/d/1kDltpMwwuk8VZXq9dFfDCrfhBUBZt0MA/view?usp=drivesdk
+  DELETE  ._newmix hannam_09044.jpg
+         id=1xWntxI88NpX7x_m688JApVPiP-7JvoJ3  0.00MB  created=2026-04-09T04:15:19.570Z
+         https://drive.google.com/file/d/1xWntxI88NpX7x_m688JApVPiP-7JvoJ3/view?usp=drivesdk
+  DELETE  ._newmix hannam_00249.jpg
+         id=1XBn3ZqzJ52Cc0F2ajeVdaW9l1Rq1MsfC  0.00MB  created=2026-04-09T04:15:19.599Z
+         https://drive.google.com/file/d/1XBn3ZqzJ52Cc0F2ajeVdaW9l1Rq1MsfC/view?usp=drivesdk
+  DELETE  ._newmix hannam_00704.jpg
+         id=1Klika7a6U_dR9p1H1EnAUDVIEq28lahq  0.00MB  created=2026-04-09T04:15:19.624Z
+         https://drive.google.com/file/d/1Klika7a6U_dR9p1H1EnAUDVIEq28lahq/view?usp=drivesdk
+  DELETE  ._newmix hannam_00713.jpg
+         id=1XmxhAA2vRL46L3rL1Z0YoOeKYcq_tjDq  0.00MB  created=2026-04-09T04:15:19.675Z
+         https://drive.google.com/file/d/1XmxhAA2vRL46L3rL1Z0YoOeKYcq_tjDq/view?usp=drivesdk
+  DELETE  ._newmix hannam_09550.jpg
+         id=18Hni6V9JowRv0UBN4CrSbf5uTHROYcGo  0.00MB  created=2026-04-09T04:15:22.824Z
+         https://drive.google.com/file/d/18Hni6V9JowRv0UBN4CrSbf5uTHROYcGo/view?usp=drivesdk
+  DELETE  ._newmix hannam_00658.jpg
+         id=1srnbJH52zwvhhEPd1u96SHmLn_TlJLgS  0.00MB  created=2026-04-09T04:15:22.857Z
+         https://drive.google.com/file/d/1srnbJH52zwvhhEPd1u96SHmLn_TlJLgS/view?usp=drivesdk
+  DELETE  ._newmix hannam_09020.jpg
+         id=1-wrMXkPVlCde-suekJjLhXJ7OG6CTqak  0.00MB  created=2026-04-09T04:15:22.878Z
+         https://drive.google.com/file/d/1-wrMXkPVlCde-suekJjLhXJ7OG6CTqak/view?usp=drivesdk
+  DELETE  ._newmix hannam_09052.jpg
+         id=1GkqNZ1v7WeKz2s5FKKGlPlRfGRAxivr0  0.00MB  created=2026-04-09T04:15:22.991Z
+         https://drive.google.com/file/d/1GkqNZ1v7WeKz2s5FKKGlPlRfGRAxivr0/view?usp=drivesdk
+  DELETE  ._newmix hannam_00039.jpg
+         id=1wL4gG_tDlsvxwzkjLlMaKhpTWMy7MShG  0.00MB  created=2026-04-09T04:15:23.005Z
+         https://drive.google.com/file/d/1wL4gG_tDlsvxwzkjLlMaKhpTWMy7MShG/view?usp=drivesdk
+  DELETE  ._newmix hannam_08947.jpg
+         id=1rxv2asFJfrrjL_yIl7npxC0dgZioMWgU  0.00MB  created=2026-04-09T04:15:23.011Z
+         https://drive.google.com/file/d/1rxv2asFJfrrjL_yIl7npxC0dgZioMWgU/view?usp=drivesdk
+  DELETE  ._newmix hannam_09829.jpg
+         id=1HJYelfSepW8Pg-677t3vhUR_Ft4Ac0MQ  0.00MB  created=2026-04-09T04:15:23.039Z
+         https://drive.google.com/file/d/1HJYelfSepW8Pg-677t3vhUR_Ft4Ac0MQ/view?usp=drivesdk
+  DELETE  ._newmix hannam_00210.jpg
+         id=1THfNdnKW--eri3_SYaaScRUQST4peNl1  0.00MB  created=2026-04-09T04:15:23.059Z
+         https://drive.google.com/file/d/1THfNdnKW--eri3_SYaaScRUQST4peNl1/view?usp=drivesdk
+  DELETE  ._newmix hannam_00012.jpg
+         id=1q1rYCh-VP-2w7banQseO_29CDcy6YLGh  0.00MB  created=2026-04-09T04:15:23.075Z
+         https://drive.google.com/file/d/1q1rYCh-VP-2w7banQseO_29CDcy6YLGh/view?usp=drivesdk
+  DELETE  ._newmix hannam_00428.jpg
+         id=1zmLkXYz3pxmvdyLz1coqu189ebZkrHNW  0.00MB  created=2026-04-09T04:15:23.085Z
+         https://drive.google.com/file/d/1zmLkXYz3pxmvdyLz1coqu189ebZkrHNW/view?usp=drivesdk
+  DELETE  ._newmix hannam_00358.jpg
+         id=1arC1U90UgrU43FbqS5UBvYp04bLpJplC  0.00MB  created=2026-04-09T04:15:23.087Z
+         https://drive.google.com/file/d/1arC1U90UgrU43FbqS5UBvYp04bLpJplC/view?usp=drivesdk
+  DELETE  ._newmix hannam_09801.jpg
+         id=1dZnF7b8eAEuOAgy3dWhvFbuYxagmyny8  0.00MB  created=2026-04-09T04:15:23.117Z
+         https://drive.google.com/file/d/1dZnF7b8eAEuOAgy3dWhvFbuYxagmyny8/view?usp=drivesdk
+  DELETE  ._newmix hannam_09793.jpg
+         id=10ArKxJFm--0uutmECdiXruDDcJl5er1_  0.00MB  created=2026-04-09T04:15:23.159Z
+         https://drive.google.com/file/d/10ArKxJFm--0uutmECdiXruDDcJl5er1_/view?usp=drivesdk
+  DELETE  ._newmix hannam_09155.jpg
+         id=1MXPguxudywG8e4qxdJRtIGJMK32sPz6v  0.00MB  created=2026-04-09T04:15:23.190Z
+         https://drive.google.com/file/d/1MXPguxudywG8e4qxdJRtIGJMK32sPz6v/view?usp=drivesdk
+  DELETE  ._newmix hannam_09873.jpg
+         id=14VEzD3iHi3m7bJuhhaHQJYPxQcilu2rQ  0.00MB  created=2026-04-09T04:15:23.193Z
+         https://drive.google.com/file/d/14VEzD3iHi3m7bJuhhaHQJYPxQcilu2rQ/view?usp=drivesdk
+  DELETE  ._newmix hannam_00603.jpg
+         id=1sspZoxkoYjuzD08pME40zWm6no_E9fSB  0.00MB  created=2026-04-09T04:15:23.222Z
+         https://drive.google.com/file/d/1sspZoxkoYjuzD08pME40zWm6no_E9fSB/view?usp=drivesdk
+  DELETE  ._newmix hannam_00956.jpg
+         id=17KIWXVBjvqSsP6utgAfN04PFWnu_0K60  0.00MB  created=2026-04-09T04:15:26.164Z
+         https://drive.google.com/file/d/17KIWXVBjvqSsP6utgAfN04PFWnu_0K60/view?usp=drivesdk
+  DELETE  ._newmix hannam_09962.jpg
+         id=1WqrLrPZllKGlE3hl5pH-CR5A-k9gFRIj  0.00MB  created=2026-04-09T04:15:26.188Z
+         https://drive.google.com/file/d/1WqrLrPZllKGlE3hl5pH-CR5A-k9gFRIj/view?usp=drivesdk
+  DELETE  ._newmix hannam_00576.jpg
+         id=1ihQQ94K4Ecph5lxNfnrkNKcxuyEV6-Cp  0.00MB  created=2026-04-09T04:15:26.209Z
+         https://drive.google.com/file/d/1ihQQ94K4Ecph5lxNfnrkNKcxuyEV6-Cp/view?usp=drivesdk
+  DELETE  ._newmix hannam_00362.jpg
+         id=1vgqlJ1-_gbXu7hZbrnH2bYY30PAW4m13  0.00MB  created=2026-04-09T04:15:26.264Z
+         https://drive.google.com/file/d/1vgqlJ1-_gbXu7hZbrnH2bYY30PAW4m13/view?usp=drivesdk
+  DELETE  ._newmix hannam_09786.jpg
+         id=10wOHoV_PCigNngSYQPNFCBdmzJ3mP2nP  0.00MB  created=2026-04-09T04:15:26.270Z
+         https://drive.google.com/file/d/10wOHoV_PCigNngSYQPNFCBdmzJ3mP2nP/view?usp=drivesdk
+  DELETE  ._newmix hannam_09971.jpg
+         id=17CBx81Fq1NbFLofrm4JOStbnPr6yqsz7  0.00MB  created=2026-04-09T04:15:26.275Z
+         https://drive.google.com/file/d/17CBx81Fq1NbFLofrm4JOStbnPr6yqsz7/view?usp=drivesdk
+  DELETE  ._newmix hannam_00200.jpg
+         id=1USnv-T31UIfPxxFCDm7rB5sdjkH6Ktrs  0.00MB  created=2026-04-09T04:15:26.275Z
+         https://drive.google.com/file/d/1USnv-T31UIfPxxFCDm7rB5sdjkH6Ktrs/view?usp=drivesdk
+  DELETE  ._newmix hannam_09568.jpg
+         id=1pLBHe1WcC032v1wzkg-jJbEfa6anSjbh  0.00MB  created=2026-04-09T04:15:26.293Z
+         https://drive.google.com/file/d/1pLBHe1WcC032v1wzkg-jJbEfa6anSjbh/view?usp=drivesdk
+  DELETE  ._newmix hannam_09622.jpg
+         id=1PfbkIlapDaiMBURSWFEs6CMgcGOa8OFP  0.00MB  created=2026-04-09T04:15:26.306Z
+         https://drive.google.com/file/d/1PfbkIlapDaiMBURSWFEs6CMgcGOa8OFP/view?usp=drivesdk
+  DELETE  ._newmix hannam_00799.jpg
+         id=173kv-PkNFF5vvzJa99IOMA9SsOEUWGNu  0.00MB  created=2026-04-09T04:15:26.309Z
+         https://drive.google.com/file/d/173kv-PkNFF5vvzJa99IOMA9SsOEUWGNu/view?usp=drivesdk
+  DELETE  ._newmix hannam_09743.jpg
+         id=10P9ZrAm_G0vdiGo7jfXGPoboihxQ3RZ4  0.00MB  created=2026-04-09T04:15:26.318Z
+         https://drive.google.com/file/d/10P9ZrAm_G0vdiGo7jfXGPoboihxQ3RZ4/view?usp=drivesdk
+  DELETE  ._newmix hannam_00028.jpg
+         id=1DihDo8bkBB47NW1nH-sPf4hoGma1TKBv  0.00MB  created=2026-04-09T04:15:26.322Z
+         https://drive.google.com/file/d/1DihDo8bkBB47NW1nH-sPf4hoGma1TKBv/view?usp=drivesdk
+  DELETE  ._newmix hannam_09959.jpg
+         id=1U521x_-WrC_bQglQVgZgFJKjLfuu1CE4  0.00MB  created=2026-04-09T04:15:26.324Z
+         https://drive.google.com/file/d/1U521x_-WrC_bQglQVgZgFJKjLfuu1CE4/view?usp=drivesdk
+  DELETE  ._newmix hannam_00163.jpg
+         id=1Haut9X8i4OSTBNVDYZkBZdFVek-wu7O0  0.00MB  created=2026-04-09T04:15:26.335Z
+         https://drive.google.com/file/d/1Haut9X8i4OSTBNVDYZkBZdFVek-wu7O0/view?usp=drivesdk
+  DELETE  ._newmix hannam_09637.jpg
+         id=11B1jB93yLt091Mc-BiSXxPiXVO5t6Rt_  0.00MB  created=2026-04-09T04:15:26.338Z
+         https://drive.google.com/file/d/11B1jB93yLt091Mc-BiSXxPiXVO5t6Rt_/view?usp=drivesdk
+  DELETE  ._newmix hannam_09742.jpg
+         id=1YV1pdjQN0Z_MK1dJLxZfLW5PWGlbWh9M  0.00MB  created=2026-04-09T04:15:26.347Z
+         https://drive.google.com/file/d/1YV1pdjQN0Z_MK1dJLxZfLW5PWGlbWh9M/view?usp=drivesdk
+  DELETE  ._newmix hannam_00345.jpg
+         id=1OOoXbQwvhb9IIKHwSRxCdjckv-NCYhvt  0.00MB  created=2026-04-09T04:15:29.443Z
+         https://drive.google.com/file/d/1OOoXbQwvhb9IIKHwSRxCdjckv-NCYhvt/view?usp=drivesdk
+  DELETE  ._newmix hannam_00569.jpg
+         id=1Pxw-BsPnLlHc8E57XwFbtMryiWtwvs32  0.00MB  created=2026-04-09T04:15:29.461Z
+         https://drive.google.com/file/d/1Pxw-BsPnLlHc8E57XwFbtMryiWtwvs32/view?usp=drivesdk
+  DELETE  ._newmix hannam_08929.jpg
+         id=1FZ-B5BceOKyRRzs3ILwb5eBfqHyVc6sG  0.00MB  created=2026-04-09T04:15:29.470Z
+         https://drive.google.com/file/d/1FZ-B5BceOKyRRzs3ILwb5eBfqHyVc6sG/view?usp=drivesdk
+  DELETE  ._newmix hannam_09161.jpg
+         id=1_NE455n7i99D51Z0Nxq49kY0aFmjWtu_  0.00MB  created=2026-04-09T04:15:29.490Z
+         https://drive.google.com/file/d/1_NE455n7i99D51Z0Nxq49kY0aFmjWtu_/view?usp=drivesdk
+  DELETE  ._newmix hannam_00540.jpg
+         id=1AAJmEyB-1Rqm36OzEKX4rFgwqEhUT03p  0.00MB  created=2026-04-09T04:15:29.490Z
+         https://drive.google.com/file/d/1AAJmEyB-1Rqm36OzEKX4rFgwqEhUT03p/view?usp=drivesdk
+  DELETE  ._newmix hannam_09823.jpg
+         id=1wK9iIdclP8D205Gl4WKRAQnBvZAQbGfG  0.00MB  created=2026-04-09T04:15:29.500Z
+         https://drive.google.com/file/d/1wK9iIdclP8D205Gl4WKRAQnBvZAQbGfG/view?usp=drivesdk
+  DELETE  ._newmix hannam_00426.jpg
+         id=16c9cm1ehIDgQr4pku_l6l3RdYZbiMMMd  0.00MB  created=2026-04-09T04:15:29.502Z
+         https://drive.google.com/file/d/16c9cm1ehIDgQr4pku_l6l3RdYZbiMMMd/view?usp=drivesdk
+  DELETE  ._newmix hannam_09177.jpg
+         id=1fFrpzXYgjD_xj9c-gie3QNHev6WqNK_l  0.00MB  created=2026-04-09T04:15:29.504Z
+         https://drive.google.com/file/d/1fFrpzXYgjD_xj9c-gie3QNHev6WqNK_l/view?usp=drivesdk
+  DELETE  ._newmix hannam_00557.jpg
+         id=1RLLcLsVOZW-8GNVIL9lPmK-VndjmouR_  0.00MB  created=2026-04-09T04:15:29.518Z
+         https://drive.google.com/file/d/1RLLcLsVOZW-8GNVIL9lPmK-VndjmouR_/view?usp=drivesdk
+  DELETE  ._newmix hannam_09558.jpg
+         id=1pbQ5A-AT64aFh7io-Fi3q-ouj0-Bn1YJ  0.00MB  created=2026-04-09T04:15:29.520Z
+         https://drive.google.com/file/d/1pbQ5A-AT64aFh7io-Fi3q-ouj0-Bn1YJ/view?usp=drivesdk
+  DELETE  ._newmix hannam_00151.jpg
+         id=1K47CB6ezMlrtkz9bQ9NjcHNrgWLmcm44  0.00MB  created=2026-04-09T04:15:29.531Z
+         https://drive.google.com/file/d/1K47CB6ezMlrtkz9bQ9NjcHNrgWLmcm44/view?usp=drivesdk
+  DELETE  ._newmix hannam_00805.jpg
+         id=1EQYo2PtlGoJtcI8zgXmGs2zvjCUzorgY  0.00MB  created=2026-04-09T04:15:29.549Z
+         https://drive.google.com/file/d/1EQYo2PtlGoJtcI8zgXmGs2zvjCUzorgY/view?usp=drivesdk
+  DELETE  ._newmix hannam_09001.jpg
+         id=1X3hCxhEyFBVxYPcgstajbRpobArnxolD  0.00MB  created=2026-04-09T04:15:29.562Z
+         https://drive.google.com/file/d/1X3hCxhEyFBVxYPcgstajbRpobArnxolD/view?usp=drivesdk
+  DELETE  ._newmix hannam_00030.jpg
+         id=1tC6nER1ttd0_pax2p5gn4xy7-udllqHe  0.00MB  created=2026-04-09T04:15:29.571Z
+         https://drive.google.com/file/d/1tC6nER1ttd0_pax2p5gn4xy7-udllqHe/view?usp=drivesdk
+  DELETE  ._newmix hannam_00179.jpg
+         id=13b6L2EeRavs8-Uk-_nu2_lyNuW6y9RkI  0.00MB  created=2026-04-09T04:15:29.587Z
+         https://drive.google.com/file/d/13b6L2EeRavs8-Uk-_nu2_lyNuW6y9RkI/view?usp=drivesdk
+  DELETE  ._newmix hannam_00408.jpg
+         id=1Z2pPqcbTpKcyA5I1Fi4NSNRE7qBKM96i  0.00MB  created=2026-04-09T04:15:29.598Z
+         https://drive.google.com/file/d/1Z2pPqcbTpKcyA5I1Fi4NSNRE7qBKM96i/view?usp=drivesdk
+  DELETE  ._newmix hannam_00021.jpg
+         id=1D4VDIoIo3ucATCbbzbhbG14saFugB2DX  0.00MB  created=2026-04-09T04:15:33.188Z
+         https://drive.google.com/file/d/1D4VDIoIo3ucATCbbzbhbG14saFugB2DX/view?usp=drivesdk
+  DELETE  ._newmix hannam_00381.jpg
+         id=1k3YMiprCfENW8aEypEmjWChiHWvqRSaE  0.00MB  created=2026-04-09T04:15:33.202Z
+         https://drive.google.com/file/d/1k3YMiprCfENW8aEypEmjWChiHWvqRSaE/view?usp=drivesdk
+  DELETE  ._newmix hannam_00340.jpg
+         id=1YFcoFI3mwqhk3UYXju2wtM3o7LTugExw  0.00MB  created=2026-04-09T04:15:33.216Z
+         https://drive.google.com/file/d/1YFcoFI3mwqhk3UYXju2wtM3o7LTugExw/view?usp=drivesdk
+  DELETE  ._newmix hannam_08976.jpg
+         id=1rr8SMHaFb3OV5QzibZ65xJMf5uj0ELM-  0.00MB  created=2026-04-09T04:15:33.238Z
+         https://drive.google.com/file/d/1rr8SMHaFb3OV5QzibZ65xJMf5uj0ELM-/view?usp=drivesdk
+  DELETE  ._newmix hannam_00752.jpg
+         id=1zAQScQn8EHuP0b_lb_oR0NtPnLuhrxQ4  0.00MB  created=2026-04-09T04:15:33.254Z
+         https://drive.google.com/file/d/1zAQScQn8EHuP0b_lb_oR0NtPnLuhrxQ4/view?usp=drivesdk
+  DELETE  ._newmix hannam_00236.jpg
+         id=1_6T1hJhp8nceZ8kNoiBdPkuZTnqRbifN  0.00MB  created=2026-04-09T04:15:33.259Z
+         https://drive.google.com/file/d/1_6T1hJhp8nceZ8kNoiBdPkuZTnqRbifN/view?usp=drivesdk
+  DELETE  ._newmix hannam_09945.jpg
+         id=18DtjfsbjzErsTWv_MQmtgeeKh7yUCU6e  0.00MB  created=2026-04-09T04:15:33.261Z
+         https://drive.google.com/file/d/18DtjfsbjzErsTWv_MQmtgeeKh7yUCU6e/view?usp=drivesdk
+  DELETE  ._newmix hannam_09206.jpg
+         id=1N0cYw1N4IcuBNINg6g_CxfHa1c_SSXhj  0.00MB  created=2026-04-09T04:15:33.262Z
+         https://drive.google.com/file/d/1N0cYw1N4IcuBNINg6g_CxfHa1c_SSXhj/view?usp=drivesdk
+  DELETE  ._newmix hannam_00394.jpg
+         id=1Ud9W1KVMTciyiESzGNEXZNuXWZVHMg5I  0.00MB  created=2026-04-09T04:15:33.264Z
+         https://drive.google.com/file/d/1Ud9W1KVMTciyiESzGNEXZNuXWZVHMg5I/view?usp=drivesdk
+  DELETE  ._newmix hannam_09007.jpg
+         id=17ygOM4lnXJO6PtlDXe7DwnPK5Vkv3rYc  0.00MB  created=2026-04-09T04:15:33.287Z
+         https://drive.google.com/file/d/17ygOM4lnXJO6PtlDXe7DwnPK5Vkv3rYc/view?usp=drivesdk
+  DELETE  ._newmix hannam_09953.jpg
+         id=1DuOBW1bsTR-XzBLTAgCVHNfdMmaDe5Q8  0.00MB  created=2026-04-09T04:15:33.294Z
+         https://drive.google.com/file/d/1DuOBW1bsTR-XzBLTAgCVHNfdMmaDe5Q8/view?usp=drivesdk
+  DELETE  ._newmix hannam_09987.jpg
+         id=1gw6Lo1WNXWUW50MFfkG2z7IkUR_g_hhl  0.00MB  created=2026-04-09T04:15:33.299Z
+         https://drive.google.com/file/d/1gw6Lo1WNXWUW50MFfkG2z7IkUR_g_hhl/view?usp=drivesdk
+  DELETE  ._newmix hannam_00196.jpg
+         id=11_oVCjKOQqEqNGm-8iqTxjMHMvFIZVI7  0.00MB  created=2026-04-09T04:15:33.320Z
+         https://drive.google.com/file/d/11_oVCjKOQqEqNGm-8iqTxjMHMvFIZVI7/view?usp=drivesdk
+  DELETE  ._newmix hannam_00143.jpg
+         id=1uO6G-WRuiQXLgu5xqh-J2OrNMRxMKKrc  0.00MB  created=2026-04-09T04:15:33.338Z
+         https://drive.google.com/file/d/1uO6G-WRuiQXLgu5xqh-J2OrNMRxMKKrc/view?usp=drivesdk
+  DELETE  ._newmix hannam_09789.jpg
+         id=1IIYb4aySZhqOFHhI6_0z3iA1dqGmeJx6  0.00MB  created=2026-04-09T04:15:33.372Z
+         https://drive.google.com/file/d/1IIYb4aySZhqOFHhI6_0z3iA1dqGmeJx6/view?usp=drivesdk
+  DELETE  ._newmix hannam_00418.jpg
+         id=1i8_V8nWghkYRlpaeZPxTcx5wh1OKbKgM  0.00MB  created=2026-04-09T04:15:33.385Z
+         https://drive.google.com/file/d/1i8_V8nWghkYRlpaeZPxTcx5wh1OKbKgM/view?usp=drivesdk
+  DELETE  ._newmix hannam_00052.jpg
+         id=13sIh8mHqXHlYnfqEt1ElylwQ_l7nrplN  0.00MB  created=2026-04-09T04:15:36.320Z
+         https://drive.google.com/file/d/13sIh8mHqXHlYnfqEt1ElylwQ_l7nrplN/view?usp=drivesdk
+  DELETE  ._newmix hannam_00520.jpg
+         id=1819IkoIIHmAy2KdZ5nBhBRHnzttHEnv8  0.00MB  created=2026-04-09T04:15:36.361Z
+         https://drive.google.com/file/d/1819IkoIIHmAy2KdZ5nBhBRHnzttHEnv8/view?usp=drivesdk
+  DELETE  ._newmix hannam_09658.jpg
+         id=1rOUPneHPJYfA56wRU5LD9N7pMXYGeZJr  0.00MB  created=2026-04-09T04:15:36.382Z
+         https://drive.google.com/file/d/1rOUPneHPJYfA56wRU5LD9N7pMXYGeZJr/view?usp=drivesdk
+  DELETE  ._newmix hannam_00118.jpg
+         id=1bAUv8-dRTkn2HL-eRpxI7wfb2jPULhS_  0.00MB  created=2026-04-09T04:15:36.391Z
+         https://drive.google.com/file/d/1bAUv8-dRTkn2HL-eRpxI7wfb2jPULhS_/view?usp=drivesdk
+  DELETE  ._newmix hannam_00680.jpg
+         id=1LoJs17KlnnjNNSwmmvWlPiBLezt41o3D  0.00MB  created=2026-04-09T04:15:36.393Z
+         https://drive.google.com/file/d/1LoJs17KlnnjNNSwmmvWlPiBLezt41o3D/view?usp=drivesdk
+  DELETE  ._newmix hannam_09920.jpg
+         id=19c8tuh9hFrbqo6hHC1qOVx77VM3vCc2_  0.00MB  created=2026-04-09T04:15:36.405Z
+         https://drive.google.com/file/d/19c8tuh9hFrbqo6hHC1qOVx77VM3vCc2_/view?usp=drivesdk
+  DELETE  ._newmix hannam_09923.jpg
+         id=17nhmq28-xikIW_ZYxmOozh0KPP_fIiVF  0.00MB  created=2026-04-09T04:15:36.416Z
+         https://drive.google.com/file/d/17nhmq28-xikIW_ZYxmOozh0KPP_fIiVF/view?usp=drivesdk
+  DELETE  ._newmix hannam_00333.jpg
+         id=1rfo14tiPXkYItd_xNYHck1cYXyaoZs6c  0.00MB  created=2026-04-09T04:15:36.422Z
+         https://drive.google.com/file/d/1rfo14tiPXkYItd_xNYHck1cYXyaoZs6c/view?usp=drivesdk
+  DELETE  ._newmix hannam_09936.jpg
+         id=1KArkUtvdIKCRkRVwE4Q-3UFoPyF_0NFP  0.00MB  created=2026-04-09T04:15:36.428Z
+         https://drive.google.com/file/d/1KArkUtvdIKCRkRVwE4Q-3UFoPyF_0NFP/view?usp=drivesdk
+  DELETE  ._newmix hannam_00086.jpg
+         id=1NlKrMxFAzw9aGsthKVAbxeppaj-fKHwE  0.00MB  created=2026-04-09T04:15:36.442Z
+         https://drive.google.com/file/d/1NlKrMxFAzw9aGsthKVAbxeppaj-fKHwE/view?usp=drivesdk
+  DELETE  ._newmix hannam_09088.jpg
+         id=1UGwWVTT4nv0bPsXsM0PBv4sLJPVy6UcR  0.00MB  created=2026-04-09T04:15:36.452Z
+         https://drive.google.com/file/d/1UGwWVTT4nv0bPsXsM0PBv4sLJPVy6UcR/view?usp=drivesdk
+  DELETE  ._newmix hannam_00125.jpg
+         id=1IPtDrYDg9JNaI06xGhd8-dvz0HaOYni9  0.00MB  created=2026-04-09T04:15:36.454Z
+         https://drive.google.com/file/d/1IPtDrYDg9JNaI06xGhd8-dvz0HaOYni9/view?usp=drivesdk
+  DELETE  ._newmix hannam_08369.jpg
+         id=1JxFxatB1NtaDbSDtF5P0GHohDUpJcHgW  0.00MB  created=2026-04-09T04:15:36.467Z
+         https://drive.google.com/file/d/1JxFxatB1NtaDbSDtF5P0GHohDUpJcHgW/view?usp=drivesdk
+  DELETE  ._newmix hannam_09665.jpg
+         id=1xrVHT3EBKe9mi5Cw7foHWCXVQEVpJRcM  0.00MB  created=2026-04-09T04:15:36.496Z
+         https://drive.google.com/file/d/1xrVHT3EBKe9mi5Cw7foHWCXVQEVpJRcM/view?usp=drivesdk
+  DELETE  ._newmix hannam_00722.jpg
+         id=15CNbvK_OftINYAFqUcPb8_YFKqaBp0od  0.00MB  created=2026-04-09T04:15:36.504Z
+         https://drive.google.com/file/d/15CNbvK_OftINYAFqUcPb8_YFKqaBp0od/view?usp=drivesdk
+  DELETE  ._newmix hannam_00441.jpg
+         id=1cVD-gGIhV1SD0lnPt7JvoeEk05SFe31p  0.00MB  created=2026-04-09T04:15:36.513Z
+         https://drive.google.com/file/d/1cVD-gGIhV1SD0lnPt7JvoeEk05SFe31p/view?usp=drivesdk
+  DELETE  ._newmix hannam_09702.jpg
+         id=1WvI2skge9GIYFv9jJhAeuPLVrFG37T7Y  0.00MB  created=2026-04-09T04:15:39.857Z
+         https://drive.google.com/file/d/1WvI2skge9GIYFv9jJhAeuPLVrFG37T7Y/view?usp=drivesdk
+  DELETE  ._newmix hannam_00863.jpg
+         id=11AfV1ROynFxMGlWvNRSQu2s0C9WoqAG7  0.00MB  created=2026-04-09T04:15:39.867Z
+         https://drive.google.com/file/d/11AfV1ROynFxMGlWvNRSQu2s0C9WoqAG7/view?usp=drivesdk
+  DELETE  ._newmix hannam_09648.jpg
+         id=1oKIqKXpENfTkO5u4iJBPS_2okC2TWO6b  0.00MB  created=2026-04-09T04:15:39.874Z
+         https://drive.google.com/file/d/1oKIqKXpENfTkO5u4iJBPS_2okC2TWO6b/view?usp=drivesdk
+  DELETE  ._newmix hannam_09846.jpg
+         id=1JM8Tg0JKjWuiXzH5ZNqyC97IrOZEt5Le  0.00MB  created=2026-04-09T04:15:39.885Z
+         https://drive.google.com/file/d/1JM8Tg0JKjWuiXzH5ZNqyC97IrOZEt5Le/view?usp=drivesdk
+  DELETE  ._newmix hannam_00109.jpg
+         id=16watz6eiRP0W-Gnj_PhjmO8DMZFNPjdQ  0.00MB  created=2026-04-09T04:15:39.892Z
+         https://drive.google.com/file/d/16watz6eiRP0W-Gnj_PhjmO8DMZFNPjdQ/view?usp=drivesdk
+  DELETE  ._newmix hannam_08958.jpg
+         id=1i9Bz0JDj6mXIHk9pshg57X8sLut-B3YF  0.00MB  created=2026-04-09T04:15:39.906Z
+         https://drive.google.com/file/d/1i9Bz0JDj6mXIHk9pshg57X8sLut-B3YF/view?usp=drivesdk
+  DELETE  ._newmix hannam_00069.jpg
+         id=1hGzCmie8vmr0WBFR3bDFJ1xVkLfgJuju  0.00MB  created=2026-04-09T04:15:39.931Z
+         https://drive.google.com/file/d/1hGzCmie8vmr0WBFR3bDFJ1xVkLfgJuju/view?usp=drivesdk
+  DELETE  ._newmix hannam_09930.jpg
+         id=1hAfcN5N_dCoiOoVV3E3GUwkqJE24k5QF  0.00MB  created=2026-04-09T04:15:39.949Z
+         https://drive.google.com/file/d/1hAfcN5N_dCoiOoVV3E3GUwkqJE24k5QF/view?usp=drivesdk
+  DELETE  ._newmix hannam_00080.jpg
+         id=1m9Bd0Zxmp-xTN9Z4PP5aE94zBBqUoq-C  0.00MB  created=2026-04-09T04:15:39.950Z
+         https://drive.google.com/file/d/1m9Bd0Zxmp-xTN9Z4PP5aE94zBBqUoq-C/view?usp=drivesdk
+  DELETE  ._newmix hannam_00693.jpg
+         id=1Ajr_JR9Trj19Y1iBdlV2lK3rFDZlmWxY  0.00MB  created=2026-04-09T04:15:39.958Z
+         https://drive.google.com/file/d/1Ajr_JR9Trj19Y1iBdlV2lK3rFDZlmWxY/view?usp=drivesdk
+  DELETE  ._newmix hannam_09111.jpg
+         id=1PEufhPt5n3zMUIQGUn1BbItIkhLyP68h  0.00MB  created=2026-04-09T04:15:39.961Z
+         https://drive.google.com/file/d/1PEufhPt5n3zMUIQGUn1BbItIkhLyP68h/view?usp=drivesdk
+  DELETE  ._newmix hannam_09070.jpg
+         id=104VAlsFQhOCcftTBjm7YHhBf6vsDdsvR  0.00MB  created=2026-04-09T04:15:39.984Z
+         https://drive.google.com/file/d/104VAlsFQhOCcftTBjm7YHhBf6vsDdsvR/view?usp=drivesdk
+  DELETE  ._newmix hannam_00646.jpg
+         id=1HjhsThyqUO2ztc6Y9nQKRHH-FQFP83Ud  0.00MB  created=2026-04-09T04:15:40.039Z
+         https://drive.google.com/file/d/1HjhsThyqUO2ztc6Y9nQKRHH-FQFP83Ud/view?usp=drivesdk
+  DELETE  ._newmix hannam_00069.jpg의 사본
+         id=1VhyfcILXGK1lS-Pe7eUIgja4ow5VwFld  0.00MB  created=2026-04-09T04:31:09.767Z
+         https://drive.google.com/file/d/1VhyfcILXGK1lS-Pe7eUIgja4ow5VwFld/view?usp=drivesdk
+  DELETE  ._newmix hannam_00021.jpg의 사본
+         id=1nsZ3d1v1LkegxM5qj-DcyUF24yc9jTeV  0.00MB  created=2026-04-09T04:31:09.767Z
+         https://drive.google.com/file/d/1nsZ3d1v1LkegxM5qj-DcyUF24yc9jTeV/view?usp=drivesdk
+  DELETE  ._newmix hannam_00028.jpg의 사본
+         id=1UE1asFIHd7bBE-MMTX74Sf4Wmivb-mfO  0.00MB  created=2026-04-09T04:31:09.767Z
+         https://drive.google.com/file/d/1UE1asFIHd7bBE-MMTX74Sf4Wmivb-mfO/view?usp=drivesdk
+  DELETE  ._newmix hannam_00072.jpg의 사본
+         id=12bVnc1-cgn8SEFERLtptixmBCXQy92Zl  0.00MB  created=2026-04-09T04:31:09.767Z
+         https://drive.google.com/file/d/12bVnc1-cgn8SEFERLtptixmBCXQy92Zl/view?usp=drivesdk
+  DELETE  ._newmix hannam_00030.jpg의 사본
+         id=144p1ylCeMLIXSvsrMMoXguwjJCyA4i27  0.00MB  created=2026-04-09T04:31:09.767Z
+         https://drive.google.com/file/d/144p1ylCeMLIXSvsrMMoXguwjJCyA4i27/view?usp=drivesdk
+  DELETE  ._newmix hannam_00067.jpg의 사본
+         id=1rinHIyV1Dy9eMRNGNISMQt65LT7Mw06G  0.00MB  created=2026-04-09T04:31:09.767Z
+         https://drive.google.com/file/d/1rinHIyV1Dy9eMRNGNISMQt65LT7Mw06G/view?usp=drivesdk
+  DELETE  ._newmix hannam_00012.jpg의 사본
+         id=1RIFNDedYjONF6q7qk2ncmUR6QN37lGuF  0.00MB  created=2026-04-09T04:31:09.767Z
+         https://drive.google.com/file/d/1RIFNDedYjONF6q7qk2ncmUR6QN37lGuF/view?usp=drivesdk
+  DELETE  ._newmix hannam_00039.jpg의 사본
+         id=1rta18zwR0IcfOFP4bf88pKpnk1N4Ldlm  0.00MB  created=2026-04-09T04:31:09.767Z
+         https://drive.google.com/file/d/1rta18zwR0IcfOFP4bf88pKpnk1N4Ldlm/view?usp=drivesdk
+  DELETE  ._newmix hannam_00052.jpg의 사본
+         id=1SCI3MuRMqJOGSgegFzjmaoNRnPMHxRw2  0.00MB  created=2026-04-09T04:31:09.767Z
+         https://drive.google.com/file/d/1SCI3MuRMqJOGSgegFzjmaoNRnPMHxRw2/view?usp=drivesdk
+  DELETE  ._newmix hannam_00109.jpg의 사본
+         id=1lkVFup0IHwpe3UnbchTeaP89fWoAOWHK  0.00MB  created=2026-04-09T04:31:18.116Z
+         https://drive.google.com/file/d/1lkVFup0IHwpe3UnbchTeaP89fWoAOWHK/view?usp=drivesdk
+  DELETE  ._newmix hannam_00163.jpg의 사본
+         id=1NmugpHnKSU40Dch0kUMY5tEhqzLS8u3W  0.00MB  created=2026-04-09T04:31:18.116Z
+         https://drive.google.com/file/d/1NmugpHnKSU40Dch0kUMY5tEhqzLS8u3W/view?usp=drivesdk
+  DELETE  ._newmix hannam_00101.jpg의 사본
+         id=1pA-IwihorQOV-WIoWLCXX3ao6TesEOEo  0.00MB  created=2026-04-09T04:31:18.116Z
+         https://drive.google.com/file/d/1pA-IwihorQOV-WIoWLCXX3ao6TesEOEo/view?usp=drivesdk
+  DELETE  ._newmix hannam_00151.jpg의 사본
+         id=1hDcZHoyexwtKqsY1_vQJw-bEdRHaeAvI  0.00MB  created=2026-04-09T04:31:18.116Z
+         https://drive.google.com/file/d/1hDcZHoyexwtKqsY1_vQJw-bEdRHaeAvI/view?usp=drivesdk
+  DELETE  ._newmix hannam_00125.jpg의 사본
+         id=1u0ufmJ29d4aDDhkz34znG3u6L2vpCydp  0.00MB  created=2026-04-09T04:31:18.116Z
+         https://drive.google.com/file/d/1u0ufmJ29d4aDDhkz34znG3u6L2vpCydp/view?usp=drivesdk
+  DELETE  ._newmix hannam_00086.jpg의 사본
+         id=1b6bx89t-P_9R9sUQwhDiyKOamb_Ru43J  0.00MB  created=2026-04-09T04:31:18.116Z
+         https://drive.google.com/file/d/1b6bx89t-P_9R9sUQwhDiyKOamb_Ru43J/view?usp=drivesdk
+  DELETE  ._newmix hannam_00118.jpg의 사본
+         id=1tmYjjDL9eHqgmKcDjBFdfFiHawC_I8j_  0.00MB  created=2026-04-09T04:31:18.116Z
+         https://drive.google.com/file/d/1tmYjjDL9eHqgmKcDjBFdfFiHawC_I8j_/view?usp=drivesdk
+  DELETE  ._newmix hannam_00143.jpg의 사본
+         id=1eed1l-_dB5lprge6xbU5Y0P95idRJwl6  0.00MB  created=2026-04-09T04:31:18.116Z
+         https://drive.google.com/file/d/1eed1l-_dB5lprge6xbU5Y0P95idRJwl6/view?usp=drivesdk
+  DELETE  ._newmix hannam_00080.jpg의 사본
+         id=1ORp25Hn6OnApdyteEiQqSdHFcFPUgHuy  0.00MB  created=2026-04-09T04:31:18.116Z
+         https://drive.google.com/file/d/1ORp25Hn6OnApdyteEiQqSdHFcFPUgHuy/view?usp=drivesdk
+  DELETE  ._newmix hannam_00088.jpg의 사본
+         id=1W7Sq3XRtn8FkaMuv7EDqyby23f9bFte9  0.00MB  created=2026-04-09T04:31:18.116Z
+         https://drive.google.com/file/d/1W7Sq3XRtn8FkaMuv7EDqyby23f9bFte9/view?usp=drivesdk
+  DELETE  ._newmix hannam_00179.jpg의 사본
+         id=1_Mtd6ATF7KeqSMBlp4TngGZOOOo3cILc  0.00MB  created=2026-04-09T04:31:25.878Z
+         https://drive.google.com/file/d/1_Mtd6ATF7KeqSMBlp4TngGZOOOo3cILc/view?usp=drivesdk
+  DELETE  ._newmix hannam_00267.jpg의 사본
+         id=13V12NpRCLDEBo-Tne1FvP-KcVVp8vDP_  0.00MB  created=2026-04-09T04:31:25.878Z
+         https://drive.google.com/file/d/13V12NpRCLDEBo-Tne1FvP-KcVVp8vDP_/view?usp=drivesdk
+  DELETE  ._newmix hannam_00333.jpg의 사본
+         id=1NG43pjAQEEDe5iaVzMwHyj1FHmtL4siI  0.00MB  created=2026-04-09T04:31:25.878Z
+         https://drive.google.com/file/d/1NG43pjAQEEDe5iaVzMwHyj1FHmtL4siI/view?usp=drivesdk
+  DELETE  ._newmix hannam_00236.jpg의 사본
+         id=1uhjGMzPsBL0OHC5t1pVrHmIlNqvJDaA6  0.00MB  created=2026-04-09T04:31:25.878Z
+         https://drive.google.com/file/d/1uhjGMzPsBL0OHC5t1pVrHmIlNqvJDaA6/view?usp=drivesdk
+  DELETE  ._newmix hannam_00305.jpg의 사본
+         id=1okrq3pzzma3EhMPmo0sYJ7skmUzeA5pO  0.00MB  created=2026-04-09T04:31:25.878Z
+         https://drive.google.com/file/d/1okrq3pzzma3EhMPmo0sYJ7skmUzeA5pO/view?usp=drivesdk
+  DELETE  ._newmix hannam_00273.jpg의 사본
+         id=15KpcAXNwOt1pNA5tQ9pXW_G7MJS5uViv  0.00MB  created=2026-04-09T04:31:25.878Z
+         https://drive.google.com/file/d/15KpcAXNwOt1pNA5tQ9pXW_G7MJS5uViv/view?usp=drivesdk
+  DELETE  ._newmix hannam_00200.jpg의 사본
+         id=1mzzrOdyxmeuE7mqIX0X3TRWlKkP4z-W7  0.00MB  created=2026-04-09T04:31:25.878Z
+         https://drive.google.com/file/d/1mzzrOdyxmeuE7mqIX0X3TRWlKkP4z-W7/view?usp=drivesdk
+  DELETE  ._newmix hannam_00210.jpg의 사본
+         id=1uSyuwr2vJmVnMZUXcMLMKi-JcVWG6oTu  0.00MB  created=2026-04-09T04:31:25.878Z
+         https://drive.google.com/file/d/1uSyuwr2vJmVnMZUXcMLMKi-JcVWG6oTu/view?usp=drivesdk
+  DELETE  ._newmix hannam_00196.jpg의 사본
+         id=1oUhKPjb8MTuXOg7zx2LJfVMThzsUAWGo  0.00MB  created=2026-04-09T04:31:25.878Z
+         https://drive.google.com/file/d/1oUhKPjb8MTuXOg7zx2LJfVMThzsUAWGo/view?usp=drivesdk
+  DELETE  ._newmix hannam_00249.jpg의 사본
+         id=1Wm08i5P1QZEeNiKpuqzfsOaLjQ8yB_Kl  0.00MB  created=2026-04-09T04:31:25.878Z
+         https://drive.google.com/file/d/1Wm08i5P1QZEeNiKpuqzfsOaLjQ8yB_Kl/view?usp=drivesdk
+  DELETE  ._newmix hannam_00358.jpg의 사본
+         id=1YTR39PBXEYNqCNSByreA2VEO4L3GsF7M  0.00MB  created=2026-04-09T04:31:32.870Z
+         https://drive.google.com/file/d/1YTR39PBXEYNqCNSByreA2VEO4L3GsF7M/view?usp=drivesdk
+  DELETE  ._newmix hannam_00340.jpg의 사본
+         id=1dG2K8brp5hOPOVnDhgYk95QH_AKwoHEG  0.00MB  created=2026-04-09T04:31:32.870Z
+         https://drive.google.com/file/d/1dG2K8brp5hOPOVnDhgYk95QH_AKwoHEG/view?usp=drivesdk
+  DELETE  ._newmix hannam_00362.jpg의 사본
+         id=1-HONM-AwsfjWmHQ6F5bWPAOUv944aWWS  0.00MB  created=2026-04-09T04:31:32.870Z
+         https://drive.google.com/file/d/1-HONM-AwsfjWmHQ6F5bWPAOUv944aWWS/view?usp=drivesdk
+  DELETE  ._newmix hannam_00381.jpg의 사본
+         id=10LQQ1jxIqqd39_-aTU1sO5h46npnA0n0  0.00MB  created=2026-04-09T04:31:32.870Z
+         https://drive.google.com/file/d/10LQQ1jxIqqd39_-aTU1sO5h46npnA0n0/view?usp=drivesdk
+  DELETE  ._newmix hannam_00394.jpg의 사본
+         id=1-s83AaMsKMFIYrgncPDM1xeYTedywxUf  0.00MB  created=2026-04-09T04:31:32.870Z
+         https://drive.google.com/file/d/1-s83AaMsKMFIYrgncPDM1xeYTedywxUf/view?usp=drivesdk
+  DELETE  ._newmix hannam_00408.jpg의 사본
+         id=1hsDPw-Ox20jvxd3gAK3RMj6VBQkPQZLf  0.00MB  created=2026-04-09T04:31:32.870Z
+         https://drive.google.com/file/d/1hsDPw-Ox20jvxd3gAK3RMj6VBQkPQZLf/view?usp=drivesdk
+  DELETE  ._newmix hannam_00426.jpg의 사본
+         id=1pQYPgqyihNu_zvMD7wSIUaTBUx7ZQJjt  0.00MB  created=2026-04-09T04:31:32.870Z
+         https://drive.google.com/file/d/1pQYPgqyihNu_zvMD7wSIUaTBUx7ZQJjt/view?usp=drivesdk
+  DELETE  ._newmix hannam_00418.jpg의 사본
+         id=13XwzOhdxFPBiNnJgsjUYe-U8XlF9i7mH  0.00MB  created=2026-04-09T04:31:32.870Z
+         https://drive.google.com/file/d/13XwzOhdxFPBiNnJgsjUYe-U8XlF9i7mH/view?usp=drivesdk
+  DELETE  ._newmix hannam_00345.jpg의 사본
+         id=1wfJVYB7CGeTkF6q2lFKk_PIqzMxEX5Ok  0.00MB  created=2026-04-09T04:31:32.870Z
+         https://drive.google.com/file/d/1wfJVYB7CGeTkF6q2lFKk_PIqzMxEX5Ok/view?usp=drivesdk
+  DELETE  ._newmix hannam_00428.jpg의 사본
+         id=1SFcDnJhhVJZP05lxwuO4suMtON_3Eep8  0.00MB  created=2026-04-09T04:31:32.870Z
+         https://drive.google.com/file/d/1SFcDnJhhVJZP05lxwuO4suMtON_3Eep8/view?usp=drivesdk
+  DELETE  ._newmix hannam_00463.jpg의 사본
+         id=1Wsuk7QHUbiLlp240ESeUQ0DPOawNttnt  0.00MB  created=2026-04-09T04:31:44.196Z
+         https://drive.google.com/file/d/1Wsuk7QHUbiLlp240ESeUQ0DPOawNttnt/view?usp=drivesdk
+  DELETE  ._newmix hannam_00500.jpg의 사본
+         id=1Fn5VpLy5r_FBGwZgKMZleiHHKtxKDzss  0.00MB  created=2026-04-09T04:31:44.196Z
+         https://drive.google.com/file/d/1Fn5VpLy5r_FBGwZgKMZleiHHKtxKDzss/view?usp=drivesdk
+  DELETE  ._newmix hannam_00510.jpg의 사본
+         id=17ZLx_Uo1bwLSizyNyN1sErQ9IsU46Ouj  0.00MB  created=2026-04-09T04:31:44.196Z
+         https://drive.google.com/file/d/17ZLx_Uo1bwLSizyNyN1sErQ9IsU46Ouj/view?usp=drivesdk
+  DELETE  ._newmix hannam_00502.jpg의 사본
+         id=1WjYj9IOt6_DbUs8GfCemMu_uIc55t_if  0.00MB  created=2026-04-09T04:31:44.196Z
+         https://drive.google.com/file/d/1WjYj9IOt6_DbUs8GfCemMu_uIc55t_if/view?usp=drivesdk
+  DELETE  ._newmix hannam_00520.jpg의 사본
+         id=16wQ7hcNnHUo9bi27Et89NF0arPoyYprR  0.00MB  created=2026-04-09T04:31:44.196Z
+         https://drive.google.com/file/d/16wQ7hcNnHUo9bi27Et89NF0arPoyYprR/view?usp=drivesdk
+  DELETE  ._newmix hannam_00441.jpg의 사본
+         id=16iFgmdx80JNXk2QZycP8o-N5_vWtFGe8  0.00MB  created=2026-04-09T04:31:44.196Z
+         https://drive.google.com/file/d/16iFgmdx80JNXk2QZycP8o-N5_vWtFGe8/view?usp=drivesdk
+  DELETE  ._newmix hannam_00569.jpg의 사본
+         id=1q3dhT_oDs3v277o49owCEximQCq8z_Rw  0.00MB  created=2026-04-09T04:31:44.196Z
+         https://drive.google.com/file/d/1q3dhT_oDs3v277o49owCEximQCq8z_Rw/view?usp=drivesdk
+  DELETE  ._newmix hannam_00540.jpg의 사본
+         id=1d1Wd_rTBcQfT49t7suFEbf-JZ5xxt-tl  0.00MB  created=2026-04-09T04:31:44.196Z
+         https://drive.google.com/file/d/1d1Wd_rTBcQfT49t7suFEbf-JZ5xxt-tl/view?usp=drivesdk
+  DELETE  ._newmix hannam_00557.jpg의 사본
+         id=1DhcLIBV61RMnyNRd2JbMSuF3y-K_7j1J  0.00MB  created=2026-04-09T04:31:44.196Z
+         https://drive.google.com/file/d/1DhcLIBV61RMnyNRd2JbMSuF3y-K_7j1J/view?usp=drivesdk
+  DELETE  ._newmix hannam_00576.jpg의 사본
+         id=1_hOvwdXFFvnUgYOHb47UchBeVYa_lh8a  0.00MB  created=2026-04-09T04:31:44.196Z
+         https://drive.google.com/file/d/1_hOvwdXFFvnUgYOHb47UchBeVYa_lh8a/view?usp=drivesdk
+  DELETE  ._newmix hannam_00680.jpg의 사본
+         id=1MdFGCZtGpKlCRwkiLR4Ltqfa8uWb6CbB  0.00MB  created=2026-04-09T04:31:52.417Z
+         https://drive.google.com/file/d/1MdFGCZtGpKlCRwkiLR4Ltqfa8uWb6CbB/view?usp=drivesdk
+  DELETE  ._newmix hannam_00658.jpg의 사본
+         id=1ZGPU1O_BNoL3dE0bLp87KnQLOwIh8LsO  0.00MB  created=2026-04-09T04:31:52.417Z
+         https://drive.google.com/file/d/1ZGPU1O_BNoL3dE0bLp87KnQLOwIh8LsO/view?usp=drivesdk
+  DELETE  ._newmix hannam_00693.jpg의 사본
+         id=1ILBUKkg5Awdl24x0jkillWeqf4vwpaE5  0.00MB  created=2026-04-09T04:31:52.417Z
+         https://drive.google.com/file/d/1ILBUKkg5Awdl24x0jkillWeqf4vwpaE5/view?usp=drivesdk
+  DELETE  ._newmix hannam_00722.jpg의 사본
+         id=1oVvF3zZfRTKtCxJoSBAVbF-UuK2OtTX_  0.00MB  created=2026-04-09T04:31:52.417Z
+         https://drive.google.com/file/d/1oVvF3zZfRTKtCxJoSBAVbF-UuK2OtTX_/view?usp=drivesdk
+  DELETE  ._newmix hannam_00603.jpg의 사본
+         id=13-Y6_xHM6_7bM6E-6btDZNX2oKNPAHtC  0.00MB  created=2026-04-09T04:31:52.417Z
+         https://drive.google.com/file/d/13-Y6_xHM6_7bM6E-6btDZNX2oKNPAHtC/view?usp=drivesdk
+  DELETE  ._newmix hannam_00713.jpg의 사본
+         id=1jF-5emCv9kcI3uzK_hihLZdI52LW5YUl  0.00MB  created=2026-04-09T04:31:52.417Z
+         https://drive.google.com/file/d/1jF-5emCv9kcI3uzK_hihLZdI52LW5YUl/view?usp=drivesdk
+  DELETE  ._newmix hannam_00752.jpg의 사본
+         id=1YoUI5buY2OaPqdz9mKUHoYpLoYMG8TfP  0.00MB  created=2026-04-09T04:31:52.417Z
+         https://drive.google.com/file/d/1YoUI5buY2OaPqdz9mKUHoYpLoYMG8TfP/view?usp=drivesdk
+  DELETE  ._newmix hannam_00646.jpg의 사본
+         id=14SGax2eLSn3wdHMyTq5iYNoZx3Ic8qoM  0.00MB  created=2026-04-09T04:31:52.417Z
+         https://drive.google.com/file/d/14SGax2eLSn3wdHMyTq5iYNoZx3Ic8qoM/view?usp=drivesdk
+  DELETE  ._newmix hannam_00716.jpg의 사본
+         id=1zohWO5w-YIwNWXZ52s0Kf4riU0KQQzHU  0.00MB  created=2026-04-09T04:31:52.417Z
+         https://drive.google.com/file/d/1zohWO5w-YIwNWXZ52s0Kf4riU0KQQzHU/view?usp=drivesdk
+  DELETE  ._newmix hannam_00704.jpg의 사본
+         id=1skL-qn368aXwKYTWKlOWbpiBgV-dwPmK  0.00MB  created=2026-04-09T04:31:52.417Z
+         https://drive.google.com/file/d/1skL-qn368aXwKYTWKlOWbpiBgV-dwPmK/view?usp=drivesdk
+  DELETE  ._newmix hannam_08942.jpg의 사본
+         id=1Ift-7t-Ug9m51KBx4ylNGnVsp11ysc29  0.00MB  created=2026-04-09T04:32:00.435Z
+         https://drive.google.com/file/d/1Ift-7t-Ug9m51KBx4ylNGnVsp11ysc29/view?usp=drivesdk
+  DELETE  ._newmix hannam_00853.jpg의 사본
+         id=18hf4YaN8HYeEPXTvH8_Wg3shWr-3JXlP  0.00MB  created=2026-04-09T04:32:00.435Z
+         https://drive.google.com/file/d/18hf4YaN8HYeEPXTvH8_Wg3shWr-3JXlP/view?usp=drivesdk
+  DELETE  ._newmix hannam_08951.jpg의 사본
+         id=1VuGwEkshcDDqXsR0i_s42wPTS1Xdbdwv  0.00MB  created=2026-04-09T04:32:00.435Z
+         https://drive.google.com/file/d/1VuGwEkshcDDqXsR0i_s42wPTS1Xdbdwv/view?usp=drivesdk
+  DELETE  ._newmix hannam_08947.jpg의 사본
+         id=1mhDnrgE69S0tECB-VIF9KC0pDSnMSVPp  0.00MB  created=2026-04-09T04:32:00.435Z
+         https://drive.google.com/file/d/1mhDnrgE69S0tECB-VIF9KC0pDSnMSVPp/view?usp=drivesdk
+  DELETE  ._newmix hannam_08369.jpg의 사본
+         id=1enB1LuRfKEfQMdPcVKiQn8p8vQU4KIEu  0.00MB  created=2026-04-09T04:32:00.435Z
+         https://drive.google.com/file/d/1enB1LuRfKEfQMdPcVKiQn8p8vQU4KIEu/view?usp=drivesdk
+  DELETE  ._newmix hannam_08929.jpg의 사본
+         id=1OJ1cP77Lq0yJZAUu6cpincCMFak1H1OP  0.00MB  created=2026-04-09T04:32:00.435Z
+         https://drive.google.com/file/d/1OJ1cP77Lq0yJZAUu6cpincCMFak1H1OP/view?usp=drivesdk
+  DELETE  ._newmix hannam_00799.jpg의 사본
+         id=1G3_PZILY8yfjjLQ3jcYfkRnHZTzQyj8-  0.00MB  created=2026-04-09T04:32:00.435Z
+         https://drive.google.com/file/d/1G3_PZILY8yfjjLQ3jcYfkRnHZTzQyj8-/view?usp=drivesdk
+  DELETE  ._newmix hannam_00863.jpg의 사본
+         id=13ssycOLxf9w02WRXfqqJFHjaZ1N8a52h  0.00MB  created=2026-04-09T04:32:00.435Z
+         https://drive.google.com/file/d/13ssycOLxf9w02WRXfqqJFHjaZ1N8a52h/view?usp=drivesdk
+  DELETE  ._newmix hannam_00805.jpg의 사본
+         id=1SsSzysg8Ip60_vE8wyrk6N1gUILHV3r-  0.00MB  created=2026-04-09T04:32:00.435Z
+         https://drive.google.com/file/d/1SsSzysg8Ip60_vE8wyrk6N1gUILHV3r-/view?usp=drivesdk
+  DELETE  ._newmix hannam_00956.jpg의 사본
+         id=1gKKIawshfznkszdEoT11o2pRXSj_j72M  0.00MB  created=2026-04-09T04:32:00.435Z
+         https://drive.google.com/file/d/1gKKIawshfznkszdEoT11o2pRXSj_j72M/view?usp=drivesdk
+  DELETE  ._newmix hannam_09001.jpg의 사본
+         id=1GGnt3L5300c1LO-UA_ISVAmLb9lGYHhh  0.00MB  created=2026-04-09T04:32:08.157Z
+         https://drive.google.com/file/d/1GGnt3L5300c1LO-UA_ISVAmLb9lGYHhh/view?usp=drivesdk
+  DELETE  ._newmix hannam_09044.jpg의 사본
+         id=14BN4lqxYWiDXQXCl_TxLTlmdalOuYgyL  0.00MB  created=2026-04-09T04:32:08.157Z
+         https://drive.google.com/file/d/14BN4lqxYWiDXQXCl_TxLTlmdalOuYgyL/view?usp=drivesdk
+  DELETE  ._newmix hannam_09047.jpg의 사본
+         id=1alggjkzB9Kudp74T9BNetlDaJLH3YB_G  0.00MB  created=2026-04-09T04:32:08.157Z
+         https://drive.google.com/file/d/1alggjkzB9Kudp74T9BNetlDaJLH3YB_G/view?usp=drivesdk
+  DELETE  ._newmix hannam_08985.jpg의 사본
+         id=1RbAd04YE27fmkKD_lQCmAqcun8b-4ijt  0.00MB  created=2026-04-09T04:32:08.157Z
+         https://drive.google.com/file/d/1RbAd04YE27fmkKD_lQCmAqcun8b-4ijt/view?usp=drivesdk
+  DELETE  ._newmix hannam_08976.jpg의 사본
+         id=1cJ0q8VbfHK6P1KrytfLExmMj4zPGiBFc  0.00MB  created=2026-04-09T04:32:08.157Z
+         https://drive.google.com/file/d/1cJ0q8VbfHK6P1KrytfLExmMj4zPGiBFc/view?usp=drivesdk
+  DELETE  ._newmix hannam_08958.jpg의 사본
+         id=1sC94OGQfusNt7PG0oYxADSoZR-SkIpKe  0.00MB  created=2026-04-09T04:32:08.157Z
+         https://drive.google.com/file/d/1sC94OGQfusNt7PG0oYxADSoZR-SkIpKe/view?usp=drivesdk
+  DELETE  ._newmix hannam_09007.jpg의 사본
+         id=1a8CVhlrplYWuObLcTv13JJCREImdItgi  0.00MB  created=2026-04-09T04:32:08.157Z
+         https://drive.google.com/file/d/1a8CVhlrplYWuObLcTv13JJCREImdItgi/view?usp=drivesdk
+  DELETE  ._newmix hannam_08996.jpg의 사본
+         id=1stP106JoeivsEb6o7Mj0SmKVgm8B7CGO  0.00MB  created=2026-04-09T04:32:08.157Z
+         https://drive.google.com/file/d/1stP106JoeivsEb6o7Mj0SmKVgm8B7CGO/view?usp=drivesdk
+  DELETE  ._newmix hannam_09020.jpg의 사본
+         id=1f8sPymLvcH3s66sKKeeKZ60se3JXYZFo  0.00MB  created=2026-04-09T04:32:08.157Z
+         https://drive.google.com/file/d/1f8sPymLvcH3s66sKKeeKZ60se3JXYZFo/view?usp=drivesdk
+  DELETE  ._newmix hannam_08956.jpg의 사본
+         id=1iBsNycgQpTcXoa68OrYKNaqlRizw2Z3a  0.00MB  created=2026-04-09T04:32:08.157Z
+         https://drive.google.com/file/d/1iBsNycgQpTcXoa68OrYKNaqlRizw2Z3a/view?usp=drivesdk
+  DELETE  ._newmix hannam_09155.jpg의 사본
+         id=1YH7Mus0UfDnp0L-CiHBzTlFa_h5mPANE  0.00MB  created=2026-04-09T04:32:15.509Z
+         https://drive.google.com/file/d/1YH7Mus0UfDnp0L-CiHBzTlFa_h5mPANE/view?usp=drivesdk
+  DELETE  ._newmix hannam_09083.jpg의 사본
+         id=1VTpHiXN0-BaYIajJHhmvWvxzgQIcbfL8  0.00MB  created=2026-04-09T04:32:15.509Z
+         https://drive.google.com/file/d/1VTpHiXN0-BaYIajJHhmvWvxzgQIcbfL8/view?usp=drivesdk
+  DELETE  ._newmix hannam_09052.jpg의 사본
+         id=1cEvqMeLC_-0kVGZuoj8AjtKe6lRDS9yg  0.00MB  created=2026-04-09T04:32:15.509Z
+         https://drive.google.com/file/d/1cEvqMeLC_-0kVGZuoj8AjtKe6lRDS9yg/view?usp=drivesdk
+  DELETE  ._newmix hannam_09070.jpg의 사본
+         id=1Q8w-kme8jiPFGijJwgptPfPUrlW__aCN  0.00MB  created=2026-04-09T04:32:15.509Z
+         https://drive.google.com/file/d/1Q8w-kme8jiPFGijJwgptPfPUrlW__aCN/view?usp=drivesdk
+  DELETE  ._newmix hannam_09161.jpg의 사본
+         id=1p9RmZJKS56X3-Q4JFpqyb5yj7jV9fanS  0.00MB  created=2026-04-09T04:32:15.509Z
+         https://drive.google.com/file/d/1p9RmZJKS56X3-Q4JFpqyb5yj7jV9fanS/view?usp=drivesdk
+  DELETE  ._newmix hannam_09111.jpg의 사본
+         id=1nsdeHLf4lDlGXLdn6S33lLmIB0dEJTzN  0.00MB  created=2026-04-09T04:32:15.509Z
+         https://drive.google.com/file/d/1nsdeHLf4lDlGXLdn6S33lLmIB0dEJTzN/view?usp=drivesdk
+  DELETE  ._newmix hannam_09088.jpg의 사본
+         id=1DUW--XTNnwj-GuYWbM157kIe3a9j_AGz  0.00MB  created=2026-04-09T04:32:15.509Z
+         https://drive.google.com/file/d/1DUW--XTNnwj-GuYWbM157kIe3a9j_AGz/view?usp=drivesdk
+  DELETE  ._newmix hannam_09177.jpg의 사본
+         id=179-FWWPt8fsdEhJgUB5q6AmBUT8yFc3o  0.00MB  created=2026-04-09T04:32:15.509Z
+         https://drive.google.com/file/d/179-FWWPt8fsdEhJgUB5q6AmBUT8yFc3o/view?usp=drivesdk
+  DELETE  ._newmix hannam_09206.jpg의 사본
+         id=1DBeFyQqZpMvlW-ZLtPlFw9gP5q0swHpB  0.00MB  created=2026-04-09T04:32:15.509Z
+         https://drive.google.com/file/d/1DBeFyQqZpMvlW-ZLtPlFw9gP5q0swHpB/view?usp=drivesdk
+  DELETE  ._newmix hannam_09521.jpg의 사본
+         id=1adxhZUjTvkBibdcm6UqT3ywUHaFEEfCg  0.00MB  created=2026-04-09T04:32:15.509Z
+         https://drive.google.com/file/d/1adxhZUjTvkBibdcm6UqT3ywUHaFEEfCg/view?usp=drivesdk
+  DELETE  ._newmix hannam_09665.jpg의 사본
+         id=1K-LoTBtleQ6D0B9_c5YNI1qzbzI0GkIo  0.00MB  created=2026-04-09T04:32:22.873Z
+         https://drive.google.com/file/d/1K-LoTBtleQ6D0B9_c5YNI1qzbzI0GkIo/view?usp=drivesdk
+  DELETE  ._newmix hannam_09658.jpg의 사본
+         id=1qsGwlemWYtu0--kdLEOMEOX2FTj-H47n  0.00MB  created=2026-04-09T04:32:22.873Z
+         https://drive.google.com/file/d/1qsGwlemWYtu0--kdLEOMEOX2FTj-H47n/view?usp=drivesdk
+  DELETE  ._newmix hannam_09622.jpg의 사본
+         id=1hcKf6Tw9cOoBe9hbUUhMJk-DUv6jaPXp  0.00MB  created=2026-04-09T04:32:22.873Z
+         https://drive.google.com/file/d/1hcKf6Tw9cOoBe9hbUUhMJk-DUv6jaPXp/view?usp=drivesdk
+  DELETE  ._newmix hannam_09669.jpg의 사본
+         id=1LwADkKsniha7QVpkcmIUADp_Wwr1AcbE  0.00MB  created=2026-04-09T04:32:22.873Z
+         https://drive.google.com/file/d/1LwADkKsniha7QVpkcmIUADp_Wwr1AcbE/view?usp=drivesdk
+  DELETE  ._newmix hannam_09558.jpg의 사본
+         id=1Fhfo05AO0NdU1JJ04rEyAFRzAJKCKBvJ  0.00MB  created=2026-04-09T04:32:22.873Z
+         https://drive.google.com/file/d/1Fhfo05AO0NdU1JJ04rEyAFRzAJKCKBvJ/view?usp=drivesdk
+  DELETE  ._newmix hannam_09648.jpg의 사본
+         id=1e89mPs7uIrcXXkMFWktjcAS63X0OoWvD  0.00MB  created=2026-04-09T04:32:22.873Z
+         https://drive.google.com/file/d/1e89mPs7uIrcXXkMFWktjcAS63X0OoWvD/view?usp=drivesdk
+  DELETE  ._newmix hannam_09550.jpg의 사본
+         id=1ZCpBw0sLMnDOYHLl0vWSmDHXGnmOVo0e  0.00MB  created=2026-04-09T04:32:22.873Z
+         https://drive.google.com/file/d/1ZCpBw0sLMnDOYHLl0vWSmDHXGnmOVo0e/view?usp=drivesdk
+  DELETE  ._newmix hannam_09568.jpg의 사본
+         id=1Xt-is9OUNbrzBVp2ddzloUjD4-N6SOHu  0.00MB  created=2026-04-09T04:32:22.873Z
+         https://drive.google.com/file/d/1Xt-is9OUNbrzBVp2ddzloUjD4-N6SOHu/view?usp=drivesdk
+  DELETE  ._newmix hannam_09690.jpg의 사본
+         id=1Skz10UW5F629E0V1D9EBklVZyvBQuo2X  0.00MB  created=2026-04-09T04:32:22.873Z
+         https://drive.google.com/file/d/1Skz10UW5F629E0V1D9EBklVZyvBQuo2X/view?usp=drivesdk
+  DELETE  ._newmix hannam_09637.jpg의 사본
+         id=1optKs9vMq2UuVqp2ECdtWcRXKjuPEBBV  0.00MB  created=2026-04-09T04:32:22.873Z
+         https://drive.google.com/file/d/1optKs9vMq2UuVqp2ECdtWcRXKjuPEBBV/view?usp=drivesdk
+  DELETE  ._newmix hannam_09742.jpg의 사본
+         id=1FP4fAUXyLzt308D2hlUeBTd9abWDEW65  0.00MB  created=2026-04-09T04:32:30.893Z
+         https://drive.google.com/file/d/1FP4fAUXyLzt308D2hlUeBTd9abWDEW65/view?usp=drivesdk
+  DELETE  ._newmix hannam_09722.jpg의 사본
+         id=1tCrU_wgEtDSaaArcLbCeXwyCRPdMfKn_  0.00MB  created=2026-04-09T04:32:30.893Z
+         https://drive.google.com/file/d/1tCrU_wgEtDSaaArcLbCeXwyCRPdMfKn_/view?usp=drivesdk
+  DELETE  ._newmix hannam_09743.jpg의 사본
+         id=1G4rJKULBugvYCIJ0WMf27kvIfxQNrhNp  0.00MB  created=2026-04-09T04:32:30.893Z
+         https://drive.google.com/file/d/1G4rJKULBugvYCIJ0WMf27kvIfxQNrhNp/view?usp=drivesdk
+  DELETE  ._newmix hannam_09801.jpg의 사본
+         id=1kikWS7sYBbwPOUfT4S_TceN8GXZo5LD_  0.00MB  created=2026-04-09T04:32:30.893Z
+         https://drive.google.com/file/d/1kikWS7sYBbwPOUfT4S_TceN8GXZo5LD_/view?usp=drivesdk
+  DELETE  ._newmix hannam_09709.jpg의 사본
+         id=1nU_VHojP4hgf-hn9c4K3V7H7GDUqXBqF  0.00MB  created=2026-04-09T04:32:30.893Z
+         https://drive.google.com/file/d/1nU_VHojP4hgf-hn9c4K3V7H7GDUqXBqF/view?usp=drivesdk
+  DELETE  ._newmix hannam_09702.jpg의 사본
+         id=1WGKKf5Vx-3ldbFpWUyh3jAKXyytYXUoc  0.00MB  created=2026-04-09T04:32:30.893Z
+         https://drive.google.com/file/d/1WGKKf5Vx-3ldbFpWUyh3jAKXyytYXUoc/view?usp=drivesdk
+  DELETE  ._newmix hannam_09786.jpg의 사본
+         id=1mf4EcNN05NGaBXJ9qpt6jHdoW-v96D0s  0.00MB  created=2026-04-09T04:32:30.893Z
+         https://drive.google.com/file/d/1mf4EcNN05NGaBXJ9qpt6jHdoW-v96D0s/view?usp=drivesdk
+  DELETE  ._newmix hannam_09789.jpg의 사본
+         id=1fD_EZYPh4IwF9vqwEd2bffBPYkU__sAE  0.00MB  created=2026-04-09T04:32:30.893Z
+         https://drive.google.com/file/d/1fD_EZYPh4IwF9vqwEd2bffBPYkU__sAE/view?usp=drivesdk
+  DELETE  ._newmix hannam_09732.jpg의 사본
+         id=1XigStMEUYb-dZn9IKiSyoOucJHbZZ8UN  0.00MB  created=2026-04-09T04:32:30.893Z
+         https://drive.google.com/file/d/1XigStMEUYb-dZn9IKiSyoOucJHbZZ8UN/view?usp=drivesdk
+  DELETE  ._newmix hannam_09793.jpg의 사본
+         id=1l3VZAIZSbH8JFuEFoCp6sU57FTOhQbrW  0.00MB  created=2026-04-09T04:32:30.893Z
+         https://drive.google.com/file/d/1l3VZAIZSbH8JFuEFoCp6sU57FTOhQbrW/view?usp=drivesdk
+  DELETE  ._newmix hannam_09911.jpg의 사본
+         id=1HYZjBmXb3GCV7RQn7fDEIhihOxULN5o5  0.00MB  created=2026-04-09T04:32:37.778Z
+         https://drive.google.com/file/d/1HYZjBmXb3GCV7RQn7fDEIhihOxULN5o5/view?usp=drivesdk
+  DELETE  ._newmix hannam_09823.jpg의 사본
+         id=1k8j9bLzKleqy154BI6p2ohVytrepRFM_  0.00MB  created=2026-04-09T04:32:37.778Z
+         https://drive.google.com/file/d/1k8j9bLzKleqy154BI6p2ohVytrepRFM_/view?usp=drivesdk
+  DELETE  ._newmix hannam_09873.jpg의 사본
+         id=194UmvSQMgTLMMd9MQEBhxFcP5Qcam1aQ  0.00MB  created=2026-04-09T04:32:37.778Z
+         https://drive.google.com/file/d/194UmvSQMgTLMMd9MQEBhxFcP5Qcam1aQ/view?usp=drivesdk
+  DELETE  ._newmix hannam_09829.jpg의 사본
+         id=1BgdIa5GwhmueMAY1e3zZqi_KfHC8lXFC  0.00MB  created=2026-04-09T04:32:37.778Z
+         https://drive.google.com/file/d/1BgdIa5GwhmueMAY1e3zZqi_KfHC8lXFC/view?usp=drivesdk
+  DELETE  ._newmix hannam_09846.jpg의 사본
+         id=1pvUcw_udh6ib8cWER4fJhLHsH4P17rxH  0.00MB  created=2026-04-09T04:32:37.778Z
+         https://drive.google.com/file/d/1pvUcw_udh6ib8cWER4fJhLHsH4P17rxH/view?usp=drivesdk
+  DELETE  ._newmix hannam_09858.jpg의 사본
+         id=1jriF5WpY211A-FvugG1TUYYLVXGRFTBT  0.00MB  created=2026-04-09T04:32:37.778Z
+         https://drive.google.com/file/d/1jriF5WpY211A-FvugG1TUYYLVXGRFTBT/view?usp=drivesdk
+  DELETE  ._newmix hannam_09850.jpg의 사본
+         id=1lC1dTz5GrIa2wqKPJmGVN5c2xxXhdF5r  0.00MB  created=2026-04-09T04:32:37.778Z
+         https://drive.google.com/file/d/1lC1dTz5GrIa2wqKPJmGVN5c2xxXhdF5r/view?usp=drivesdk
+  DELETE  ._newmix hannam_09861.jpg의 사본
+         id=1SnmzxcQM4S_Jt3VXrRN4CqyRTiof3vT6  0.00MB  created=2026-04-09T04:32:37.778Z
+         https://drive.google.com/file/d/1SnmzxcQM4S_Jt3VXrRN4CqyRTiof3vT6/view?usp=drivesdk
+  DELETE  ._newmix hannam_09920.jpg의 사본
+         id=1JariBp9y3xuhvm96PKXUC5wjNBNn1Vi3  0.00MB  created=2026-04-09T04:32:37.778Z
+         https://drive.google.com/file/d/1JariBp9y3xuhvm96PKXUC5wjNBNn1Vi3/view?usp=drivesdk
+  DELETE  ._newmix hannam_09902.jpg의 사본
+         id=1QF99TLWiUTim-SDs_ed0VqQI1usIp5yK  0.00MB  created=2026-04-09T04:32:37.778Z
+         https://drive.google.com/file/d/1QF99TLWiUTim-SDs_ed0VqQI1usIp5yK/view?usp=drivesdk
+  DELETE  ._newmix hannam_09959.jpg의 사본
+         id=1Tjfm4bhV-qWjNwZtQc7PRXPJjV5W28Yg  0.00MB  created=2026-04-09T04:32:48.131Z
+         https://drive.google.com/file/d/1Tjfm4bhV-qWjNwZtQc7PRXPJjV5W28Yg/view?usp=drivesdk
+  DELETE  ._newmix hannam_09923.jpg의 사본
+         id=1FF9-CnPTlFwk6rFWp9JOKHoNBrlxUD19  0.00MB  created=2026-04-09T04:32:48.131Z
+         https://drive.google.com/file/d/1FF9-CnPTlFwk6rFWp9JOKHoNBrlxUD19/view?usp=drivesdk
+  DELETE  ._newmix hannam_09971.jpg의 사본
+         id=17G81fyM5eQ3ELcTqv5gGFTxqSdFcWypt  0.00MB  created=2026-04-09T04:32:48.131Z
+         https://drive.google.com/file/d/17G81fyM5eQ3ELcTqv5gGFTxqSdFcWypt/view?usp=drivesdk
+  DELETE  ._newmix hannam_09936.jpg의 사본
+         id=1wCGiEHZ_HUtLgeTcaSCicv2kM9Hd3Z0M  0.00MB  created=2026-04-09T04:32:48.131Z
+         https://drive.google.com/file/d/1wCGiEHZ_HUtLgeTcaSCicv2kM9Hd3Z0M/view?usp=drivesdk
+  DELETE  ._newmix hannam_09987.jpg의 사본
+         id=14XmUr5Wam9MrbXcruLRt1YlVzA0DfORS  0.00MB  created=2026-04-09T04:32:48.131Z
+         https://drive.google.com/file/d/14XmUr5Wam9MrbXcruLRt1YlVzA0DfORS/view?usp=drivesdk
+  DELETE  ._newmix hannam_09953.jpg의 사본
+         id=1Wk18bvn7Rno2UDq2CIbxuhvnGABeKX09  0.00MB  created=2026-04-09T04:32:48.131Z
+         https://drive.google.com/file/d/1Wk18bvn7Rno2UDq2CIbxuhvnGABeKX09/view?usp=drivesdk
+  DELETE  ._newmix hannam_09930.jpg의 사본
+         id=1BjUQ-2fKlBYu7MXKm2bwBFpGf6e9SsDa  0.00MB  created=2026-04-09T04:32:48.131Z
+         https://drive.google.com/file/d/1BjUQ-2fKlBYu7MXKm2bwBFpGf6e9SsDa/view?usp=drivesdk
+  DELETE  ._newmix hannam_09945.jpg의 사본
+         id=1d8PIvX9Ql0LhJ69uMVF8BuoSwdZQvQBc  0.00MB  created=2026-04-09T04:32:48.131Z
+         https://drive.google.com/file/d/1d8PIvX9Ql0LhJ69uMVF8BuoSwdZQvQBc/view?usp=drivesdk
+  DELETE  ._newmix hannam_09962.jpg의 사본
+         id=1eUeLPl4jjsV4ZEae96NcAJT595Z2KPys  0.00MB  created=2026-04-09T04:32:48.131Z
+         https://drive.google.com/file/d/1eUeLPl4jjsV4ZEae96NcAJT595Z2KPys/view?usp=drivesdk
+
+[그룹 2] md5=8631dbaad3e557e6f9e0f302e8a0432a | 2개
+  KEEP    newmix hannam_09850.jpg
+         id=1RGACn6V-u1vat6ChsTeZflAt9sDvH9Br  4.74MB  created=2026-04-09T04:15:45.302Z
+         https://drive.google.com/file/d/1RGACn6V-u1vat6ChsTeZflAt9sDvH9Br/view?usp=drivesdk
+  DELETE  newmix hannam_09850.jpg의 사본
+         id=1cPEI_mgPl6jSz1odhTf3dMiX4issH1bT  4.74MB  created=2026-04-09T04:34:35.614Z
+         https://drive.google.com/file/d/1cPEI_mgPl6jSz1odhTf3dMiX4issH1bT/view?usp=drivesdk
+
+[그룹 3] md5=2cb70eeba677889de3b31bfb2776ddf4 | 2개
+  KEEP    newmix hannam_09920.jpg
+         id=1BYvlE_ewoG3TllOiKbv3a6t1QJcdG7Ki  4.25MB  created=2026-04-09T04:15:22.196Z
+         https://drive.google.com/file/d/1BYvlE_ewoG3TllOiKbv3a6t1QJcdG7Ki/view?usp=drivesdk
+  DELETE  newmix hannam_09920.jpg의 사본
+         id=1mINuSVpBR0DZGW4ryPHvW-b_PEhTnd4n  4.25MB  created=2026-04-09T04:34:35.614Z
+         https://drive.google.com/file/d/1mINuSVpBR0DZGW4ryPHvW-b_PEhTnd4n/view?usp=drivesdk
+
+[그룹 4] md5=92cab0bafbff31c73f7227582904acbf | 2개
+  KEEP    newmix hannam_09923.jpg
+         id=1ZooGljAmI0qUY4SPfQ085LbOo1Vbpy95  4.35MB  created=2026-04-09T04:15:37.886Z
+         https://drive.google.com/file/d/1ZooGljAmI0qUY4SPfQ085LbOo1Vbpy95/view?usp=drivesdk
+  DELETE  newmix hannam_09923.jpg의 사본
+         id=1xPItBgz9BzyeZfWxPJ190SG5S27oitRE  4.35MB  created=2026-04-09T04:34:35.614Z
+         https://drive.google.com/file/d/1xPItBgz9BzyeZfWxPJ190SG5S27oitRE/view?usp=drivesdk
+
+[그룹 5] md5=21488b4f1fcc961b4b4724355bad5faf | 2개
+  KEEP    newmix hannam_09930.jpg
+         id=1sXwZPfMgk486baCCABtY6K39ZW_zp3o9  3.86MB  created=2026-04-09T04:15:52.741Z
+         https://drive.google.com/file/d/1sXwZPfMgk486baCCABtY6K39ZW_zp3o9/view?usp=drivesdk
+  DELETE  newmix hannam_09930.jpg의 사본
+         id=1BgSRSPqEAC9MTbIq0GlMegWTb-4pGKmm  3.86MB  created=2026-04-09T04:34:35.614Z
+         https://drive.google.com/file/d/1BgSRSPqEAC9MTbIq0GlMegWTb-4pGKmm/view?usp=drivesdk
+
+[그룹 6] md5=cc9326f78cec285948fdaa046314b245 | 2개
+  KEEP    newmix hannam_09858.jpg
+         id=1Lji9mYma8BYAI-QW4e602NPScCa9_Kc-  4.33MB  created=2026-04-09T04:16:17.252Z
+         https://drive.google.com/file/d/1Lji9mYma8BYAI-QW4e602NPScCa9_Kc-/view?usp=drivesdk
+  DELETE  newmix hannam_09858.jpg의 사본
+         id=13iVF9e0JUFdjRM-F-ZjcuqhZ1XlnuPXv  4.33MB  created=2026-04-09T04:34:35.614Z
+         https://drive.google.com/file/d/13iVF9e0JUFdjRM-F-ZjcuqhZ1XlnuPXv/view?usp=drivesdk
+
+[그룹 7] md5=3bfd3c0bf57e487b7b5e302c3c0aa7c4 | 2개
+  KEEP    newmix hannam_09936.jpg
+         id=16J7uQV57_EJphGrV1QYktKzdsEg010NR  4.93MB  created=2026-04-09T04:15:30.796Z
+         https://drive.google.com/file/d/16J7uQV57_EJphGrV1QYktKzdsEg010NR/view?usp=drivesdk
+  DELETE  newmix hannam_09936.jpg의 사본
+         id=12vrpDLj2Cifx777H7ErMt2SaS2yJM9ZR  4.93MB  created=2026-04-09T04:34:35.614Z
+         https://drive.google.com/file/d/12vrpDLj2Cifx777H7ErMt2SaS2yJM9ZR/view?usp=drivesdk
+
+[그룹 8] md5=37660f066d1b6a65196048d55f924bf9 | 2개
+  KEEP    newmix hannam_09861.jpg
+         id=1KtDnBVW-8UgTymeWXp7IWc15Y6cf0LL2  2.80MB  created=2026-04-09T04:16:10.398Z
+         https://drive.google.com/file/d/1KtDnBVW-8UgTymeWXp7IWc15Y6cf0LL2/view?usp=drivesdk
+  DELETE  newmix hannam_09861.jpg의 사본
+         id=1zT1g2EjcTlRabCBZAbSNfL4iuzLkpdkT  2.80MB  created=2026-04-09T04:34:35.614Z
+         https://drive.google.com/file/d/1zT1g2EjcTlRabCBZAbSNfL4iuzLkpdkT/view?usp=drivesdk
+
+[그룹 9] md5=a782ebfb8d40517414e63113bf9f00b3 | 2개
+  KEEP    newmix hannam_00540.jpg
+         id=1EUfLiBLWX5-pEyGmGn6aSw8_prDs3LVO  1.62MB  created=2026-04-09T04:15:58.331Z
+         https://drive.google.com/file/d/1EUfLiBLWX5-pEyGmGn6aSw8_prDs3LVO/view?usp=drivesdk
+  DELETE  newmix hannam_00540.jpg의 사본
+         id=1JkAhUzTNTCiLzuxOzq792EH4h2rFWhve  1.62MB  created=2026-04-09T04:33:30.872Z
+         https://drive.google.com/file/d/1JkAhUzTNTCiLzuxOzq792EH4h2rFWhve/view?usp=drivesdk
+
+[그룹 10] md5=685f33ccc046d4bb84369fd67da5adc7 | 2개
+  KEEP    newmix hannam_00426.jpg
+         id=1UCu2OmLO2rdHjY59YJm8rt5a-nap0Y5A  1.67MB  created=2026-04-09T04:16:03.699Z
+         https://drive.google.com/file/d/1UCu2OmLO2rdHjY59YJm8rt5a-nap0Y5A/view?usp=drivesdk
+  DELETE  newmix hannam_00426.jpg의 사본
+         id=18aqGHzGTB6E6kEFAf55EiKVkl8e4csTI  1.67MB  created=2026-04-09T04:33:22.399Z
+         https://drive.google.com/file/d/18aqGHzGTB6E6kEFAf55EiKVkl8e4csTI/view?usp=drivesdk
+

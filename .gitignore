@@ -32,6 +32,13 @@ scripts/*_local.sh
 00-system/02-scripts/calendar/credentials.json
 00-system/02-scripts/calendar/token.pickle
 
+# Telegram sync skill state
+.claude/skills/telegram-sync/.last_offset_*
+.claude/skills/telegram-sync/.last_sync
+
+# Logs
+*.log
+
 # Project skills - sensitive data
 .claude/skills/*/scripts/.env
 .claude/skills/*/scripts/venv/

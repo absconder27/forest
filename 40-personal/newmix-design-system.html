@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>Newmix — Design System</title>
+<style>
+  :root {
+    --bg: #000000;
+    --fg: #FFFFFF;
+    --muted: #8A8A8A;
+    --line: #2A2A2A;
+    --field: #1A1A1A;
+    --peach: #F2CBA4;
+    --pistachio: #BFD3A8;
+    --berry: #D35B6E;
+    --lilac: #A99AC7;
+    --cream: #ECE4D4;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: 'Helvetica Neue', 'Apple SD Gothic Neo', 'Pretendard', -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    font-weight: 400;
+  }
+  body { max-width: 1200px; margin: 0 auto; padding: 48px 80px 120px; }
+
+  /* Top nav mimic */
+  nav.topnav {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-bottom: 64px;
+  }
+  .logo {
+    font-size: 22px; font-weight: 700; letter-spacing: -0.02em;
+    position: relative;
+  }
+  .logo::after {
+    content: '';
+    position: absolute;
+    top: 6px; left: 46px;
+    width: 4px; height: 4px;
+    background: var(--fg); border-radius: 50%;
+  }
+  nav.topnav ul { list-style: none; display: flex; gap: 32px; font-size: 14px; }
+  nav.topnav li { letter-spacing: 0; }
+  nav.topnav .active { border: 1px solid var(--fg); padding: 4px 10px; }
+
+  h1.page {
+    font-size: 88px; font-weight: 800; letter-spacing: -0.04em;
+    line-height: 1; margin-bottom: 16px;
+  }
+  .lede {
+    font-size: 17px; color: var(--fg); line-height: 1.6; max-width: 620px;
+    margin-bottom: 64px;
+  }
+
+  section { margin-bottom: 88px; }
+  .sec-num {
+    font-size: 12px; letter-spacing: 0.15em; color: var(--muted);
+    margin-bottom: 20px;
+  }
+  h2 {
+    font-size: 48px; font-weight: 800; letter-spacing: -0.03em;
+    margin-bottom: 28px; line-height: 1.05;
+  }
+  .sub { font-size: 15px; color: var(--muted); line-height: 1.7; max-width: 640px; }
+
+  /* Philosophy */
+  .philo-quote {
+    font-size: 24px; font-weight: 500; line-height: 1.6;
+    margin: 24px 0 16px; max-width: 780px;
+  }
+  .philo-stamp {
+    font-size: 14px; color: var(--muted); margin-top: 24px;
+  }
+  .philo-stamp strong { color: var(--fg); font-weight: 700; }
+
+  /* Colors */
+  .color-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-top: 32px; }
+  .swatch {
+    aspect-ratio: 1 / 1.3;
+    border: 1px solid var(--line);
+    padding: 18px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .swatch .name { font-size: 13px; font-weight: 600; }
+  .swatch .hex { font-size: 11px; letter-spacing: 0.08em; opacity: 0.7; }
+  .sw-black { background: #000; color: #fff; }
+  .sw-white { background: #fff; color: #000; border-color: #fff; }
+  .sw-peach { background: var(--peach); color: #000; border-color: var(--peach); }
+  .sw-pist { background: var(--pistachio); color: #000; border-color: var(--pistachio); }
+  .sw-berry { background: var(--berry); color: #fff; border-color: var(--berry); }
+  .sw-lilac { background: var(--lilac); color: #000; border-color: var(--lilac); }
+  .sw-cream { background: var(--cream); color: #000; border-color: var(--cream); }
+  .sw-muted { background: var(--muted); color: #000; border-color: var(--muted); }
+  .sw-line { background: var(--line); color: #fff; }
+  .sw-field { background: var(--field); color: #fff; }
+
+  /* Typography */
+  .type-row {
+    display: grid; grid-template-columns: 140px 1fr;
+    gap: 32px; padding: 28px 0;
+    border-top: 1px solid var(--line); align-items: baseline;
+  }
+  .type-row:last-child { border-bottom: 1px solid var(--line); }
+  .type-label { font-size: 11px; letter-spacing: 0.2em; color: var(--muted); text-transform: uppercase; }
+  .t-display { font-size: 72px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; }
+  .t-h1 { font-size: 48px; font-weight: 800; letter-spacing: -0.03em; }
+  .t-h2 { font-size: 28px; font-weight: 700; letter-spacing: -0.01em; }
+  .t-body { font-size: 15px; line-height: 1.7; max-width: 560px; }
+  .t-cap { font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+
+  /* Voice */
+  .voice { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 32px; }
+  .voice-card { border: 1px solid var(--line); padding: 28px; }
+  .voice-card h3 { font-size: 12px; letter-spacing: 0.2em; color: var(--muted); margin-bottom: 18px; text-transform: uppercase; }
+  .voice-card ul { list-style: none; }
+  .voice-card li { font-size: 15px; padding: 10px 0; border-bottom: 1px solid var(--line); line-height: 1.4; }
+  .voice-card li:last-child { border-bottom: none; }
+  .do-card li { color: var(--fg); }
+  .dont-card li { color: var(--muted); text-decoration: line-through; text-decoration-color: rgba(255,255,255,0.3); }
+
+  /* Components */
+  .comp-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 32px; }
+  .comp-box { border: 1px solid var(--line); padding: 32px; min-height: 180px; display: flex; flex-direction: column; gap: 16px; justify-content: center; }
+  .comp-label { font-size: 11px; letter-spacing: 0.2em; color: var(--muted); text-transform: uppercase; margin-bottom: 4px; }
+  .btn-primary {
+    display: inline-block; background: transparent; color: var(--fg);
+    border: 1px solid var(--fg); padding: 16px 48px;
+    font-size: 15px; font-weight: 600; letter-spacing: 0.02em;
+    text-decoration: none; text-align: center; width: fit-content;
+  }
+  .btn-filled {
+    display: inline-block; background: var(--fg); color: var(--bg);
+    padding: 16px 48px; font-size: 15px; font-weight: 700; letter-spacing: 0.02em;
+    text-decoration: none; width: fit-content;
+  }
+  .link-arrow { font-size: 14px; color: var(--fg); text-decoration: none; border-bottom: 1px solid var(--fg); padding-bottom: 2px; width: fit-content; }
+  .link-arrow::after { content: ' ▸'; font-size: 10px; }
+  .form-field {
+    border-bottom: 1px solid var(--muted);
+    padding: 10px 0; font-size: 13px; color: var(--muted);
+  }
+  .form-select {
+    background: var(--field); padding: 14px 18px;
+    font-size: 13px; color: var(--muted);
+    display: flex; justify-content: space-between;
+  }
+
+  /* Products */
+  .product-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 32px; }
+  .product { background: var(--field); aspect-ratio: 3/4; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+  .product::before {
+    content: '';
+    position: absolute; inset: 0;
+  }
+  .p1::before { background: linear-gradient(180deg, #3a3632 0%, #1a1816 100%); }
+  .p2::before { background: linear-gradient(180deg, #8a6a54 0%, #3d2d22 100%); }
+  .p3::before { background: linear-gradient(180deg, #c8a088 0%, #6d4a3b 100%); }
+  .p4::before { background: linear-gradient(180deg, #4a4e5c 0%, #1c1f26 100%); }
+  .bag {
+    position: relative; z-index: 1;
+    width: 54%; aspect-ratio: 2/3;
+    display: flex; align-items: flex-end; justify-content: center;
+    padding-bottom: 14%;
+    font-size: 9px; letter-spacing: 0.15em; font-weight: 700;
+    color: #000;
+  }
+  .bag-1 { background: #ECE4D4; }
+  .bag-2 { background: var(--peach); }
+  .bag-3 { background: linear-gradient(180deg, var(--pistachio) 0%, var(--berry) 100%); color: #fff; }
+  .bag-4 { background: var(--lilac); }
+  .p-caption { padding: 16px 2px 0; font-size: 13px; font-weight: 600; }
+  .p-tasting { font-size: 11px; color: var(--muted); margin-top: 4px; letter-spacing: 0.05em; }
+
+  /* Stores */
+  .store-row { display: grid; grid-template-columns: 200px 1fr; gap: 32px; padding: 28px 0; border-top: 1px solid var(--line); align-items: baseline; }
+  .store-row:last-child { border-bottom: 1px solid var(--line); }
+  .store-name { font-size: 36px; font-weight: 800; letter-spacing: -0.02em; }
+  .store-meta { font-size: 14px; color: var(--muted); line-height: 1.8; }
+  .store-meta strong { color: var(--fg); font-weight: 500; }
+
+  /* Mascot */
+  .mascot-row { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; margin-top: 32px; }
+  .mascot-svg { width: 100%; max-width: 320px; margin: 0 auto; display: block; }
+
+  footer {
+    margin-top: 96px; border-top: 1px solid var(--line); padding-top: 40px;
+    display: flex; justify-content: space-between;
+    font-size: 12px; color: var(--muted); letter-spacing: 0.1em;
+  }
+
+  @media (max-width: 900px) {
+    body { padding: 32px 24px; }
+    h1.page { font-size: 56px; }
+    h2 { font-size: 32px; }
+    .color-grid { grid-template-columns: repeat(2, 1fr); }
+    .product-grid { grid-template-columns: repeat(2, 1fr); }
+    .voice, .comp-grid, .mascot-row { grid-template-columns: 1fr; }
+    .type-row, .store-row { grid-template-columns: 1fr; gap: 8px; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="logo">newmix</div>
+  <ul>
+    <li>Products</li>
+    <li>Projects</li>
+    <li>Stores</li>
+    <li>Contact</li>
+    <li>KOR ▾</li>
+  </ul>
+</nav>
+
+<h1 class="page">Design System</h1>
+<p class="lede">뉴믹스는 한국인에게 익숙한 믹스커피에서 출발해<br>익숙한 것들을 섞고 재해석하여 새로움을 만들어갑니다.</p>
+
+<!-- 01 Philosophy -->
+<section>
+  <div class="sec-num">01 — Philosophy</div>
+  <h2>Start with mix.</h2>
+  <p class="philo-quote">
+    세상에 완전한 새로움은 없습니다.<br>
+    새로움은 익숙한 것들의 만남에서 시작됩니다.
+  </p>
+  <p class="sub">Korean everyday familiarity, remixed. The brand lives in the tension between the ordinary and the unexpected — coffee that feels like home, presented like a quiet gallery.</p>
+  <p class="philo-stamp"><strong>Start with mix.</strong> &nbsp; newmix</p>
+</section>
+
+<!-- 02 Color -->
+<section>
+  <div class="sec-num">02 — Color</div>
+  <h2>Black stage.<br>Product pigment.</h2>
+  <p class="sub">The canvas is always black. White carries structure. Saturated pigments belong to the products, not the UI — they appear through photography, never as interface fills.</p>
+  <div class="color-grid">
+    <div class="swatch sw-black"><div class="name">Stage</div><div class="hex">#000000</div></div>
+    <div class="swatch sw-white"><div class="name">Paper</div><div class="hex">#FFFFFF</div></div>
+    <div class="swatch sw-field"><div class="name">Field</div><div class="hex">#1A1A1A</div></div>
+    <div class="swatch sw-line"><div class="name">Line</div><div class="hex">#2A2A2A</div></div>
+    <div class="swatch sw-muted"><div class="name">Muted</div><div class="hex">#8A8A8A</div></div>
+    <div class="swatch sw-cream"><div class="name">Cream</div><div class="hex">#ECE4D4</div></div>
+    <div class="swatch sw-peach"><div class="name">Peach</div><div class="hex">#F2CBA4</div></div>
+    <div class="swatch sw-pist"><div class="name">Pistachio</div><div class="hex">#BFD3A8</div></div>
+    <div class="swatch sw-berry"><div class="name">Berry</div><div class="hex">#D35B6E</div></div>
+    <div class="swatch sw-lilac"><div class="name">Lilac</div><div class="hex">#A99AC7</div></div>
+  </div>
+</section>
+
+<!-- 03 Typography -->
+<section>
+  <div class="sec-num">03 — Typography</div>
+  <h2>Bold. Tight. Clean.</h2>
+  <p class="sub">Heavy sans-serif for voice. Generous weight (700–800) for titles, regular for body. Korean and Latin share the same rhythm.</p>
+  <div style="margin-top: 32px;">
+    <div class="type-row">
+      <div class="type-label">Display</div>
+      <div class="t-display">Stores</div>
+    </div>
+    <div class="type-row">
+      <div class="type-label">Heading 1</div>
+      <div class="t-h1">오늘의 블렌드</div>
+    </div>
+    <div class="type-row">
+      <div class="type-label">Heading 2</div>
+      <div class="t-h2">Seongsu · 성수</div>
+    </div>
+    <div class="type-row">
+      <div class="type-label">Body</div>
+      <div class="t-body">우리는 매일의 커피가 특별한 이벤트가 아니라 편안한 리듬이 되기를 바랍니다. 필요한 만큼만 말하고, 나머지는 향과 온도가 이야기하게 둡니다.</div>
+    </div>
+    <div class="type-row">
+      <div class="type-label">Caption</div>
+      <div class="t-cap">View Location ▸</div>
+    </div>
+  </div>
+  <p class="sub" style="margin-top: 24px;">Stack: Helvetica Neue / Inter (Latin) · Apple SD Gothic Neo / Pretendard (Korean). Weights used: 400 · 500 · 700 · 800.</p>
+</section>
+
+<!-- 04 Voice -->
+<section>
+  <div class="sec-num">04 — Voice</div>
+  <h2>Say less. Feel more.</h2>
+  <p class="sub">Philosophical but plainspoken. Short lines over long explanations. Product language leans into sensory notes. Never hype, never superlatives.</p>
+  <div class="voice">
+    <div class="voice-card do-card">
+      <h3>Do</h3>
+      <ul>
+        <li>익숙한 것들의 만남에서 시작됩니다</li>
+        <li>오늘도, 섞습니다</li>
+        <li>Start with mix</li>
+        <li>한 잔의 리듬</li>
+        <li>Tasting note: Sweetened milk, Nostalgic, Non-Caffeine</li>
+      </ul>
+    </div>
+    <div class="voice-card dont-card">
+      <h3>Don't</h3>
+      <ul>
+        <li>최고의 프리미엄 스페셜티 커피!</li>
+        <li>지금 구매하고 50% 할인</li>
+        <li>혁신적인 커피 경험</li>
+        <li>놓치면 후회하는 베스트셀러</li>
+        <li>업계 1위 프리미엄 브랜드</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 05 Components -->
+<section>
+  <div class="sec-num">05 — Components</div>
+  <h2>Dark UI.<br>Thin lines.</h2>
+  <div class="comp-grid">
+    <div class="comp-box">
+      <div class="comp-label">Primary Button</div>
+      <a href="#" class="btn-primary">Send</a>
+    </div>
+    <div class="comp-box">
+      <div class="comp-label">Filled Button (rare)</div>
+      <a href="#" class="btn-filled">Shop</a>
+    </div>
+    <div class="comp-box">
+      <div class="comp-label">Inline Link</div>
+      <a href="#" class="link-arrow">View Location</a>
+      <a href="#" class="link-arrow">지점 보기</a>
+    </div>
+    <div class="comp-box">
+      <div class="comp-label">Form Field</div>
+      <div class="form-field">이름 *</div>
+      <div class="form-select">필요하신 도움을 알려주세요 * <span>▾</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 Products -->
+<section>
+  <div class="sec-num">06 — Products</div>
+  <h2>Pigment against black.</h2>
+  <p class="sub">Products photographed on dark studio backgrounds. Packaging is the color. The stage stays silent.</p>
+  <div class="product-grid">
+    <div>
+      <div class="product p1"><div class="bag bag-1">newmix</div></div>
+      <div class="p-caption">자분기우유</div>
+      <div class="p-tasting">Sweetened milk · Nostalgic · Non-Caffeine</div>
+    </div>
+    <div>
+      <div class="product p2"><div class="bag bag-2">newmix</div></div>
+      <div class="p-caption">얼그레이 밀크티</div>
+      <div class="p-tasting">Velvety · Aromatic · Elegant</div>
+    </div>
+    <div>
+      <div class="product p3"><div class="bag bag-3">newmix</div></div>
+      <div class="p-caption">라즈베리말차</div>
+      <div class="p-tasting">Refreshing · Complex · Lively</div>
+    </div>
+    <div>
+      <div class="product p4"><div class="bag bag-4">newmix</div></div>
+      <div class="p-caption">타로밀크티</div>
+      <div class="p-tasting">Creamy · Buttery · Nutty</div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 Mascot -->
+<section>
+  <div class="sec-num">07 — Mascot</div>
+  <h2>The paper bag guy.</h2>
+  <div class="mascot-row">
+    <div>
+      <p class="sub">A thin-line character — a coffee bag with arms, a face, and a thumbs-up. Always drawn in single-weight white line on black. Appears in Contact pages, thank-you screens, social stickers, in-store signage.</p>
+      <p class="sub" style="margin-top:16px;">Never filled with color. Never outlined over photography. Keep it hand-drawn and imperfect.</p>
+    </div>
+    <div>
+      <svg class="mascot-svg" viewBox="0 0 200 280" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <!-- bag body -->
+        <path d="M55 60 Q55 50 65 50 L135 50 Q145 50 145 60 L145 220 Q145 230 135 230 L65 230 Q55 230 55 220 Z"/>
+        <!-- top folds -->
+        <path d="M65 50 Q75 40 85 50 Q95 40 105 50 Q115 40 125 50 Q135 40 145 50"/>
+        <!-- face: closed eyes -->
+        <path d="M80 110 Q85 105 90 110"/>
+        <path d="M110 110 Q115 105 120 110"/>
+        <!-- mouth -->
+        <path d="M93 130 Q100 138 107 130"/>
+        <!-- thumbs up hand on right -->
+        <path d="M145 150 Q160 148 165 155 Q168 160 165 165 Q162 172 155 170 L145 170"/>
+        <path d="M155 155 L155 148"/>
+        <!-- left arm -->
+        <path d="M55 160 Q45 165 48 175 Q50 180 55 178"/>
+        <!-- legs -->
+        <path d="M80 230 L80 265 L92 265"/>
+        <path d="M120 230 L120 265 L108 265"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- 08 Stores -->
+<section>
+  <div class="sec-num">08 — Stores</div>
+  <h2>Three rooms.<br>One Seoul.</h2>
+  <div style="margin-top: 32px;">
+    <div class="store-row">
+      <div class="store-name">Seongsu</div>
+      <div class="store-meta"><strong>3, Yeonmujang 3-gil</strong> · 서울 성동구<br>MON–SUN 11am – 8pm</div>
+    </div>
+    <div class="store-row">
+      <div class="store-name">Bukchon</div>
+      <div class="store-meta"><strong>북촌</strong> · 서울 종로구 · 한옥 공간<br>MON–SUN 11am – 7pm</div>
+    </div>
+    <div class="store-row">
+      <div class="store-name">Hannam</div>
+      <div class="store-meta"><strong>한남</strong> · 서울 용산구<br>Opening 2026.04.03</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>newmix · design system v1.0</div>
+  <div>newmixcoffee.com</div>
+</footer>
+
+</body>
+</html>
