@@ -112,7 +112,7 @@ https://console.cloud.google.com/apis/credentials
 
 ```bash
 mv ~/Downloads/client_secret_*.json \
-   ~/do-better-workspace/00-system/02-scripts/gws/credentials.json
+   ~/forest-workspace/00-system/02-scripts/gws/credentials.json
 ```
 
 ---
@@ -122,7 +122,7 @@ mv ~/Downloads/client_secret_*.json \
 ### 5-1. 디렉토리 생성 및 의존성 설치
 
 ```bash
-cd ~/do-better-workspace/00-system/02-scripts/gws
+cd ~/forest-workspace/00-system/02-scripts/gws
 
 # 가상환경 생성
 python3 -m venv venv
@@ -139,7 +139,7 @@ pip install google-auth google-auth-oauthlib google-api-python-client
 ### 6-1. 인증 스크립트 실행
 
 ```bash
-cd ~/do-better-workspace/00-system/02-scripts/gws
+cd ~/forest-workspace/00-system/02-scripts/gws
 python3 gws_auth.py
 ```
 
@@ -187,8 +187,8 @@ GWS_TOKEN_PATH=00-system/02-scripts/gws/token.json
 권한 변경이나 문제 발생 시:
 
 ```bash
-rm ~/do-better-workspace/00-system/02-scripts/gws/token.json
-python3 ~/do-better-workspace/00-system/02-scripts/gws/gws_auth.py
+rm ~/forest-workspace/00-system/02-scripts/gws/token.json
+python3 ~/forest-workspace/00-system/02-scripts/gws/gws_auth.py
 ```
 
 ---

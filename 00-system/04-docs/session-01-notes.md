@@ -110,26 +110,26 @@
 ### Git Clone 실습 (워크스페이스 복제)
 
 ```bash
-git clone https://github.com/Rhim80/do-better-workspace.git
+git clone https://github.com/absconder27/forest-workspace.git
 ```
 
 **클론 후 작업:**
 
 1. 클론된 폴더 위치 확인 (보통 C드라이브)
 2. VS Code에서 File > Open Folder
-3. do-better-workspace 폴더 선택
+3. forest-workspace 폴더 선택
 4. 좌측에 폴더 구조가 나타남
 
 > "이 창은 코딩을 하는 게 아니고 뭐든지 그냥 AI랑 얘기하는 것처럼 뭐든지 얘기하면 돼요. '안녕. 나 누구게?' 하면 그냥 AI라고 생각하시면 됩니다."
 
 ---
 
-## 4. do-better-workspace 폴더 구조 (Johnny Decimal)
+## 4. forest-workspace 폴더 구조 (Johnny Decimal)
 
 ### 폴더 구조 설명
 
 ```
-do-better-workspace/
+forest-workspace/
 ├── 00-inbox/          # 임시 저장, 미분류
 ├── 00-system/         # 템플릿, 가이드, 설정
 │   ├── 01-templates/

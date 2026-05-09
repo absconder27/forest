@@ -1,6 +1,6 @@
 # Claude Code 실습 가이드
 
-> **준비물**: Claude Code 설치 완료, do-better-workspace 클론
+> **준비물**: Claude Code 설치 완료, forest-workspace 클론
 >
 > **파일 구성**: 이 가이드는 아래 파일들과 함께 사용하면 최상의 실습 경험을 제공합니다.
 > - 샘플 데이터 (CSV 5개): `50-resources/sample-data/` 폴더
@@ -36,11 +36,11 @@
 
 ## Part 1: 환경 준비
 
-### 1-1. do-better-workspace 클론
+### 1-1. forest-workspace 클론
 
 ```bash
-git clone https://github.com/Rhim80/do-better-workspace.git
-cd do-better-workspace
+git clone https://github.com/absconder27/forest-workspace.git
+cd forest-workspace
 ```
 
 ### 1-2. Claude Code 실행

@@ -30,7 +30,7 @@ description: "뉴믹스 월간 미팅 스타일(16:9 다크 그리드)의 Google
 
 5. **실행**:
    ```bash
-   python3 /Users/forest/do-better-workspace/.claude/skills/newmix-deck/scripts/create_deck.py \
+   python3 /Users/forest/forest-workspace/.claude/skills/newmix-deck/scripts/create_deck.py \
      --json /tmp/deck_spec.json
    ```
    기존 덱 수정이면 `--update-id <FILE_ID>` 추가. 스크립트가 최종 URL을 stdout에 출력한다.
@@ -111,7 +111,7 @@ description: "뉴믹스 월간 미팅 스타일(16:9 다크 그리드)의 Google
 
 ## 인증
 
-GWS 인증은 `/Users/forest/do-better-workspace/00-system/02-scripts/gws/gws_auth.py`의 `get_service('drive')`, `get_service('slides')`를 사용. 스크립트가 알아서 호출한다.
+GWS 인증은 `/Users/forest/forest-workspace/00-system/02-scripts/gws/gws_auth.py`의 `get_service('drive')`, `get_service('slides')`를 사용. 스크립트가 알아서 호출한다.
 
 ## 검증 단계 (덱 생성 후)
 

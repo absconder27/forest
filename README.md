@@ -21,8 +21,8 @@ Claude Code와 Johnny Decimal 시스템을 결합한 **실전 PKM 워크스페�
 
 ### 1. Clone
 ```bash
-git clone https://github.com/Rhim80/do-better-workspace.git
-cd do-better-workspace
+git clone https://github.com/absconder27/forest-workspace.git
+cd forest-workspace
 ```
 
 ### 2. Claude Code에서 열기
@@ -59,7 +59,7 @@ VS Code 또는 터미널에서 Claude Code 실행
 Johnny Decimal 시스템 기반 - **AI가 이해하기 쉬운 구조**
 
 ```
-do-better-workspace/
+forest-workspace/
 ├── 00-inbox/          # 빠른 캡처 공간
 ├── 00-system/         # 시스템 설정 및 템플릿
 │   ├── 01-templates/

@@ -5,7 +5,7 @@
 
 ## 1. 개요
 
-**do-better-workspace**는 비개발자를 위한 AI 작업 환경으로, Claude Code와 Johnny Decimal 시스템을 결합한 실전 PKM(Personal Knowledge Management) 워크스페이스입니다.
+**forest-workspace**는 비개발자를 위한 AI 작업 환경으로, Claude Code와 Johnny Decimal 시스템을 결합한 실전 PKM(Personal Knowledge Management) 워크스페이스입니다.
 
 **용도**: Claude Code + PKM 시스템 교육용으로 제작
 
@@ -21,7 +21,7 @@
 ## 2. 폴더 구조 (Johnny Decimal 시스템)
 
 ```
-do-better-workspace/
+forest-workspace/
 ├── .claude/              # Claude Code 확장 기능
 │   ├── commands/         # 슬래시 커맨드 (13개)
 │   ├── agents/           # 서브에이전트 (1개)
@@ -202,8 +202,8 @@ do-better-workspace/
 ### 최초 설정 (5분)
 ```bash
 # 1. Clone
-git clone https://github.com/Rhim80/do-better-workspace.git
-cd do-better-workspace
+git clone https://github.com/absconder27/forest-workspace.git
+cd forest-workspace
 
 # 2. Claude Code에서 열기
 # VS Code 또는 터미널에서 Claude Code 실행
