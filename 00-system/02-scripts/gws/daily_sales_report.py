@@ -61,17 +61,28 @@ def _get_tab_name(target_date: datetime) -> str:
 
 
 def _parse_store_dates(date_row: list, year: int) -> list:
-    """오프라인 탭의 날짜 행 파싱 ('02/14(토)' → '2026-02-14')"""
+    """오프라인 탭의 날짜 행 파싱.
+
+    지원 포맷:
+    - 텍스트 '02/14(토)' → '2026-02-14'
+    - Excel serial number 46168 → '2026-05-26'
+    """
     import re
     dates = []
     for val in date_row:
-        if not val or not isinstance(val, str):
+        if val is None or val == "":
+            dates.append("")
+            continue
+        if isinstance(val, (int, float)) and val > 40000:
+            dt = _serial_to_date(int(val))
+            dates.append(dt.strftime("%Y-%m-%d"))
+            continue
+        if not isinstance(val, str):
             dates.append("")
             continue
         m = re.match(r"(\d{1,2})/(\d{1,2})", str(val))
         if m:
             month, day = int(m.group(1)), int(m.group(2))
-            # 월이 1-2월이면 연도 그대로, 아니면 연도 그대로
             dates.append(datetime(year, month, day).strftime("%Y-%m-%d"))
         else:
             dates.append("")
@@ -352,7 +363,7 @@ def fetch_monthly_data_api(target_date: datetime) -> dict:
     try:
         data = sheets.spreadsheets().values().get(
             spreadsheetId=DAILY_REPORT_ID,
-            range=f"'{tab_name}'!A1:AK26",
+            range=f"'{tab_name}'!A1:AP26",
             valueRenderOption="UNFORMATTED_VALUE",
         ).execute()
     except Exception:
@@ -360,7 +371,7 @@ def fetch_monthly_data_api(target_date: datetime) -> dict:
         tab_name = _get_tab_name(prev_month)
         data = sheets.spreadsheets().values().get(
             spreadsheetId=DAILY_REPORT_ID,
-            range=f"'{tab_name}'!A1:AK26",
+            range=f"'{tab_name}'!A1:AP26",
             valueRenderOption="UNFORMATTED_VALUE",
         ).execute()
     rows = data.get("values", [])
@@ -521,27 +532,39 @@ def compute_report(target_date: datetime) -> dict:
             channel_data[store_name]["건단가_전주"] = None
             channel_data[store_name]["결제건수_전주"] = None
 
-    # 4. 롯데면세점 (Row 27: 달러, Row 28: 원화 백만)
-    lotte_usd = None
-    lotte_krw = None
+    # 4. 면세점 (라벨에 '면세' 포함된 채널 행 USD 합산 + '면세 매출 총계' KRW 백만)
+    duty_free_usd = None
+    duty_free_krw = None
+    duty_free_channels = []
     try:
         sheets_svc = get_service("sheets")
-        lotte_data = sheets_svc.spreadsheets().values().get(
+        df_data = sheets_svc.spreadsheets().values().get(
             spreadsheetId=DAILY_REPORT_ID,
-            range=f"'{_get_tab_name(target_date)}'!A29:AH31",
+            range=f"'{_get_tab_name(target_date)}'!A28:AH33",
             valueRenderOption="UNFORMATTED_VALUE",
         ).execute()
-        lotte_rows = lotte_data.get("values", [])
-        if len(lotte_rows) >= 2 and day_idx is not None:
+        df_rows = df_data.get("values", [])
+        if day_idx is not None:
             col = day_idx + 3
-            usd_row = lotte_rows[0]
-            krw_row = lotte_rows[1]
-            if col < len(usd_row) and usd_row[col]:
-                lotte_usd = int(_safe_float(usd_row[col]))
-            if col < len(krw_row) and krw_row[col]:
-                lotte_krw = round(_safe_float(krw_row[col]), 1)
+            usd_sum = 0.0
+            for row in df_rows:
+                if len(row) <= 2 or not row[2]:
+                    continue
+                label = str(row[2])
+                if "면세" not in label:
+                    continue
+                val = _safe_float(row[col]) if col < len(row) and row[col] != "" else 0
+                if "총계" in label:
+                    if val:
+                        duty_free_krw = round(val, 1)
+                elif val:
+                    usd_sum += val
+                    name = label.replace("면세", "").replace("(", "").replace(")", "")
+                    duty_free_channels.append(" ".join(name.split()))
+            if usd_sum > 0:
+                duty_free_usd = int(round(usd_sum))
     except Exception as e:
-        print(f"[경고] 롯데면세 조회 실패: {e}", file=sys.stderr)
+        print(f"[경고] 면세 조회 실패: {e}", file=sys.stderr)
 
     # 5. 국가별 매출 비중 (서원님 주간보고 구글독스에서 직접 가져옴)
     country_data = fetch_weekly_foreign_breakdown()
@@ -594,8 +617,9 @@ def compute_report(target_date: datetime) -> dict:
         "online_total_integrated": integrated_online.get("today"),
         "online_total_integrated_lw": integrated_online.get("last_week"),
         "weather": weather,
-        "lotte_usd": lotte_usd,
-        "lotte_krw": lotte_krw,
+        "duty_free_usd": duty_free_usd,
+        "duty_free_krw": duty_free_krw,
+        "duty_free_channels": duty_free_channels,
         "total": {
             "sales": total_sales,
             "target": total_target,
@@ -668,11 +692,13 @@ def format_report_text(data: dict) -> str:
         lines.append(f"날씨: {weather}")
     else:
         lines.append("날씨: (수동 입력)")
-    lotte_usd = data.get("lotte_usd")
-    lotte_krw = data.get("lotte_krw")
-    if lotte_usd and lotte_krw:
+    df_usd = data.get("duty_free_usd")
+    df_krw = data.get("duty_free_krw")
+    df_channels = data.get("duty_free_channels") or []
+    if df_usd and df_krw:
+        ch = f" ({', '.join(df_channels)})" if df_channels else ""
         lines.append("특이사항")
-        lines.append(f"   롯데면세점 명동 일매출 {lotte_usd:,}불 (한화 약 {lotte_krw}백만)")
+        lines.append(f"   면세{ch} 일매출 {df_usd:,}불 (한화 약 {df_krw}백만원)")
     else:
         lines.append("특이사항")
         lines.append("   (수동 입력)")
@@ -781,13 +807,15 @@ def format_report_html(data: dict) -> str:
     weather = data.get("weather")
     weather_text = weather if weather else "(수동 입력)"
 
-    lotte_usd = data.get("lotte_usd")
-    lotte_krw = data.get("lotte_krw")
+    df_usd = data.get("duty_free_usd")
+    df_krw = data.get("duty_free_krw")
+    df_channels = data.get("duty_free_channels") or []
 
     parts.append('<ul>')
     parts.append(f'<li {S}>날씨: {html_mod.escape(weather_text)}</li>')
-    if lotte_usd and lotte_krw:
-        parts.append(f'<li {S}>특이사항<ul><li {S}>롯데면세점 명동 일매출 {lotte_usd:,}불 (한화 약 {lotte_krw}백만)</li></ul></li>')
+    if df_usd and df_krw:
+        ch = f" ({', '.join(df_channels)})" if df_channels else ""
+        parts.append(f'<li {S}>특이사항<ul><li {S}>면세{html_mod.escape(ch)} 일매출 {df_usd:,}불 (한화 약 {df_krw}백만원)</li></ul></li>')
     else:
         parts.append(f'<li {S}>특이사항<ul><li {S}>(수동 입력)</li></ul></li>')
     parts.append('</ul>')
@@ -888,10 +916,12 @@ def format_report_slack(data: dict) -> str:
     if weather:
         lines.append(f"• 날씨: {weather}")
 
-    lotte_usd = data.get("lotte_usd")
-    lotte_krw = data.get("lotte_krw")
-    if lotte_usd and lotte_krw:
-        lines.append(f"• 롯데면세점 명동: {lotte_usd:,}불 (한화 약 {lotte_krw}백만)")
+    df_usd = data.get("duty_free_usd")
+    df_krw = data.get("duty_free_krw")
+    df_channels = data.get("duty_free_channels") or []
+    if df_usd and df_krw:
+        ch = f" ({', '.join(df_channels)})" if df_channels else ""
+        lines.append(f"• 면세{ch}: {df_usd:,}불 (한화 약 {df_krw}백만원)")
 
     lines.append("")
 

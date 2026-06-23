@@ -29,8 +29,9 @@ ASSETS_DIR = os.path.join(SKILL_DIR, "assets")
 from pptx import Presentation
 from pptx.util import Inches, Pt, Emu
 from pptx.dml.color import RGBColor
-from pptx.enum.text import PP_ALIGN
+from pptx.enum.text import PP_ALIGN, MSO_ANCHOR
 from pptx.enum.shapes import MSO_SHAPE
+from pptx.oxml.ns import qn
 from googleapiclient.http import MediaFileUpload
 from PIL import Image
 from gws_auth import get_service
@@ -282,6 +283,103 @@ def build_text(prs, sd: dict, header: dict):
                   left=Inches(0.5), top=Inches(1.0), width=Inches(12.3))
 
 
+def _set_cell_border(cell, color="888888", width_emu=12700):
+    """셀 4변 테두리 (스키마 순서대로 추가)."""
+    tc = cell._tc
+    tcPr = tc.get_or_add_tcPr()
+    for tag in ("a:lnL", "a:lnR", "a:lnT", "a:lnB"):
+        existing = tcPr.find(qn(tag))
+        if existing is not None:
+            tcPr.remove(existing)
+        ln = tcPr.makeelement(qn(tag),
+                              {"w": str(width_emu), "cap": "flat",
+                               "cmpd": "sng", "algn": "ctr"})
+        fill = ln.makeelement(qn("a:solidFill"), {})
+        clr = fill.makeelement(qn("a:srgbClr"), {"val": color})
+        fill.append(clr)
+        ln.append(fill)
+        tcPr.append(ln)
+
+
+def _style_cell(cell, text, bg=BG, fg=FG, size=12, bold=False,
+                align=PP_ALIGN.CENTER):
+    cell.fill.solid()
+    cell.fill.fore_color.rgb = bg
+    cell.vertical_anchor = MSO_ANCHOR.MIDDLE
+    cell.margin_left = cell.margin_right = Inches(0.05)
+    cell.margin_top = cell.margin_bottom = Inches(0.03)
+    tf = cell.text_frame
+    tf.word_wrap = True
+    p = tf.paragraphs[0]
+    p.text = text
+    p.alignment = align
+    if p.runs:
+        run = p.runs[0]
+        run.font.size = Pt(size)
+        run.font.bold = bold
+        run.font.color.rgb = fg
+    _set_cell_border(cell)
+
+
+def build_timeline(prs, sd: dict, header: dict):
+    """월별 타임라인 표 (다크 그리드). 병합(colspan) 지원."""
+    slide = prs.slides.add_slide(prs.slide_layouts[6])
+    set_bg(slide)
+    add_header(slide, header)
+
+    # 큰 제목
+    tb = slide.shapes.add_textbox(Inches(0.5), Inches(1.1), Inches(12.3), Inches(1.3))
+    p = tb.text_frame.paragraphs[0]
+    p.text = sd.get("title", "")
+    if p.runs:
+        run = p.runs[0]
+        run.font.size = Pt(sd.get("title_size", 40))
+        run.font.bold = True
+        run.font.color.rgb = FG
+
+    columns = sd["columns"]
+    rows_data = sd.get("rows", [])
+    ncols = len(columns)
+    nrows = 1 + len(rows_data)
+
+    tbl_l = Inches(0.5)
+    tbl_t = Inches(sd.get("table_top", 3.3))
+    tbl_w = SLIDE_W - Inches(1.0)
+    tbl_h = Inches(sd.get("table_height", 2.4))
+
+    gtbl = slide.shapes.add_table(nrows, ncols, tbl_l, tbl_t, tbl_w, tbl_h).table
+    gtbl.first_row = False
+    gtbl.horz_banding = False
+
+    # 컬럼 폭: 첫 칸(라벨) 좁게, 나머지 균등
+    label_w = Inches(sd.get("label_width", 0.85))
+    gtbl.columns[0].width = label_w
+    if ncols > 1:
+        rest = int((tbl_w - label_w) // (ncols - 1))
+        for c in range(1, ncols):
+            gtbl.columns[c].width = rest
+
+    # 헤더행
+    for c, head in enumerate(columns):
+        _style_cell(gtbl.cell(0, c), head, bg=BG, fg=FG, size=14, bold=True)
+
+    # 데이터행: 먼저 전체 빈 셀 스타일, 그다음 병합+텍스트
+    for r in range(len(rows_data)):
+        for c in range(ncols):
+            _style_cell(gtbl.cell(r + 1, c), "", bg=BG, fg=FG, size=11)
+
+    for r, cells in enumerate(rows_data):
+        tr = r + 1
+        for spec in cells:
+            c0 = spec["col"]
+            span = spec.get("colspan", 1)
+            cell = gtbl.cell(tr, c0)
+            if span > 1:
+                cell.merge(gtbl.cell(tr, c0 + span - 1))
+            _style_cell(cell, spec.get("text", ""), bg=BG, fg=FG,
+                        size=spec.get("size", 11), bold=spec.get("bold", False))
+
+
 def build_grid(prs, sd: dict, header: dict, img_dir: str):
     slide = prs.slides.add_slide(prs.slide_layouts[6])
     set_bg(slide)
@@ -322,6 +420,8 @@ def build_deck(spec: dict, update_id: Optional[str] = None,
             build_text(prs, sd, header)
         elif t == "grid":
             build_grid(prs, sd, header, img_dir)
+        elif t == "timeline":
+            build_timeline(prs, sd, header)
         else:
             print(f"  [WARN] unknown slide type: {t}", file=sys.stderr)
 
