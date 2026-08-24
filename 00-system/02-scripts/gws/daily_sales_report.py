@@ -32,7 +32,7 @@ from gws_auth import get_service
 sys.path.insert(0, str(Path(__file__).parent.parent.parent.parent / "dashboard"))
 from sheets_fetcher import fetch_country_sales
 
-DAILY_REPORT_ID = "1r4MOXIXJEL9qdO5FRaJfhmQV7xxqsB6_1Q5y33cSh-8"
+DAILY_REPORT_ID = "1fIKnGyo2RwdcEdQVK-HDpev0UKpPjFShmcMLf6waNj0"
 WEEKDAY_KR = ["월", "화", "수", "목", "금", "토", "일"]
 
 # Excel serial date epoch (1899-12-30)
@@ -265,81 +265,77 @@ def fetch_weather(target_date: datetime) -> Optional[str]:
         return None
 
 
-WEEKLY_REPORT_DOC_ID = "11qqNS1TGhWgxN6W6L0m2Hto6XD4cIH44ORw7dhjC-TI"
+WEEKLY_REPORT_SHEET_ID = "1CyFb9bI5HSdh76kNgHNEDYbi0ThrASU8gDSvWE9Y1P0"
+WEEKLY_REPORT_TAB = "주간자료"
+
+
+def _parse_pct(value) -> "int | None":
+    """'14%' / '14' → 14, 빈 값/문자 → None."""
+    s = str(value).strip().replace("%", "")
+    try:
+        return int(round(float(s)))
+    except ValueError:
+        return None
 
 
 def fetch_weekly_foreign_breakdown() -> dict:
-    """서원님 주간보고 구글독스에서 최신 외국인 매출 비중을 가져옵니다.
+    """주간 보고 지표 시트(주간자료 탭)에서 성수점 외국인 매출 비중을 가져옵니다.
+
+    소스가 구글독스 → 구글시트([뉴믹스] 주간 보고 지표 템플릿)로 변경됨.
+    새 시트는 '성수 국적별 지표'만 제공한다(안국/한남 없음).
+    주차가 열로 누적되므로 가장 최근 주차의 일본/대만 비중과
+    직전 주차 대비 증감(전주비)을 계산한다.
 
     Returns:
-        {
-            "성수": {"일본": "60%", "일본_전주비": "-2%", "대만": "22%", "대만_전주비": "-%"},
-            "안국": {"일본": "56%", ...},
-        }
+        {"성수": {"일본_pct": 14, "일본_diff": -8, "대만_pct": 6, "대만_diff": -2}, "안국": {}}
     """
     import re
 
     try:
-        docs = get_service("docs")
-        doc = docs.documents().get(documentId=WEEKLY_REPORT_DOC_ID).execute()
-
-        content = doc.get("body", {}).get("content", [])
-        full_text = ""
-        for elem in content:
-            if "paragraph" in elem:
-                for run in elem["paragraph"].get("elements", []):
-                    if "textRun" in run:
-                        full_text += run["textRun"]["content"]
-
-        # 주간 블록 분리 (최신이 맨 위)
-        blocks = re.split(r"(?=1\. 전체 매출액)", full_text)
-        blocks = [b.strip() for b in blocks if b.strip()]
-
-        if not blocks:
+        sheets = get_service("sheets")
+        resp = sheets.spreadsheets().values().get(
+            spreadsheetId=WEEKLY_REPORT_SHEET_ID,
+            range=f"'{WEEKLY_REPORT_TAB}'!A179:IP200",
+            valueRenderOption="FORMATTED_VALUE",
+        ).execute()
+        grid = resp.get("values", [])
+        if not grid:
             return {"성수": {}, "안국": {}}
 
-        # 전주비가 모두 채워진 블록 사용 (최신 블록이 미완성일 수 있음)
-        latest = None
-        for block in blocks:
-            # 성수 일본 전주비 숫자가 있는지 확인
-            check = re.search(
-                r"5\.\s*성수점.*?일본\s*\d+%\(전주비\s*[+\-]\d+%\).*?대만\s*\d+%\(전주비\s*[+\-]\d+%\)",
-                block, re.DOTALL,
-            )
-            if check:
-                latest = block
-                break
+        # 주차(날짜) 헤더 행 = "성수 국적별 지표" 라벨이 있는 행
+        date_re = re.compile(r"\d{1,2}/\d{1,2}")
+        header = next(
+            (row for row in grid if len(row) > 1 and "성수 국적별 지표" in str(row[1])),
+            grid[0],
+        )
+        week_cols = [i for i, c in enumerate(header) if date_re.search(str(c))]
 
-        if latest is None:
-            latest = blocks[0]  # fallback: 최신 블록
+        def latest_prev(label: str):
+            """라벨이 label 이고 값이 %인 행에서 (최신주, 직전주) 비중을 반환."""
+            for row in grid:
+                if len(row) <= 1 or str(row[1]).strip() != label:
+                    continue
+                vals = [
+                    _parse_pct(row[i])
+                    for i in week_cols
+                    if i < len(row) and "%" in str(row[i]) and _parse_pct(row[i]) is not None
+                ]
+                if vals:
+                    return vals[-1], (vals[-2] if len(vals) >= 2 else None)
+            return None, None
 
-        result = {}
+        jp_pct, jp_prev = latest_prev("일본")
+        tw_pct, tw_prev = latest_prev("대만")
 
-        for section_num, store_key in [("5", "성수"), ("6", "안국")]:
-            pattern = (
-                rf"{section_num}\.\s*{store_key}점.*?"
-                r"일본\s*(\d+)%\(전주비\s*([+\-]?\d*)%?\).*?"
-                r"대만\s*(\d+)%\(전주비\s*([+\-]?\d*)%?\)"
-            )
-            match = re.search(pattern, latest, re.DOTALL)
-            if match:
-                jp_pct = int(match.group(1))
-                jp_diff = match.group(2)
-                jp_diff = int(jp_diff) if jp_diff and jp_diff not in ("", "-", "+") else None
-                tw_pct = int(match.group(3))
-                tw_diff = match.group(4)
-                tw_diff = int(tw_diff) if tw_diff and tw_diff not in ("", "-", "+") else None
+        store = {}
+        if jp_pct is not None:
+            store["일본_pct"] = jp_pct
+            store["일본_diff"] = (jp_pct - jp_prev) if jp_prev is not None else None
+        if tw_pct is not None:
+            store["대만_pct"] = tw_pct
+            store["대만_diff"] = (tw_pct - tw_prev) if tw_prev is not None else None
 
-                result[store_key] = {
-                    "일본_pct": jp_pct,
-                    "일본_diff": jp_diff,
-                    "대만_pct": tw_pct,
-                    "대만_diff": tw_diff,
-                }
-            else:
-                result[store_key] = {}
-
-        return result
+        return {"성수": store, "안국": {}}
     except Exception as e:
         print(f"[경고] 주간보고 외국인 비중 조회 실패: {e}", file=sys.stderr)
         return {"성수": {}, "안국": {}}
@@ -363,7 +359,7 @@ def fetch_monthly_data_api(target_date: datetime) -> dict:
     try:
         data = sheets.spreadsheets().values().get(
             spreadsheetId=DAILY_REPORT_ID,
-            range=f"'{tab_name}'!A1:AP26",
+            range=f"'{tab_name}'!A1:BZ26",
             valueRenderOption="UNFORMATTED_VALUE",
         ).execute()
     except Exception:
@@ -371,7 +367,7 @@ def fetch_monthly_data_api(target_date: datetime) -> dict:
         tab_name = _get_tab_name(prev_month)
         data = sheets.spreadsheets().values().get(
             spreadsheetId=DAILY_REPORT_ID,
-            range=f"'{tab_name}'!A1:AP26",
+            range=f"'{tab_name}'!A1:BZ26",
             valueRenderOption="UNFORMATTED_VALUE",
         ).execute()
     rows = data.get("values", [])
@@ -392,6 +388,27 @@ def fetch_monthly_data_api(target_date: datetime) -> dict:
     # 채널별 목표 (rows 6-11)
     channel_rows_target = {6: "성수점", 7: "안국점", 8: "한남점", 9: "네이버", 10: "쿠팡", 11: "컬리", 12: "기타"}
     channel_rows_actual = {16: "성수점", 17: "안국점", 18: "한남점", 19: "네이버", 20: "쿠팡", 21: "컬리", 22: "기타"}
+
+    # 실적은 입력됐는데 날짜 헤더 셀만 비어 있는 후행 열 보정 (마지막 날짜에서 하루씩 이어붙임)
+    actual_lens = [len(rows[i]) for i in channel_rows_actual if i < len(rows)]
+    max_len = max([len(date_row)] + actual_lens)
+    dates += [""] * max(0, max_len - 3 - len(dates))
+    last_dt = None
+    for i, d in enumerate(dates):
+        if d:
+            last_dt = datetime.strptime(d, "%Y-%m-%d")
+            continue
+        if last_dt is None:
+            continue
+        has_value = any(
+            len(rows[r]) > i + 3 and _safe_float(rows[r][i + 3])
+            for r in channel_rows_actual
+            if r < len(rows)
+        )
+        if not has_value:
+            break
+        last_dt += timedelta(days=1)
+        dates[i] = last_dt.strftime("%Y-%m-%d")
 
     targets = {}
     monthly_targets = {}
@@ -416,6 +433,7 @@ def fetch_monthly_data_api(target_date: datetime) -> dict:
         "targets": targets,
         "actuals": actuals,
         "monthly_targets": monthly_targets,
+        "tab_name": tab_name,
     }
 
 
@@ -540,7 +558,7 @@ def compute_report(target_date: datetime) -> dict:
         sheets_svc = get_service("sheets")
         df_data = sheets_svc.spreadsheets().values().get(
             spreadsheetId=DAILY_REPORT_ID,
-            range=f"'{_get_tab_name(target_date)}'!A28:AH33",
+            range=f"'{monthly.get('tab_name') or _get_tab_name(target_date)}'!A28:BZ33",
             valueRenderOption="UNFORMATTED_VALUE",
         ).execute()
         df_rows = df_data.get("values", [])
@@ -769,14 +787,6 @@ def format_report_text(data: dict) -> str:
         else:
             lines.append("결제건수: (수동 입력)")
 
-        # 외국인 비중 (서원님 주간보고) — 한남점은 아직 데이터 없음
-        country_line = _country_breakdown_from_weekly(
-            data["country"].get(store_key, {})
-        )
-        if country_line:
-            lines.append("지난주 외국인 매출 비중: 99%")
-            lines.append(country_line)
-
         # ── 그래프: 매장별 상세 ──
         lines.append("(그래프)")
         lines.append("(그래프)")
@@ -874,14 +884,6 @@ def format_report_html(data: dict) -> str:
                 sign = "+" if diff >= 0 else ""
                 count_diff = f" (전주비 {sign}{diff:,}건)"
             parts.append(f'<li {S}>결제건수: {count:,}건{count_diff}</li>')
-
-        # 외국인 비중 (서원님 주간보고) — 한남점은 아직 데이터 없음
-        country_line = _country_breakdown_from_weekly(
-            data["country"].get(store_key, {})
-        )
-        if country_line:
-            parts.append(f'<li {S}>지난주 외국인 매출 비중: 99%<br>')
-            parts.append(f'<span {S}>&nbsp;&nbsp;{html_mod.escape(country_line)}</span></li>')
 
         parts.append('</ul>')
         parts.append(f'<span {S}>(그래프)</span><br>')
