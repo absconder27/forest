@@ -1,0 +1,5 @@
+# fetch_xhs.py 는 표준 라이브러리만 사용 (urllib, json) — 추가 설치 불필요
+# write_sheet.py 는 gws_auth 의존 (google-api-python-client 등은 GWS 설정 시 이미 설치됨)
+# 참고용으로만 명시:
+google-api-python-client>=2.0.0
+google-auth-oauthlib>=1.0.0
