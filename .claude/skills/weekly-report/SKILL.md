@@ -61,17 +61,25 @@ description: 주간 매출 대시보드 구글시트 자동 입력 — 일매출
 ## 실행
 
 ```bash
-cd C:\Users\one\Desktop\do-better-workspace\00-system\02-scripts\weekly-report
+cd ~/do-better-workspace/00-system/02-scripts/weekly-report
 
 # 1. 검증 모드 (대상 열 기존값과 비교, 쓰지 않음) — 매주 필수
-python run.py --week 2026-08-10 --compare
+python3 run.py --week 2026-08-10 --compare
 
 # 2. 드라이런 (계산값 + 기록 계획만 프린트)
-python run.py --week 2026-08-10 --dry-run
+python3 run.py --week 2026-08-10 --dry-run
 
 # 3. 실제 쓰기 (내부에서 드라이런 + 검증을 먼저 돌리고, 실패하면 중단)
-python run.py --week 2026-08-10 --write
+python3 run.py --week 2026-08-10 --write
 ```
+
+> macOS 기준. 서원님 윈도우 PC는 `C:\Users\one\Desktop\do-better-workspace\...` 에 있고 `python` 으로 실행한다.
+
+### ⚠️ `--compare` 는 매장 블록을 조용히 건너뛴다
+PayHere 엑셀이 없으면 `--compare` 출력에 통합/온라인 행만 나오고 건단가·국적비율은
+**경고 없이 빠진다**. 다 맞는 것처럼 보이니 주의. `--dry-run` 이나 `--write` 는
+검증 단계에서 `❌ 성수: 데이터 없음` 으로 잡아내고 중단하므로, 엑셀을 받았는지
+확실치 않으면 `--dry-run` 으로 확인할 것.
 
 ---
 
@@ -249,3 +257,8 @@ PayHere 엑셀엔 국적 컬럼이 없다. 매장이 결제 시 `고객데이터
   - `config.py` — 시트 ID / 레이아웃 / 라벨 패턴 (구조가 바뀌면 **여기만** 고친다)
   - `*.py.bak` — 2026-08-24 개편 직전 버전 백업
 - OAuth 재활용: `00-system/02-scripts/google-oauth/google_auth.py`
+  - macOS에서는 이 파일이 **shim**이다. 실제 인증은 `00-system/02-scripts/gws/gws_auth.py`
+    (`credentials.json` / `token.json`)에 있고, shim이 `get_sheets_service()` 이름만 맞춰준다.
+    덕분에 `run.py` 는 서원님 원본 그대로 유지된다 — 업데이트 받으면 덮어쓰기만 하면 됨.
+- macOS 전용 수정 (config.py): `PAYHERE_DOWNLOAD_DIR = str(Path.home() / "Downloads")`
+  — 서원님 버전에서 받아 덮어쓸 때 이 한 줄은 다시 고쳐야 한다.
