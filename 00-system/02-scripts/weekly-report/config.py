@@ -39,7 +39,7 @@ from pathlib import Path
 WEEKLY_SHEET_ID = "1CyFb9bI5HSdh76kNgHNEDYbi0ThrASU8gDSvWE9Y1P0"
 WEEKLY_TAB = "주간자료"
 WEEKLY_TAB_GID = 1060188608  # '주간자료' 시트 gid (열 복사용)
-WEEKLY_MAX_COL = 260         # 그리드 폭 (A..IZ)
+WEEKLY_MAX_COL = 260         # 그리드 폭 폴백 — 실행 시 시트에서 실제 열 수를 읽어 씀
 
 # === 소스 시트 (읽기) — "[뉴믹스] 일간 보고 지표 템플릿 _ 2026" ===
 # 월별 탭이 분리돼 있음 ("26년 8월", "26년 7월", ...). 주차 날짜로 동적 선택.

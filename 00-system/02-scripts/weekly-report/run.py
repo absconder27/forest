@@ -146,7 +146,14 @@ def detect_columns(svc, mon) -> dict:
     """
     this_l = norm_label(week_date_label(mon))
     prev_l = norm_label(week_date_label(mon - timedelta(days=7)))
-    end = col_letter(WEEKLY_MAX_COL - 1)
+    grid = svc.spreadsheets().get(
+        spreadsheetId=WEEKLY_SHEET_ID,
+        fields="sheets(properties(title,gridProperties.columnCount))",
+    ).execute()
+    max_col = next((sh["properties"]["gridProperties"]["columnCount"]
+                    for sh in grid["sheets"]
+                    if sh["properties"]["title"] == WEEKLY_TAB), WEEKLY_MAX_COL)
+    end = col_letter(max_col - 1)
 
     res = svc.spreadsheets().values().batchGet(
         spreadsheetId=WEEKLY_SHEET_ID,
@@ -167,7 +174,7 @@ def detect_columns(svc, mon) -> dict:
     ordered = sorted(starts.items(), key=lambda kv: kv[1])
     bounds = {}
     for i, (store, s) in enumerate(ordered):
-        e = ordered[i + 1][1] if i + 1 < len(ordered) else WEEKLY_MAX_COL
+        e = ordered[i + 1][1] if i + 1 < len(ordered) else max_col
         bounds[store] = (s, e)
 
     notes = []
@@ -196,11 +203,11 @@ def detect_columns(svc, mon) -> dict:
 
     cols, prevs, is_new = {}, {}, {}
     # 통합 블록 = 성수 블록과 같은 열 그리드 (37행 기준으로 탐색)
-    s_lo, s_hi = bounds.get("성수", (0, WEEKLY_MAX_COL))
+    s_lo, s_hi = bounds.get("성수", (0, max_col))
     c, p, n = find(unified_row, s_lo, s_hi, "통합")
     cols["통합"], prevs["통합"], is_new["통합"] = c, p, n
     for store in STORES:
-        lo, hi = bounds.get(store, (0, WEEKLY_MAX_COL))
+        lo, hi = bounds.get(store, (0, max_col))
         c, p, n = find(store_row, lo, hi, store)
         cols[store], prevs[store], is_new[store] = c, p, n
 
