@@ -35,6 +35,11 @@ from sheets_fetcher import fetch_country_sales
 DAILY_REPORT_ID = "1fIKnGyo2RwdcEdQVK-HDpev0UKpPjFShmcMLf6waNj0"
 WEEKDAY_KR = ["월", "화", "수", "목", "금", "토", "일"]
 
+# 매장 목록 (리포트 표시 순서) — (매장명, 오프라인 탭/국가별 키)
+# 명동점 2026-09-17 오픈
+STORES = [("성수점", "성수"), ("안국점", "안국"), ("한남점", "한남"), ("명동점", "명동")]
+STORE_NAMES = [name for name, _ in STORES]
+
 # Excel serial date epoch (1899-12-30)
 EXCEL_EPOCH = datetime(1899, 12, 30)
 
@@ -90,7 +95,7 @@ def _parse_store_dates(date_row: list, year: int) -> list:
 
 
 def fetch_store_detail(target_date: datetime) -> dict:
-    """오프라인(성수점/안국점/한남점) 탭에서 일매출/건단가/결제건수를 가져옵니다.
+    """오프라인(매장별) 탭에서 일매출/건단가/결제건수를 가져옵니다.
 
     Returns:
         {
@@ -105,7 +110,8 @@ def fetch_store_detail(target_date: datetime) -> dict:
     year = target_date.year
     result = {}
 
-    for tab, store_name in [("오프라인(성수점)", "성수점"), ("오프라인(안국점)", "안국점"), ("오프라인(한남점)", "한남점")]:
+    for store_name in STORE_NAMES:
+        tab = f"오프라인({store_name})"
         entry = {
             "dates": [], "건단가": [], "결제건수": [],
             "sales_dates": [], "일매출": [],
@@ -359,7 +365,7 @@ def fetch_monthly_data_api(target_date: datetime) -> dict:
     try:
         data = sheets.spreadsheets().values().get(
             spreadsheetId=DAILY_REPORT_ID,
-            range=f"'{tab_name}'!A1:BZ26",
+            range=f"'{tab_name}'!A1:BZ30",
             valueRenderOption="UNFORMATTED_VALUE",
         ).execute()
     except Exception:
@@ -367,7 +373,7 @@ def fetch_monthly_data_api(target_date: datetime) -> dict:
         tab_name = _get_tab_name(prev_month)
         data = sheets.spreadsheets().values().get(
             spreadsheetId=DAILY_REPORT_ID,
-            range=f"'{tab_name}'!A1:BZ26",
+            range=f"'{tab_name}'!A1:BZ30",
             valueRenderOption="UNFORMATTED_VALUE",
         ).execute()
     rows = data.get("values", [])
@@ -385,9 +391,18 @@ def fetch_monthly_data_api(target_date: datetime) -> dict:
         else:
             dates.append("")
 
-    # 채널별 목표 (rows 6-11)
-    channel_rows_target = {6: "성수점", 7: "안국점", 8: "한남점", 9: "네이버", 10: "쿠팡", 11: "컬리", 12: "기타"}
-    channel_rows_actual = {16: "성수점", 17: "안국점", 18: "한남점", 19: "네이버", 20: "쿠팡", 21: "컬리", 22: "기타"}
+    # 채널 행은 월마다 추가/삽입되므로(명동점 26.09, 아마존 26.08) C열 라벨로 찾습니다.
+    # 목표 블록은 "OO 매출목표", 실적 블록은 "OO 매출" — '월 누계'는 제외.
+    channel_rows_target = {}
+    channel_rows_actual = {}
+    for idx, row in enumerate(rows):
+        label = str(row[2]).strip() if len(row) > 2 and row[2] else ""
+        if not label or "누계" in label:
+            continue
+        if label.endswith("매출목표"):
+            channel_rows_target[idx] = label[: -len("매출목표")].strip()
+        elif label.endswith("매출"):
+            channel_rows_actual[idx] = label[: -len("매출")].strip()
 
     # 실적은 입력됐는데 날짜 헤더 셀만 비어 있는 후행 열 보정 (마지막 날짜에서 하루씩 이어붙임)
     actual_lens = [len(rows[i]) for i in channel_rows_actual if i < len(rows)]
@@ -465,8 +480,10 @@ def compute_report(target_date: datetime) -> dict:
             last_week_idx = i
             break
 
-    # 2. 채널별 당일 매출 & 전주비
-    channels = ["성수점", "안국점", "한남점", "네이버", "쿠팡", "컬리", "기타"]
+    # 2. 채널별 당일 매출 & 전주비 (매장 + 시트에서 발견된 나머지 채널)
+    channels = STORE_NAMES + [
+        ch for ch in monthly["actuals"] if ch not in STORE_NAMES
+    ]
     channel_data = {}
 
     for ch in channels:
@@ -495,10 +512,10 @@ def compute_report(target_date: datetime) -> dict:
         }
 
     # 3. 오프라인 탭에서 일매출/건단가/결제건수 읽기
-    # 성수/안국/한남 매출은 26년 X월 메인 탭보다 오프라인 탭의 일매출 행이
+    # 매장 매출은 26년 X월 메인 탭보다 오프라인 탭의 일매출 행이
     # 더 먼저 채워지므로 여기 값으로 덮어씁니다 (MTD 누계는 메인 탭 유지).
     store_detail = fetch_store_detail(target_date)
-    for store_name in ["성수점", "안국점", "한남점"]:
+    for store_name in STORE_NAMES:
         detail = store_detail.get(store_name, {})
         detail_dates = detail.get("dates", [])
         prices = detail.get("건단가", [])
@@ -558,7 +575,7 @@ def compute_report(target_date: datetime) -> dict:
         sheets_svc = get_service("sheets")
         df_data = sheets_svc.spreadsheets().values().get(
             spreadsheetId=DAILY_REPORT_ID,
-            range=f"'{monthly.get('tab_name') or _get_tab_name(target_date)}'!A28:BZ33",
+            range=f"'{monthly.get('tab_name') or _get_tab_name(target_date)}'!A25:BZ45",
             valueRenderOption="UNFORMATTED_VALUE",
         ).execute()
         df_rows = df_data.get("values", [])
@@ -569,7 +586,7 @@ def compute_report(target_date: datetime) -> dict:
                 if len(row) <= 2 or not row[2]:
                     continue
                 label = str(row[2])
-                if "면세" not in label:
+                if "면세" not in label or "사입" in label:
                     continue
                 val = _safe_float(row[col]) if col < len(row) and row[col] != "" else 0
                 if "총계" in label:
@@ -659,14 +676,13 @@ def _fmt_won(val_million: float) -> str:
     return f"{won:,}원"
 
 
-def _fmt_diff_won(current: float, previous: Optional[float]) -> str:
-    """전주비 포맷 (예: (전주비 +2,454,000원))"""
-    if previous is None or previous == 0:
+def _fmt_diff_pct(current: Optional[float], previous: Optional[float]) -> str:
+    """전주비 증감률 포맷, 소수점 한 자리 (예: (전주비 +3.0%))"""
+    if current is None or previous is None or previous == 0:
         return ""
-    diff = current - previous
-    diff_won = round(diff * 1_000_000)
-    sign = "+" if diff >= 0 else ""
-    return f" (전주비 {sign}{diff_won:,}원)"
+    pct = (current - previous) / previous * 100
+    sign = "+" if pct >= 0 else ""
+    return f" (전주비 {sign}{pct:.1f}%)"
 
 
 def _country_breakdown_from_weekly(store_data: dict) -> str:
@@ -696,6 +712,23 @@ def _country_breakdown_from_weekly(store_data: dict) -> str:
     return "ㄴ " + ", ".join(parts)
 
 
+def _visible_stores(data: dict) -> list:
+    """당일 실적이 있는 매장만 반환 — 오픈 전 매장 블록은 표시하지 않습니다."""
+    visible = []
+    for name, key in STORES:
+        ch = data["channels"].get(name)
+        if not ch:
+            continue
+        if not ch.get("sales") and not ch.get("건단가") and not ch.get("결제건수"):
+            continue
+        visible.append((name, key))
+    return visible
+
+
+def _store_header(stores: list) -> str:
+    return f"[국내 온라인 + {' / '.join(name for name, _ in stores)} 매출]"
+
+
 def format_report_text(data: dict) -> str:
     """실제 이메일 양식에 맞춘 본문 텍스트를 생성합니다."""
     d = data["date"]
@@ -722,55 +755,23 @@ def format_report_text(data: dict) -> str:
         lines.append("   (수동 입력)")
     lines.append("")
 
-    lines.append("[국내 온라인 + 성수점 / 안국점 / 한남점 매출]")
+    stores = _visible_stores(data)
+    lines.append(_store_header(stores))
     lines.append("")
 
-    # ── 그래프 2: 온라인+오프라인 종합 ──
     lines.append("(그래프)")
     lines.append("")
 
-    # ── 1. 국내 온라인 ──
-    if data.get("online_total_integrated") is not None:
-        online_total = data["online_total_integrated"]
-        online_lw = data.get("online_total_integrated_lw")
-    else:
-        online_channels = ["네이버", "쿠팡", "컬리"]
-        online_total = sum(data["channels"][ch]["sales"] for ch in online_channels)
-        online_lw = None
-        if all(data["channels"][ch]["last_week_sales"] is not None for ch in online_channels):
-            online_lw = sum(data["channels"][ch]["last_week_sales"] for ch in online_channels)
-
-    lines.append("1. 국내 온라인")
-    lines.append(f"매출: {_fmt_won(online_total)}")
-    roas = data.get("roas")
-    if roas is not None and roas > 0:
-        lines.append(f"ROAS: {round(roas * 100)}%")
-    else:
-        lines.append("ROAS: (수동 입력)")
-
-    # ── 그래프 3: 온라인 상세 ──
-    lines.append("(그래프)")
-    lines.append("")
-
-    # ── 2. 오프라인 ──
-    lines.append("2. 오프라인")
-    lines.append("")
-
-    for store_name, store_key in [("성수점", "성수"), ("안국점", "안국"), ("한남점", "한남")]:
+    for store_name, store_key in stores:
         ch = data["channels"][store_name]
         lines.append(f"[{store_name}]")
-        lines.append(f"매출: {_fmt_won(ch['sales'])}{_fmt_diff_won(ch['sales'], ch['last_week_sales'])}")
+        lines.append(f"매출: {_fmt_won(ch['sales'])}{_fmt_diff_pct(ch['sales'], ch['last_week_sales'])}")
 
         # 건단가
         price = ch.get("건단가")
         price_lw = ch.get("건단가_전주")
         if price is not None:
-            price_diff = ""
-            if price_lw is not None and price_lw > 0:
-                diff = price - price_lw
-                sign = "+" if diff >= 0 else ""
-                price_diff = f" (전주비 {sign}{diff:,}원)"
-            lines.append(f"건단가: {price:,}원{price_diff}")
+            lines.append(f"건단가: {price:,}원{_fmt_diff_pct(price, price_lw)}")
         else:
             lines.append("건단가: (수동 입력)")
 
@@ -778,19 +779,10 @@ def format_report_text(data: dict) -> str:
         count = ch.get("결제건수")
         count_lw = ch.get("결제건수_전주")
         if count is not None:
-            count_diff = ""
-            if count_lw is not None and count_lw > 0:
-                diff = count - count_lw
-                sign = "+" if diff >= 0 else ""
-                count_diff = f" (전주비 {sign}{diff:,}건)"
-            lines.append(f"결제건수: {count:,}건{count_diff}")
+            lines.append(f"결제건수: {count:,}건{_fmt_diff_pct(count, count_lw)}")
         else:
             lines.append("결제건수: (수동 입력)")
 
-        # ── 그래프: 매장별 상세 ──
-        lines.append("(그래프)")
-        lines.append("(그래프)")
-        lines.append("")
         lines.append("")
 
     lines.append("")
@@ -830,65 +822,35 @@ def format_report_html(data: dict) -> str:
         parts.append(f'<li {S}>특이사항<ul><li {S}>(수동 입력)</li></ul></li>')
     parts.append('</ul>')
 
-    # ── [국내 온라인 + 성수점 / 안국점 / 한남점 매출] ──
-    parts.append(f'<b {S}>[국내 온라인 + 성수점 / 안국점 / 한남점 매출]</b><br><br>')
+    # ── [국내 온라인 + 매장별 매출] ──
+    stores = _visible_stores(data)
+    parts.append(f'<b {S}>{html_mod.escape(_store_header(stores))}</b><br><br>')
     parts.append(f'<span {S}>(그래프)</span><br><br>')
 
-    # ── 1. 국내 온라인 ──
-    if data.get("online_total_integrated") is not None:
-        online_total = data["online_total_integrated"]
-    else:
-        online_channels = ["네이버", "쿠팡", "컬리"]
-        online_total = sum(data["channels"][ch]["sales"] for ch in online_channels)
-
-    parts.append(f'<b {S}>1. 국내 온라인</b><br>')
-    parts.append('<ul>')
-    parts.append(f'<li {S}>매출: {_fmt_won(online_total)}</li>')
-    roas = data.get("roas")
-    if roas is not None and roas > 0:
-        parts.append(f'<li {S}>ROAS: {round(roas * 100)}%</li>')
-    else:
-        parts.append(f'<li {S}>ROAS: (수동 입력)</li>')
-    parts.append('</ul>')
-    parts.append(f'<span {S}>(그래프)</span><br><br>')
-
-    # ── 2. 오프라인 ──
-    parts.append(f'<b {S}>2. 오프라인</b><br><br>')
-
-    for store_name, store_key in [("성수점", "성수"), ("안국점", "안국"), ("한남점", "한남")]:
+    for store_name, store_key in stores:
         ch = data["channels"][store_name]
         parts.append(f'<b {S}>[{store_name}]</b><br>')
         parts.append('<ul>')
 
         # 매출
-        parts.append(f'<li {S}>매출: {_fmt_won(ch["sales"])}{_fmt_diff_won(ch["sales"], ch["last_week_sales"])}</li>')
+        parts.append(f'<li {S}>매출: {_fmt_won(ch["sales"])}{_fmt_diff_pct(ch["sales"], ch["last_week_sales"])}</li>')
 
         # 건단가
         price = ch.get("건단가")
         price_lw = ch.get("건단가_전주")
         if price is not None:
-            price_diff = ""
-            if price_lw is not None and price_lw > 0:
-                diff = price - price_lw
-                sign = "+" if diff >= 0 else ""
-                price_diff = f" (전주비 {sign}{diff:,}원)"
-            parts.append(f'<li {S}>건단가: {price:,}원{price_diff}</li>')
+            parts.append(f'<li {S}>건단가: {price:,}원{_fmt_diff_pct(price, price_lw)}</li>')
 
         # 결제건수
         count = ch.get("결제건수")
         count_lw = ch.get("결제건수_전주")
         if count is not None:
-            count_diff = ""
-            if count_lw is not None and count_lw > 0:
-                diff = count - count_lw
-                sign = "+" if diff >= 0 else ""
-                count_diff = f" (전주비 {sign}{diff:,}건)"
-            parts.append(f'<li {S}>결제건수: {count:,}건{count_diff}</li>')
+            parts.append(f'<li {S}>결제건수: {count:,}건{_fmt_diff_pct(count, count_lw)}</li>')
 
         parts.append('</ul>')
-        parts.append(f'<span {S}>(그래프)</span><br>')
-        parts.append(f'<span {S}>(그래프)</span><br><br><br>')
+        parts.append('<br>')
 
+    parts.append('<br>')
     parts.append(f'<span {S}>감사합니다.</span><br>')
     parts.append(f'<span {S}>김규림 드림</span><br>')
 
@@ -942,29 +904,20 @@ def format_report_slack(data: dict) -> str:
 
     # 2. 오프라인
     lines.append("*2. 오프라인*")
-    for store_name, store_key in [("성수점", "성수"), ("안국점", "안국"), ("한남점", "한남")]:
+    for store_name, store_key in _visible_stores(data):
         ch = data["channels"][store_name]
-        sales_line = f"  *[{store_name}]* {_fmt_won(ch['sales'])}{_fmt_diff_won(ch['sales'], ch['last_week_sales'])}"
+        sales_line = f"  *[{store_name}]* {_fmt_won(ch['sales'])}{_fmt_diff_pct(ch['sales'], ch['last_week_sales'])}"
         lines.append(sales_line)
 
         price = ch.get("건단가")
         price_lw = ch.get("건단가_전주")
         if price is not None:
-            price_diff = ""
-            if price_lw is not None and price_lw > 0:
-                diff = price - price_lw
-                sign = "+" if diff >= 0 else ""
-                price_diff = f" (전주비 {sign}{diff:,}원)"
-            lines.append(f"    건단가 {price:,}원{price_diff}")
+            lines.append(f"    건단가 {price:,}원{_fmt_diff_pct(price, price_lw)}")
 
         count = ch.get("결제건수")
         count_lw = ch.get("결제건수_전주")
         if count is not None:
-            count_diff = ""
-            if count_lw is not None and count_lw > 0:
-                diff = count - count_lw
-                sign = "+" if diff >= 0 else ""
-                count_diff = f" (전주비 {sign}{diff:,}건)"
+            count_diff = _fmt_diff_pct(count, count_lw)
             lines.append(f"    결제건수 {count:,}건{count_diff}")
 
         country_line = _country_breakdown_from_weekly(
