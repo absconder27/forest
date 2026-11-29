@@ -18,13 +18,21 @@ allowed-tools: Read, Write, Edit, Bash
    ```
    - 인자가 비어있으면 `--date` 생략 (어제 자동)
 
-2. **매출이 0원이면 발송하지 말 것.** 0원은 코드 문제가 아니라 소스 시트에 그날 실적이 아직 입력 안 된 것.
-   - 이 경우 데이터가 있는 가장 최근 날짜를 찾아(보통 하루 전) 사용자에게 알리고 어느 날짜로 보낼지 확인.
-   - 소스 시트에서 매장 매출 행(성수점/안국점/한남점/명동점 매출)의 최신 입력 날짜를 직접 확인하면 빠름.
+2. 발송 전 다음 명령으로 해당 날짜의 **오프라인·온라인·면세 등 모든 매출 입력 완료 여부**를 확인:
+   ```
+   ./00-system/02-scripts/gws/venv/bin/python3 ./00-system/02-scripts/gws/daily_sales_report.py --date {날짜} --check-complete
+   ```
+   - 모든 필수 셀이 채워졌을 때만 발송합니다. 숫자 `0`은 입력된 값으로 인정하고 빈칸은 미입력으로 봅니다.
+   - 미입력 항목이 있으면 발송하지 말고, 항목 목록을 사용자에게 알려줍니다.
 
 3. 내용이 정상이면 `--send-email`을 붙여 발송:
    ```
    ./00-system/02-scripts/gws/venv/bin/python3 ./00-system/02-scripts/gws/daily_sales_report.py --date {날짜} --send-email
+   ```
+
+   자동 발송 작업에서는 중복 발송 방지를 포함한 아래 명령을 사용합니다:
+   ```
+   ./00-system/02-scripts/gws/venv/bin/python3 ./00-system/02-scripts/gws/daily_sales_report.py --send-if-complete --to forest@grandeclipfnb.com
    ```
 
 4. 결과 표시:

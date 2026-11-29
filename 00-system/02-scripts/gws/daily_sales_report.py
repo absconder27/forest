@@ -59,6 +59,19 @@ def _safe_float(val) -> float:
         return 0.0
 
 
+def _has_input_value(val) -> bool:
+    """빈 셀은 미입력, 숫자 0은 입력된 값으로 취급합니다."""
+    return val is not None and not (isinstance(val, str) and not val.strip())
+
+
+def _has_date_value(dates: list, values: list, date_str: str) -> bool:
+    """날짜 행에서 지정 날짜의 셀에 실제 값(0 포함)이 있는지 확인합니다."""
+    for idx, value_date in enumerate(dates):
+        if value_date == date_str:
+            return idx < len(values) and _has_input_value(values[idx])
+    return False
+
+
 def _get_tab_name(target_date: datetime) -> str:
     """월별 탭 이름 생성 (예: '26년 3월')"""
     year_short = str(target_date.year)[2:]
@@ -115,6 +128,7 @@ def fetch_store_detail(target_date: datetime) -> dict:
         entry = {
             "dates": [], "건단가": [], "결제건수": [],
             "sales_dates": [], "일매출": [],
+            "raw_건단가": [], "raw_결제건수": [], "raw_일매출": [],
         }
 
         # 일매출 섹션 (Row 22: 날짜, Row 23: 일매출)
@@ -128,6 +142,7 @@ def fetch_store_detail(target_date: datetime) -> dict:
             sales_date_row = sales_rows[0] if len(sales_rows) > 0 else []
             sales_row = sales_rows[1] if len(sales_rows) > 1 else []
             entry["sales_dates"] = _parse_store_dates(sales_date_row[2:], year)
+            entry["raw_일매출"] = sales_row[2:]
             entry["일매출"] = [_safe_float(v) for v in sales_row[2:]]
         except Exception as e:
             print(f"[경고] {store_name} 일매출 조회 실패: {e}", file=sys.stderr)
@@ -144,6 +159,8 @@ def fetch_store_detail(target_date: datetime) -> dict:
             price_row = rows[1] if len(rows) > 1 else []
             count_row = rows[2] if len(rows) > 2 else []
             entry["dates"] = _parse_store_dates(date_row[2:], year)
+            entry["raw_건단가"] = price_row[2:]
+            entry["raw_결제건수"] = count_row[2:]
             entry["건단가"] = [_safe_float(v) for v in price_row[2:]]
             entry["결제건수"] = [int(_safe_float(v)) for v in count_row[2:]]
         except Exception as e:
@@ -191,10 +208,15 @@ def fetch_integrated_online_sales(target_date: datetime) -> dict:
             if d == last_week_str and i < len(sales):
                 lw_val = sales[i]
 
-        return {"today": today_val, "last_week": lw_val}
+        return {
+            "today": today_val,
+            "last_week": lw_val,
+            "dates": dates,
+            "raw_sales": online_row[2:],
+        }
     except Exception as e:
         print(f"[경고] 매출통합 온라인 매출 조회 실패: {e}", file=sys.stderr)
-        return {"today": None, "last_week": None}
+        return {"today": None, "last_week": None, "dates": [], "raw_sales": []}
 
 
 def fetch_online_detail(target_date: datetime) -> dict:
@@ -225,10 +247,21 @@ def fetch_online_detail(target_date: datetime) -> dict:
         roas = [_safe_float(v) for v in roas_row[2:]]
         ads = [_safe_float(v) for v in ad_row[2:]]
 
-        return {"dates": dates, "일매출": sales, "roas": roas, "광고비": ads}
+        return {
+            "dates": dates,
+            "일매출": sales,
+            "roas": roas,
+            "광고비": ads,
+            "raw_sales": sales_row[2:],
+            "raw_roas": roas_row[2:],
+            "raw_ad_spend": ad_row[2:],
+        }
     except Exception as e:
         print(f"[경고] 온라인 ROAS 조회 실패: {e}", file=sys.stderr)
-        return {"dates": [], "일매출": [], "roas": [], "광고비": []}
+        return {
+            "dates": [], "일매출": [], "roas": [], "광고비": [],
+            "raw_sales": [], "raw_roas": [], "raw_ad_spend": [],
+        }
 
 
 def fetch_weather(target_date: datetime) -> Optional[str]:
@@ -436,17 +469,20 @@ def fetch_monthly_data_api(target_date: datetime) -> dict:
         targets[channel] = vals
 
     actuals = {}
+    actuals_raw = {}
     for row_idx, channel in channel_rows_actual.items():
         if row_idx >= len(rows):
             continue
         row = rows[row_idx]
-        vals = [_safe_float(row[i + 3]) if i + 3 < len(row) else 0 for i in range(len(dates))]
-        actuals[channel] = vals
+        raw_vals = [row[i + 3] if i + 3 < len(row) else None for i in range(len(dates))]
+        actuals_raw[channel] = raw_vals
+        actuals[channel] = [_safe_float(v) for v in raw_vals]
 
     return {
         "dates": dates,
         "targets": targets,
         "actuals": actuals,
+        "actuals_raw": actuals_raw,
         "monthly_targets": monthly_targets,
         "tab_name": tab_name,
     }
@@ -472,6 +508,11 @@ def compute_report(target_date: datetime) -> dict:
 
     if day_idx is None:
         raise ValueError(f"{date_str} 데이터를 찾을 수 없습니다. 시트에 해당 날짜가 없습니다.")
+
+    missing_inputs = []
+    for channel, raw_values in monthly.get("actuals_raw", {}).items():
+        if day_idx >= len(raw_values) or not _has_input_value(raw_values[day_idx]):
+            missing_inputs.append(f"{channel} 매출")
 
     # 전주 같은 요일 인덱스
     last_week_idx = None
@@ -517,6 +558,18 @@ def compute_report(target_date: datetime) -> dict:
     store_detail = fetch_store_detail(target_date)
     for store_name in STORE_NAMES:
         detail = store_detail.get(store_name, {})
+        if not _has_date_value(
+            detail.get("sales_dates", []), detail.get("raw_일매출", []), date_str
+        ):
+            missing_inputs.append(f"{store_name} 일매출")
+        if not _has_date_value(
+            detail.get("dates", []), detail.get("raw_건단가", []), date_str
+        ):
+            missing_inputs.append(f"{store_name} 건단가")
+        if not _has_date_value(
+            detail.get("dates", []), detail.get("raw_결제건수", []), date_str
+        ):
+            missing_inputs.append(f"{store_name} 결제건수")
         detail_dates = detail.get("dates", [])
         prices = detail.get("건단가", [])
         counts = detail.get("결제건수", [])
@@ -579,6 +632,7 @@ def compute_report(target_date: datetime) -> dict:
             valueRenderOption="UNFORMATTED_VALUE",
         ).execute()
         df_rows = df_data.get("values", [])
+        duty_free_rows = []
         if day_idx is not None:
             col = day_idx + 3
             usd_sum = 0.0
@@ -588,6 +642,7 @@ def compute_report(target_date: datetime) -> dict:
                 label = str(row[2])
                 if "면세" not in label or "사입" in label:
                     continue
+                duty_free_rows.append((label, row[col] if col < len(row) else None))
                 val = _safe_float(row[col]) if col < len(row) and row[col] != "" else 0
                 if "총계" in label:
                     if val:
@@ -598,8 +653,15 @@ def compute_report(target_date: datetime) -> dict:
                     duty_free_channels.append(" ".join(name.split()))
             if usd_sum > 0:
                 duty_free_usd = int(round(usd_sum))
+        if not duty_free_rows:
+            missing_inputs.append("면세 매출 데이터")
+        else:
+            for label, value in duty_free_rows:
+                if not _has_input_value(value):
+                    missing_inputs.append(label)
     except Exception as e:
         print(f"[경고] 면세 조회 실패: {e}", file=sys.stderr)
+        missing_inputs.append("면세 매출 데이터 조회")
 
     # 5. 국가별 매출 비중 (서원님 주간보고 구글독스에서 직접 가져옴)
     country_data = fetch_weekly_foreign_breakdown()
@@ -609,6 +671,13 @@ def compute_report(target_date: datetime) -> dict:
     online_detail = fetch_online_detail(target_date)
     online_dates = online_detail.get("dates", [])
     roas_list = online_detail.get("roas", [])
+    for label, key in [
+        ("네이버 스마트스토어 일매출", "raw_sales"),
+        ("네이버 스마트스토어 ROAS", "raw_roas"),
+        ("네이버 스마트스토어 광고비", "raw_ad_spend"),
+    ]:
+        if not _has_date_value(online_dates, online_detail.get(key, []), date_str):
+            missing_inputs.append(label)
 
     roas_idx = None
     for i, d in enumerate(online_dates):
@@ -622,6 +691,10 @@ def compute_report(target_date: datetime) -> dict:
 
     # 5-1. 통합 온라인 매출 (매출통합 탭, 자사몰 포함)
     integrated_online = fetch_integrated_online_sales(target_date)
+    if not _has_date_value(
+        integrated_online.get("dates", []), integrated_online.get("raw_sales", []), date_str
+    ):
+        missing_inputs.append("통합 온라인 매출")
 
     # 6. 날씨
     weather = fetch_weather(target_date)
@@ -655,6 +728,8 @@ def compute_report(target_date: datetime) -> dict:
         "duty_free_usd": duty_free_usd,
         "duty_free_krw": duty_free_krw,
         "duty_free_channels": duty_free_channels,
+        "missing_inputs": missing_inputs,
+        "input_complete": not missing_inputs,
         "total": {
             "sales": total_sales,
             "target": total_target,
@@ -979,17 +1054,62 @@ def send_email(subject: str, html_body: str, to: str) -> dict:
     return result
 
 
+def send_complete_report_once(data: dict, to: str) -> tuple:
+    """완료된 날짜의 보고서를 한 번만 발송하고 발송 이력을 기록합니다."""
+    import fcntl
+
+    repo_root = Path(__file__).resolve().parents[3]
+    state_dir = repo_root / ".tmp"
+    state_dir.mkdir(parents=True, exist_ok=True)
+    state_path = state_dir / "daily_sales_report_sent.json"
+    lock_path = state_dir / "daily_sales_report_sent.lock"
+
+    with lock_path.open("a+") as lock_file:
+        fcntl.flock(lock_file.fileno(), fcntl.LOCK_EX)
+        if state_path.exists():
+            try:
+                state = json.loads(state_path.read_text(encoding="utf-8"))
+            except (OSError, json.JSONDecodeError) as e:
+                raise RuntimeError(f"발송 이력을 읽을 수 없어 중복 발송을 막았습니다: {e}")
+        else:
+            state = {}
+
+        date_str = data["date_str"]
+        if date_str in state:
+            return "already_sent", state[date_str].get("message_id")
+
+        d = data["date"]
+        subject = f"[뉴믹스][일간]{d.month:02d}{d.day:02d}"
+        result = send_email(subject, format_report_html(data), to)
+        state[date_str] = {
+            "message_id": result.get("id"),
+            "to": to,
+            "sent_at": datetime.now().astimezone().isoformat(timespec="seconds"),
+        }
+        temp_path = state_path.with_suffix(".tmp")
+        temp_path.write_text(json.dumps(state, ensure_ascii=False, indent=2), encoding="utf-8")
+        temp_path.replace(state_path)
+        return "sent", result.get("id")
+
+
 def main():
     parser = argparse.ArgumentParser(description="뉴믹스 일간 매출 보고서")
     parser.add_argument("--date", help="대상 날짜 (YYYY-MM-DD, 기본: 어제)")
     parser.add_argument("--send-email", dest="send_email", action="store_true",
                         help="이메일 발송")
+    parser.add_argument("--send-if-complete", action="store_true",
+                        help="전날 모든 채널 입력이 완료된 경우 본인에게 한 번만 발송")
+    parser.add_argument("--check-complete", action="store_true",
+                        help="전날 모든 채널 입력 완료 여부만 확인하고 발송하지 않음")
     parser.add_argument("--send-slack", dest="send_slack", action="store_true",
                         help="슬랙 발송 (SLACK_WEBHOOK_SALES 환경변수 필요)")
     parser.add_argument("--to", default="forest@grandeclipfnb.com",
                         help="수신자 이메일 (기본: 본인)")
     parser.add_argument("--json", action="store_true", help="JSON 출력")
     args = parser.parse_args()
+
+    if sum([args.send_email, args.send_if_complete, args.check_complete]) > 1:
+        parser.error("--send-email, --send-if-complete, --check-complete는 한 번에 하나만 사용할 수 있습니다.")
 
     if args.date:
         target_date = datetime.strptime(args.date, "%Y-%m-%d")
@@ -1000,6 +1120,28 @@ def main():
     print("데이터 수집 중...")
 
     data = compute_report(target_date)
+
+    if args.check_complete:
+        if data["input_complete"]:
+            print(f"입력 완료: {data['date_str']}")
+        else:
+            print(f"입력 대기: {data['date_str']} / 미입력 항목 {len(data['missing_inputs'])}개")
+            for item in data["missing_inputs"]:
+                print(f"- {item}")
+        return
+
+    if args.send_if_complete:
+        if not data["input_complete"]:
+            print(f"입력 대기: {data['date_str']} / 미입력 항목 {len(data['missing_inputs'])}개")
+            for item in data["missing_inputs"]:
+                print(f"- {item}")
+            return
+        status, message_id = send_complete_report_once(data, args.to)
+        if status == "already_sent":
+            print(f"이미 발송됨: {data['date_str']} (Message ID: {message_id or 'N/A'})")
+        else:
+            print(f"입력 완료 보고서 발송: {data['date_str']} → {args.to} (Message ID: {message_id or 'N/A'})")
+        return
 
     if args.json:
         output = {
