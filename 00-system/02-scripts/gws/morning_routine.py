@@ -12,7 +12,7 @@ Usage:
     python3 morning_routine.py --section calendar
     python3 morning_routine.py --section mail --hours 24
     python3 morning_routine.py --section stores --date 2026-04-28
-    python3 morning_routine.py --section all --save-daily-note --workspace-root /Users/forest/forest-workspace
+    python3 morning_routine.py --section all --save-daily-note --workspace-root /Users/forest/forest-at-newmix
 """
 
 import argparse
@@ -380,7 +380,7 @@ def main():
     parser.add_argument("--yesterday", help="어제 날짜 YYYY-MM-DD. 기본: --date - 1일")
     parser.add_argument("--hours", type=int, default=24, help="메일 조회 시간 (기본 24)")
     parser.add_argument("--save-daily-note", action="store_true", help="Daily Note에 결과 추가")
-    parser.add_argument("--workspace-root", default="/Users/forest/forest-workspace")
+    parser.add_argument("--workspace-root", default="/Users/forest/forest-at-newmix")
     args = parser.parse_args()
 
     today = args.date or datetime.now().strftime("%Y-%m-%d")

@@ -61,7 +61,7 @@ description: 주간 매출 대시보드 구글시트 자동 입력 — 일매출
 ## 실행
 
 ```bash
-cd ~/do-better-workspace/00-system/02-scripts/weekly-report
+cd ~/forest-at-newmix/00-system/02-scripts/weekly-report
 
 # 1. 검증 모드 (대상 열 기존값과 비교, 쓰지 않음) — 매주 필수
 python3 run.py --week 2026-08-10 --compare

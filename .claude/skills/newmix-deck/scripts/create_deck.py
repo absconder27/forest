@@ -20,7 +20,7 @@ import tempfile
 import urllib.request
 from typing import List, Optional
 
-GWS_PATH = "/Users/forest/forest-workspace/00-system/02-scripts/gws"
+GWS_PATH = "/Users/forest/forest-at-newmix/00-system/02-scripts/gws"
 sys.path.insert(0, GWS_PATH)
 
 SKILL_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
