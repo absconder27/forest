@@ -91,7 +91,7 @@ newmix-deck의 `references/slide_schema.md` 그대로 따른다. 헤더 4컬럼:
 ### 6. 실행
 
 ```bash
-python3 /Users/forest/do-better-workspace/.claude/skills/newmix-deck/scripts/create_deck.py \
+python3 /Users/forest/forest-at-newmix/.claude/skills/newmix-deck/scripts/create_deck.py \
   --json /tmp/newmix_study_<slug>.json
 ```
 

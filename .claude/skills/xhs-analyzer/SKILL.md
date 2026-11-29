@@ -16,7 +16,7 @@ description: 샤오홍슈(小红书/RED/레드북) 마케팅 효과 분석. 계�
 
 ### 1) 데이터 수집 (Apify)
 ```bash
-cd /Users/forest/do-better-workspace
+cd /Users/forest/forest-at-newmix
 python .claude/skills/xhs-analyzer/scripts/fetch_xhs.py "<URL>" --max 50 \
   --out .claude/skills/xhs-analyzer/scripts/_last.json
 ```

@@ -8,7 +8,7 @@ newmix-study 스킬의 **레퍼런스 케이스**. 향후 "X 역대 Y 분석"이
 - **분량**: 14장
 - **작업일**: 2026-04-13 (스크립트 기준 조사일)
 - **참조 Drive 파일 ID**: `113VHsVTDyx1lCnmso0--TURn9SsA5Yiy1YFx0jfryV0`
-- **소스 스크립트**: `/Users/forest/do-better-workspace/00-system/02-scripts/gws/create_tokyobanana_gwp_slides.py`
+- **소스 스크립트**: `/Users/forest/forest-at-newmix/00-system/02-scripts/gws/create_tokyobanana_gwp_slides.py`
 
 ## 슬라이드 구성
 

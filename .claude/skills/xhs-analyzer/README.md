@@ -30,7 +30,7 @@ URL → fetch_xhs.py(Apify) → JSON → Claude 번역·감성분석 → write_s
 
 ## 직접 실행 예시
 ```bash
-cd /Users/forest/do-better-workspace
+cd /Users/forest/forest-at-newmix
 
 # 계정 분석
 python .claude/skills/xhs-analyzer/scripts/fetch_xhs.py \
