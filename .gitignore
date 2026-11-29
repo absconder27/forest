@@ -58,3 +58,9 @@ pnpm-lock.yaml
 
 # Never commit real API keys
 *_API_KEY.mcp.json
+# Local skill runtime state
+.agents/**/venv/
+.agents/**/.venv/
+.agents/**/env/
+.agents/skills/telegram-sync/.last_offset_*
+.agents/skills/telegram-sync/.last_sync
